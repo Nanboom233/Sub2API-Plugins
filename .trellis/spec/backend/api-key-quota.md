@@ -2,7 +2,7 @@
 
 ## 1. Scope / Trigger
 
-The `sub2api-quota-extension` plugin adds default upstream quota detection and custom JavaScript queries on Sub2API v0.2.25.
+The `sub2api-quota-extension` plugin adds default upstream quota detection and custom JavaScript queries on Sub2API v0.2.26.
 Both paths use the existing account-management usage column for API-key accounts.
 Both paths synchronize account scheduling state from reported balance and window utilization.
 Default detection also synchronizes native account expiration and shares unsupported probe memoization with billing probes.
@@ -31,6 +31,7 @@ func (s *AccountUsageService) ExecuteQuotaScript(
 ```
 
 Keep existing constructor callers usable. Supply shared transport and config through the production provider and generated Wire caller.
+Retain native `opsService` and `opsMonitoring` wiring alongside `upstreamHTTP` and `upstreamConfig`.
 
 `UpdateAPIKeyQuotaState` owns conditional quota persistence on the account repository.
 Pass the existing usage result, optional expiration, and optional unsupported-probe identity directly.
@@ -256,6 +257,9 @@ Extend native `buildAccountUsageRefreshKey(account)` with the API-key branch and
 Include connection fields, `extra.quota_script`, proxy ID, TLS fields, and `updated_at` for API-key accounts.
 Account responses omit the saved key. The save timestamp detects key-only changes without exposing credentials.
 
+Reuse the native Gemini snapshot expression as `native_usage` for Gemini API-key accounts without a quota script.
+Omit `native_usage` for script accounts so `last_used_at` changes do not rerun scripts.
+
 Both `_usageCache` and `usageBatchCache` store only `{ data, ts, refreshKey }` with the native five-minute TTL.
 Use the single `usageRefreshKey` watcher for API-key invalidation and immediate refresh, including cells outside the viewport.
 Accept single replies only when their captured account ID and refresh key still match.
@@ -311,6 +315,7 @@ Bad: a custom error triggers default detection, an empty response hides the plac
 ## 6. Tests Required
 
 Use the focused cases in [the native Go suite](../../../plugins/sub2api-quota-extension/tests/test_upstream_quota_test.go).
+Check `ProvideAccountUsageService` for `opsMonitoring`, `upstreamHTTP`, and `upstreamConfig`.
 Cover response mapping once in the backend, including zero, omission, rate-only windows, and ignored unlimited values.
 Extend the existing subscription case for the approved reset calculation and missing source timestamps.
 Use existing default mapping and usage-entrypoint cases for expiry selection, narrow persistence, and removal of the monthly expiry reset.
@@ -331,6 +336,7 @@ Use [the preview suite](../../../plugins/sub2api-quota-extension/tests/test_quot
 Use [the native Vue suite](../../../plugins/sub2api-quota-extension/tests/test_usage_cell.test.ts) for mapped rendering, query eligibility, and refresh.
 Check native mapped display, custom units/errors, and changed-row refresh there.
 Extend its existing cache-refresh case for a key-only save with redacted credentials and a changed `updated_at`.
+Check Gemini API-key `tier_id` and `last_used_at` invalidation with equal `updated_at`, and script stability on `last_used_at`.
 Extend its existing display case for the formatted reset tooltip and its absence without a timestamp.
 Use [the batch suite](../../../plugins/sub2api-quota-extension/tests/test_usage_batch.test.ts) for obsolete replies and native request ordering.
 
