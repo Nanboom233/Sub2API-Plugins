@@ -348,3 +348,25 @@ Adapted codex-candy-eval (e09e7f4) and sub2api-quota-extension (e8cc243, -1 file
 ### Status
 
 [OK] **Completed**
+
+
+## Session 13: Adapt plugins to Sub2API v0.2.26
+<!-- trellis-session: v=2 fp=da80197aa31f3bad -->
+
+**Date**: 2026-11-29
+**Task**: Adapt plugins to Sub2API v0.2.26
+**Branch**: `main`
+
+### Summary
+
+Adapted sub2api-quota-extension (0304d2a: rebased 5 hunks on v0.2.26 retaining opsService/opsMonitoring, reused nativeRefreshKey as native_usage for scriptless Gemini API-key accounts, added C1/C2 regression tests), aligned all five build.yml defaults to v0.2.26 (eval 8e7d503, gemini b28fceb, template 91eed29, root efc0950), updated root/template READMEs, Codex manual fixture, and six backend specs, and passed standalone quota build, argument-free combined build, 1440x900 Chromium UI checks, and read-only cross-review.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `efc0950` | chore: upgrade plugin delivery and specs to Sub2API v0.2.26 |
+
+### Status
+
+[OK] **Completed**
