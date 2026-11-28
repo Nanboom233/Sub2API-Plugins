@@ -1,0 +1,9 @@
+{"file": ".trellis/spec/guides/index.md", "reason": "Shared rules: Python cache prevention, GitHub credentials, code reuse"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend baseline, build entry, pre-development checklist"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Plugin patch layout and build-kit ownership"}
+{"file": ".trellis/spec/backend/api-key-quota.md", "reason": "Quota provider wiring and refresh-key / stale-result contracts touched by the rebase"}
+{"file": ".trellis/spec/backend/minimal-linux-delivery.md", "reason": "Workflow upstream_tag default, argument-free build.py, binary version rules"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Build verification and anti-bloat rules"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "i18n parity, vue-tsc, vite build rules for accountUsageRefresh.ts"}
+{"file": ".trellis/tasks/11-29-adapt-plugins-v0-2-26/research/v0-2-26-upstream-and-patch-audit.md", "reason": "v0.2.26 rejected hunks, merge rules, false simplifications, version pins"}
+{"file": ".trellis/tasks/11-29-adapt-plugins-v0-2-26/research/v0-2-26-quota-functional-conflict-audit.md", "reason": "Functional conflict verdicts, C1/C2 fixes, focused test commands"}
