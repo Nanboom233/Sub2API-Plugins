@@ -1,0 +1,14 @@
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Verify submodule structure, flat tests/, zero new plugin tests in patch, and existing upstream fixture exception (line 85)"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Verify anti-bloat, focused tests, gofmt, and build gates"}
+{"file": ".trellis/spec/backend/minimal-linux-delivery.md", "reason": "Verify 6-repo build-kit SHA-256 alignment and v0.2.26 standalone/combined builds"}
+{"file": ".trellis/tasks/11-29-gemini-decision-api/research/google-decisions-api-spec.md", "reason": "Verify wire contract, snake_case usage decoding, and official pricing"}
+{"file": ".trellis/tasks/11-29-gemini-decision-api/research/anti-bloat-seam-verification.md", "reason": "Verify zero overlap with existing plugins and all keep/cut boundaries"}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "Verify errors.Is cancellation, body closure, non-failover 4xx, and non-replay 2xx"}
+{"file": ".trellis/spec/backend/logging-guidelines.md", "reason": "Verify zero secret/body/prompt logging and synthetic credentials"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Verify active backend spec index and STE documentation rules"}
+{"file": ".trellis/spec/backend/gemini-decisions.md", "reason": "Verify Gemini Decisions executable contracts, signatures, error matrix, and tests"}
+{"file": ".trellis/tasks/11-29-gemini-decision-api/research/systemone-bridge-deepseek.md", "reason": "Verify System One bridge schema and billing contracts"}
+{"file": ".trellis/tasks/11-29-gemini-decision-api/research/systemone-bridge-glm.md", "reason": "Verify System One bridge routing and zero-overlap contracts"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Verify zero duplication and clean reuse in shared serveDecisions"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Verify cross-layer model, endpoint, ops, and billing consistency"}
+{"file": ".trellis/tasks/11-29-gemini-decision-api/research/plan-audit-gpt.md", "reason": "Verify all TypeSafe non-breakage, redundancy cuts, and edge cases from GPT plan audit"}

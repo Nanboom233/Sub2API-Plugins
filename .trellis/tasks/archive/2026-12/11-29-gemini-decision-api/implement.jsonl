@@ -1,0 +1,16 @@
+{"file": ".trellis/spec/guides/index.md", "reason": "Shared rules: documentation/license boundaries, Python cache prevention, GitHub credential rules, code reuse"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend v0.2.26 baseline, pre-development checklist, and documentation rules"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Plugin submodule layout, flat tests/ annotations, lexical patch ordering, build-kit ownership"}
+{"file": ".trellis/spec/backend/gemini-signature-rectifier.md", "reason": "Reference standalone Gemini plugin contract and ForwardNative boundaries that must remain untouched"}
+{"file": ".trellis/spec/backend/minimal-linux-delivery.md", "reason": "Submodule discovery via .gitmodules, standalone and combined build.py gates, binary delivery rules"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Focused Go tests, anti-bloat rules, gofmt, and build verification standards"}
+{"file": ".trellis/tasks/11-29-gemini-decision-api/research/google-decisions-api-spec.md", "reason": "Primary Google Gemini Decisions API request, response, snake_case usage, and $0.10/1M pricing specification"}
+{"file": ".trellis/tasks/11-29-gemini-decision-api/research/upstream-v026-and-plugin-architecture.md", "reason": "Upstream v0.2.26 systemone pattern, /v1beta middleware chain, reusable service hooks, and cross-plugin overlap audit"}
+{"file": ".trellis/tasks/11-29-gemini-decision-api/research/anti-bloat-seam-verification.md", "reason": "Exact v0.2.26 file:line proofs for pricing, Composite body-model seam, Vertex serviceaccount predicate, zero-overlap helpers, and URL contract"}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "Cancellation with errors.Is, response body closure, and bounded retry contracts"}
+{"file": ".trellis/spec/backend/logging-guidelines.md", "reason": "Private-data boundaries: never log API keys, bodies, or prompt text; synthetic test credentials"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Single owner for payload extraction and zero copy-paste helpers"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Cross-layer contract consistency across routes, handler, service, securityaudit, and billing"}
+{"file": ".trellis/tasks/11-29-gemini-decision-api/research/systemone-bridge-deepseek.md", "reason": "System One to Gemini Decisions cross-check audit (DeepSeek)"}
+{"file": ".trellis/tasks/11-29-gemini-decision-api/research/systemone-bridge-glm.md", "reason": "System One to Gemini Decisions cross-check audit (GLM)"}
+{"file": ".trellis/tasks/11-29-gemini-decision-api/research/plan-audit-gpt.md", "reason": "Pristine v0.2.26 TypeSafe non-breakage and anti-redundancy plan audit (GPT high)"}
