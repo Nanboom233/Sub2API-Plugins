@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 13
-- **Last Active**: 2026-11-29
+- **Total Sessions**: 14
+- **Last Active**: 2026-12-02
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~372 | Active |
+| `journal-1.md` | ~396 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 14 | 2026-12-02 | Add Gemini Decisions plugin and System One routing | `3026636`, `85423e0`, `bf0b5be` | `main` |
 | 13 | 2026-11-29 | Adapt plugins to Sub2API v0.2.26 | `efc0950` | `main` |
 | 12 | 2026-11-25 | Adapt and simplify plugins for Sub2API v0.2.25 | `86f12c1` | `main` |
 | 11 | 2026-11-22 | Align template and plugin CI workflows to Go 1.27.4 and Sub2API v0.2.24 | `5b813d9` | `main` |

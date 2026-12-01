@@ -370,3 +370,27 @@ Adapted sub2api-quota-extension (0304d2a: rebased 5 hunks on v0.2.26 retaining o
 ### Status
 
 [OK] **Completed**
+
+
+## Session 14: Add Gemini Decisions plugin and System One routing
+<!-- trellis-session: v=2 fp=22dd1a3bfd59fe84 -->
+
+**Date**: 2026-12-02
+**Task**: Add Gemini Decisions plugin and System One routing
+**Branch**: `main`
+
+### Summary
+
+Added plugins/gemini-decisions on Sub2API v0.2.26: native POST /v1beta/decisions and Gemini-group POST /v1/systemone routing (10-file patch, 0 overlap with other plugins, 63 top-level flat Go tests). Fixed ownership-key, channel-restriction, prefix, and native-scope edge cases through three review rounds (GLM, DeepSeek, Codex, Flash all PASS). Synced backend specs and README. Plugin commits 3026636 and 85423e0 live in the submodule; root commit bf0b5be. Not pushed; remote repo not created.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `3026636` | chore(build): add standalone Gemini Decisions plugin build kit |
+| `85423e0` | feat(gemini): add native Decisions API and System One routing |
+| `bf0b5be` | feat(plugins): add Gemini Decisions plugin and System One routing |
+
+### Status
+
+[OK] **Completed**
