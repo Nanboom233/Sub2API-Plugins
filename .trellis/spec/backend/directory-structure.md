@@ -96,7 +96,7 @@ The quota plugin lives at `plugins/sub2api-quota-extension`.
 Its [production patch](../../../plugins/sub2api-quota-extension/patches/quota-extension.patch) extends native account usage.
 See [API Key Account Usage](./api-key-quota.md) for its service and frontend contracts.
 
-The Gemini plugin lives at `plugins/gemini-signature-rectifier`.
+The signature rectifier plugin lives at `plugins/gemini-signature-rectifier`.
 Its [production patch](../../../plugins/gemini-signature-rectifier/patches/gemini-signature-rectifier.patch) extends native Gemini recovery and rectifier settings.
 Its four flat business suites cover native recovery, settings service, settings handler, and the settings UI:
 
@@ -111,6 +111,24 @@ plugins/gemini-signature-rectifier/
 ```
 
 See [Gemini Native Signature Rectifier](./gemini-signature-rectifier.md) for executable contracts and suite links.
+
+The Gemini Decisions plugin lives at `plugins/gemini-decisions`.
+Its [production patch](../../../plugins/gemini-decisions/patches/gemini-decisions.patch) adds `POST /v1beta/decisions` and routes Gemini `POST /v1/systemone` requests to Decisions.
+It adds three new upstream files, edits six production files and one existing route-coverage fixture, and shares no file with other plugins.
+Its five flat business suites cover the protocol helper, service, handler, routes, and prompt audit:
+
+```text
+plugins/gemini-decisions/
+├── patches/gemini-decisions.patch
+└── tests/
+    ├── test_gemini_decisions_protocol_test.go
+    ├── test_gemini_decisions_service_test.go
+    ├── test_gemini_decisions_handler_test.go
+    ├── test_gemini_decisions_routes_test.go
+    └── test_gemini_decisions_prompt_audit_test.go
+```
+
+See [Gemini Decisions API](./gemini-decisions.md) for executable contracts and suite links.
 
 Evidence: [repository ignore rules](../../../.gitignore) and [documentation rules](../guides/index.md#documentation-and-manifest-files).
 

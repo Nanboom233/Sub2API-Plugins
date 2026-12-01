@@ -10,3 +10,6 @@
 [submodule "plugins/gemini-signature-rectifier"]
 	path = plugins/gemini-signature-rectifier
 	url = https://github.com/Nanboom233/sub2api-gemini-signature-rectifier
+[submodule "plugins/gemini-decisions"]
+	path = plugins/gemini-decisions
+	url = https://github.com/Nanboom233/sub2api-gemini-decisions

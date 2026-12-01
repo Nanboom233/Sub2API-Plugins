@@ -23,6 +23,7 @@ The installer uses dynamic terminal interaction where supported, plain numbered 
 | [Native Inspection](./native-inspection.md) | Candy/Fingerprint rounds, account patterns, native settings, priority changes, and the Settings tab |
 | [API Key Account Usage](./api-key-quota.md) | Default/custom quota queries, draft previews, native cells, and focused tests |
 | [Gemini Native Signature Rectifier](./gemini-signature-rectifier.md) | Native recovery, settings, error policy, and focused tests |
+| [Gemini Decisions API](./gemini-decisions.md) | Native Decisions route, System One Gemini bridge, eligibility, error policy, billing, and tests |
 | [Binary Delivery](./minimal-linux-delivery.md) | Automatic source download, composition, version warnings, and replacement/restoration |
 | [Persistence](./database-guidelines.md) | Native settings and versioned four-map JSON history |
 | [Error Handling](./error-handling.md) | Actual errors, cancellation and shared bounded retries |
