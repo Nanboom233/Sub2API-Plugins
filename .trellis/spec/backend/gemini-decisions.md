@@ -3,7 +3,7 @@
 ## 1. Scope / Trigger
 
 Use this contract when you change the native Gemini Decisions route, the System One Gemini bridge, billing, or text controls.
-The verified integration baseline is Sub2API v0.2.26.
+The verified integration baseline is Sub2API v0.2.27.
 Owner: [production patch](../../../plugins/gemini-decisions/patches/gemini-decisions.patch).
 
 The plugin adds `POST /v1beta/decisions` for model `gemini-decision-1`.
@@ -73,7 +73,7 @@ EndpointGeminiV1BetaDecisions = "/v1beta/decisions"
 | `server/routes/gateway.go` | Registers `POST /decisions` on `/v1beta`. Adds a body-model fallback to `compositeGeminiTarget`. Dispatches Gemini `/systemone` requests to `SystemOneDecisions`. |
 | `handler/endpoint.go` | Adds the endpoint constant and maps Gemini `/v1beta/decisions` and `/v1/systemone` requests to `/v1beta/decisions`. |
 | `service/billing_service.go` | Adds the `gemini-decision-1` fallback price and an exact bare-name lookup branch. |
-| `service/content_moderation_input.go` | Adds the `gemini_decisions` protocol case. |
+| `service/content_moderation_input.go` | Adds the `gemini_decisions` protocol case to `extractContentModerationInputCore` for semantic and keyword extraction. |
 | `securityaudit/prompt_snapshot.go` | Adds the `gemini_decisions` protocol case. |
 | `service/gateway_forward.go` | Adds two context-gated hooks in `checkChannelPricingRestriction` and `isUpstreamModelRestrictedByChannel` for bridged requests. |
 | `server/routes/prompt_audit_route_coverage_test.go` | Registers `/decisions` and adds `gemini_decisions_handler.go` to `/systemone` in the upstream route-coverage manifest. |
@@ -92,7 +92,8 @@ The handler reads the body through `handleRequestBodyReadError`. This keeps nati
 The handler removes a leading `models/` once. Every later step uses this bare model, including usage records.
 
 The handler admits Gemini groups and Composite groups that resolve to Gemini. Other groups receive Google HTTP 400 before scheduling.
-Moderation and prompt audit run before scheduling with protocol `gemini_decisions`.
+Prompt audit and synchronous moderation run before scheduling with protocol `gemini_decisions`.
+When risk control excludes accounts, legacy moderation defers until account selection.
 
 ### System One bridge routing and translation
 
@@ -114,7 +115,9 @@ Every question requires a non-blank string `instructions` field and a `type` of 
 `noul` criteria accept only `true` and `false`, rename them to `true_description` and `false_description`, keep `""`, and omit `null`.
 `choice` criteria require an object, keep `""`, and map `null` descriptions to `""`.
 `score` criteria require a non-empty array of non-blank strings.
-Moderation and prompt audit run on the original `clientBody` with protocol `typesafe_systemone` and `anthropicSecurityAuditError`.
+
+Prompt audit and synchronous moderation run on the original `clientBody` with protocol `typesafe_systemone` and `anthropicSecurityAuditError`.
+When risk control excludes accounts, legacy moderation defers until account selection.
 
 ### Eligibility, scheduling, and channel restrictions
 
@@ -124,6 +127,12 @@ Vertex Express API key accounts use `AccountTypeServiceAccount`. The predicate t
 
 `GeminiDecisionsExclusions` builds pre-selection exclusions for the effective group.
 The handler merges them with failed account IDs through `mergeAccountIDSets`. Exclusions never consume the account switch budget.
+
+Immediately after account selection, `serveDecisions` calls `rejectSelectedAccountIfModerated` with `selectionReleaseFunc(selection)` before slot waits and profit checks.
+Native requests pass `googleSecurityAuditError`, and bridged requests pass `anthropicSecurityAuditError`.
+On rejection, the helper releases an acquired slot once, writes HTTP 403, and stops the handler before forwarding.
+Excluded accounts skip deferred legacy moderation, and the first checked non-excluded account caches its allow decision across failover.
+
 After selection, the handler checks `IsGeminiDecisionsAccount` once. An ineligible account releases its slot and joins the exclusions.
 
 Selection is stateless. The handler passes empty session and metadata keys.
@@ -227,6 +236,8 @@ When a channel sets `upstream`, `RestrictModels` checks the forwarded target whi
 It returns text from a plain `input` string and from `type == "text"` blocks.
 It also returns question `instructions` and `criteria` text in sorted key order via `slices.Sorted(maps.Keys(...))`.
 It skips media `data`, media `uri`, and other fields inside media blocks.
+In `extractContentModerationInputCore`, `case "gemini_decisions"` assigns `ExtractText` to `parts` and appends it to non-nil `keywordParts`.
+Both semantic and keyword outputs retain literal `<system-reminder>` text, matching native `typesafe_systemone`.
 Bridged `/v1/systemone` requests reuse upstream `typesafe_systemone` moderation and prompt audit on `clientBody`.
 
 ### Diagnostics
@@ -249,6 +260,7 @@ Ops events use kinds `response_error`, `http_error`, and `failover`. Each event 
 | Bridge invalid model, `stream: true`, `assets`, unknown key, invalid `state`, or invalid `instructions`/`criteria` | Anthropic HTTP 400 (`invalid_request_error`). No scheduling. |
 | No account available before any failover | `classifyNoAccountErrorFromGin` and `classifySelectionFailureError` set status and type. Handler marks capacity unless model is missing. |
 | Selected account is not eligible | Release its slot and exclude it without a switch charge. |
+| Selected non-excluded account fails deferred moderation | Release an acquired slot once, write Google or Anthropic HTTP 403, and stop without forwarding or failover. |
 | Upstream 400, 413, or 422 | Read via `s.readUpstreamErrorBody`. Return `GeminiDecisionsUpstreamError` without account-state change or failover. Bridge keeps status with fixed message. |
 | Other non-2xx status | Read via `s.readUpstreamErrorBody`, check `ctx.Err()`, then call `RateLimitService.HandleUpstreamError` once. |
 | Failover status or account disabled by policy | Return `UpstreamFailoverError` with bounded error body. Handler selects another account. |
@@ -275,13 +287,13 @@ Bad: a native `/v1beta/decisions` request loses an explicit account mapping targ
 
 ## 6. Tests Required
 
-All five business suites live directly under the flat `tests/` directory of the plugin (63 top-level tests, 2,473 lines):
+All five business suites live directly under the flat `tests/` directory of the plugin:
 
 | Suite | Native package | Assertion points |
 | --- | --- | --- |
 | [Protocol](../../../plugins/gemini-decisions/tests/test_gemini_decisions_protocol_test.go) | `internal/pkg/geminidecisions` | Model boundary, opaque rewrite, snake_case usage, text boundaries, System One request/response translation, extra-answer drop, `block_reason` checks |
-| [Service](../../../plugins/gemini-decisions/tests/test_gemini_decisions_service_test.go) | `internal/service` | Eligibility, URL and headers, native mapping target preservation, client errors, failover, non-replay, transport errors, pricing, moderation |
-| [Handler](../../../plugins/gemini-decisions/tests/test_gemini_decisions_handler_test.go) | `internal/handler` | Native and bridge flows, bare/prefixed Composite claims in both scheduler modes, four-source restrictions, safety blocks, projection errors, billing policy, native TypeSafe preservation |
+| [Service](../../../plugins/gemini-decisions/tests/test_gemini_decisions_service_test.go) | `internal/service` | Eligibility, URL and headers, native mapping target preservation, client errors, failover, non-replay, transport errors, pricing, semantic and keyword moderation |
+| [Handler](../../../plugins/gemini-decisions/tests/test_gemini_decisions_handler_test.go) | `internal/handler` | Native/bridge flows, deferred moderation and failover reuse, bare/prefixed Composite claims, four-source restrictions, safety blocks, projection errors, billing policy, TypeSafe preservation |
 | [Routes](../../../plugins/gemini-decisions/tests/test_gemini_decisions_routes_test.go) | `internal/server/routes` | Google auth, body allowlist, Composite body restoration, System One platform dispatch, ambiguous ownership fallback, duplicate-key rejection, full-stack bridge 200, endpoint metadata |
 | [Prompt audit](../../../plugins/gemini-decisions/tests/test_gemini_decisions_prompt_audit_test.go) | `internal/securityaudit` | Text extraction without media data or addresses |
 
@@ -308,3 +320,6 @@ Correct: send one request per account, return results or errors, and let the han
 
 Wrong: pass the upstream `Content-Type` to `c.Data` or call `RateLimitService.HandleUpstreamError` before checking 400, 413, and 422.
 Correct: write `application/json`, and return client errors 400, 413, and 422 before mutating account state.
+
+Wrong: omit `rejectSelectedAccountIfModerated` in `serveDecisions` or leave `keywordParts` empty in `extractContentModerationInputCore`.
+Correct: run the selected-account moderation gate immediately after selection, and feed `ExtractText` to both `parts` and non-nil `keywordParts`.

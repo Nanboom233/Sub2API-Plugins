@@ -2,7 +2,7 @@
 
 ## 1. Scope / Trigger
 
-The `sub2api-quota-extension` plugin adds default upstream quota detection and custom JavaScript queries on Sub2API v0.2.26.
+The `sub2api-quota-extension` plugin adds default upstream quota detection and custom JavaScript queries on Sub2API v0.2.27.
 Both paths use the existing account-management usage column for API-key accounts.
 Both paths synchronize account scheduling state from reported balance and window utilization.
 Default detection also synchronizes native account expiration and shares unsupported probe memoization with billing probes.
@@ -237,6 +237,9 @@ Disable testing for blank code or an active request. Display results and amber e
 Ignore obsolete test output after script, effective connection, account, or modal changes.
 Use no editor package, example button, subtitle, or nested card.
 
+Clear the entered create-form script when the modal resets.
+Preserve native scheduling-threshold resets in that same reset handler.
+
 ### Display and refresh
 
 Without a script, add general usage requests only for standard-cell API-key platforms with a nonempty `base_url`.
@@ -344,6 +347,8 @@ Check stale success and failure, same-key overlap, unchanged-key reuse, and nati
 Check immediate saved-configuration refresh outside the viewport and script removal that clears obsolete state.
 Use [the shared editor suite](../../../plugins/sub2api-quota-extension/tests/test_quota_editor.test.ts) for editor behavior and form wiring.
 Preserve existing default-error, placeholder, local-information, and zero-balance cases.
+Check that create-modal resets clear the entered script and preserve native threshold defaults.
+
 Frontend and handler cases consume mapped output without repeating the backend result matrix.
 Keep all tests and support flat under plugin `tests/`. Add no platform, period, race, coverage, browser, or container acceptance matrix.
 Use the default build once for integration. Reuse unchanged helper, cache, installer, and composition evidence.
