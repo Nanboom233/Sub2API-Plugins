@@ -394,3 +394,25 @@ Added plugins/gemini-decisions on Sub2API v0.2.26: native POST /v1beta/decisions
 ### Status
 
 [OK] **Completed**
+
+
+## Session 15: Adapt plugins to Sub2API v0.2.27
+<!-- trellis-session: v=2 fp=89bf6372c75bd50d -->
+
+**Date**: 2026-12-03
+**Task**: Adapt plugins to Sub2API v0.2.27
+**Branch**: `main`
+
+### Summary
+
+Adapted gemini-decisions (3e3f478: rebased content_moderation_input.go into extractContentModerationInputCore with keywordParts, integrated rejectSelectedAccountIfModerated at native gateway_systemone order, added fast-path and 8 deferred-moderation failover subtests) and sub2api-quota-extension (6a559bf: rebased CreateAccountModal resetForm retaining native threshold resets and quotaScript clearing, added reset Vitest), aligned all six build.yml defaults and 13 shared build-kit files across root and five submodules (eval 2b2b619, rectifier b16ddcf, template 2034c60, root 9a1d9a6), updated root/template READMEs and seven backend specs, and passed unfiltered 5-package Decisions tests, standalone Decisions/Quota builds, argument-free combined build, 1440x900 Chromium UI checks, and three-party independent reviews (GPT, DeepSeek, Gemini inherit).
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `9a1d9a6` | chore: upgrade plugin delivery and specs to Sub2API v0.2.27 |
+
+### Status
+
+[OK] **Completed**

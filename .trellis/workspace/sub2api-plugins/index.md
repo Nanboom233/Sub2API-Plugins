@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 14
-- **Last Active**: 2026-12-02
+- **Total Sessions**: 15
+- **Last Active**: 2026-12-03
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~396 | Active |
+| `journal-1.md` | ~418 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 15 | 2026-12-03 | Adapt plugins to Sub2API v0.2.27 | `9a1d9a6` | `main` |
 | 14 | 2026-12-02 | Add Gemini Decisions plugin and System One routing | `3026636`, `85423e0`, `bf0b5be` | `main` |
 | 13 | 2026-11-29 | Adapt plugins to Sub2API v0.2.26 | `efc0950` | `main` |
 | 12 | 2026-11-25 | Adapt and simplify plugins for Sub2API v0.2.25 | `86f12c1` | `main` |
