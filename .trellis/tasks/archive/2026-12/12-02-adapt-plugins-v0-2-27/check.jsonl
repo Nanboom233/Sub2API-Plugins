@@ -1,0 +1,7 @@
+{"file": ".trellis/spec/backend/gemini-decisions.md", "reason": "Verify D1 selected-account gate placement, slot release, error envelopes, D2 keyword extraction, and 5-package unfiltered test gate"}
+{"file": ".trellis/spec/backend/api-key-quota.md", "reason": "Verify CreateAccountModal resetForm() preserves native threshold resets and clears quotaScript"}
+{"file": ".trellis/spec/backend/minimal-linux-delivery.md", "reason": "Verify 6-repo workflow default alignment, 13-file shared build-kit SHA-256 parity, and v0.2.27 VERSION update"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Focused verification, anti-bloat, and untouched parallel work checks"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Verify i18n, vue-tsc, vite build, Vitest, and Chromium 1440x900 checks"}
+{"file": ".trellis/tasks/12-02-adapt-plugins-v0-2-27/research/v0-2-27-upstream-and-patch-audit.md", "reason": "Baseline audit evidence for patch counts, hashes, version pins, and Section 8 parity"}
+{"file": ".trellis/tasks/12-02-adapt-plugins-v0-2-27/research/v0-2-27-functional-conflict-audit.md", "reason": "86-commit conflict audit reference"}

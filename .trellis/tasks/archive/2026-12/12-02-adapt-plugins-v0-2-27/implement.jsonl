@@ -1,0 +1,10 @@
+{"file": ".trellis/spec/guides/index.md", "reason": "Shared rules: Python cache prevention, unauthenticated public reads, GitHub credential gate, code reuse"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend baseline, build entry, pre-development checklist, English spec writing rules"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Plugin patch layout, flat tests/, and build-kit ownership across root and 5 submodules"}
+{"file": ".trellis/spec/backend/gemini-decisions.md", "reason": "Decisions moderation, System One bridge, slot release, error envelopes, and unfiltered 5-package test contract"}
+{"file": ".trellis/spec/backend/api-key-quota.md", "reason": "Quota create-modal resetForm() and QuotaScriptEditor modal-state boundary"}
+{"file": ".trellis/spec/backend/minimal-linux-delivery.md", "reason": "Workflow upstream_tag default, argument-free build.py, binary version rules, shared build-kit parity"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Focused build verification, anti-bloat rules, and commit boundary"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "i18n parity, vue-tsc, vite build, and staged Vitest rules for CreateAccountModal.vue"}
+{"file": ".trellis/tasks/12-02-adapt-plugins-v0-2-27/research/v0-2-27-upstream-and-patch-audit.md", "reason": "v0.2.27 upstream facts, rejected hunks A1/A2, executed D1/D2 counterexamples, Section 8 moderation parity, 36 version pins, 13-file SHA-256 parity"}
+{"file": ".trellis/tasks/12-02-adapt-plugins-v0-2-27/research/v0-2-27-functional-conflict-audit.md", "reason": "Full 86-commit semantic conflict audit across all 4 plugins and build/installer"}
