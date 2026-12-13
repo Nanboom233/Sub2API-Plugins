@@ -1,0 +1,18 @@
+{"file": ".trellis/spec/guides/index.md", "reason": "Doc/README/spec edit boundaries, LGPL-3.0-or-later license, bytecode cleanup, and no unsolicited .gitmodules or GitHub ops"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Reuse upstream native helpers (nativeAnthropicMessagesURL, buildAnthropicMessagesURL, GetAnthropicProtocolBaseURL, GetCNProtocolBaseURL, normalizeDeepSeekResponsesRequestBody, narrowCompositeDecision pattern)"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "NO BREAKING CHANGES TOWARDS Sub2API (zero CompositeModelOwnership struct changes), gofmt, ASD-STE100 comments, and build gates"}
+{"file": ".trellis/spec/backend/minimal-linux-delivery.md", "reason": "Clean -U3 LF-only patches, d>=4 multi-plugin coexistence, single-pass build verification, and 5-target outputs"}
+{"file": ".trellis/spec/backend/gemini-decisions.md", "reason": "Gemini Decisions routing, System One bridge contract (line 103 approved update), pricing, and test requirements"}
+{"file": ".trellis/spec/backend/api-key-quota.md", "reason": "API-key quota script contract, proxy identity pause clearing, AccountUsageCell override, and scheduler projection"}
+{"file": ".trellis/spec/backend/database-guidelines.md", "reason": "Account repo SQL invariants and non-destructive JSONB extra updates"}
+{"file": ".trellis/spec/backend/native-inspection.md", "reason": "Codex Candy Eval inspection contract, DegradedRemoveModels lock, and codex_eval_inspection_* preservation"}
+{"file": ".trellis/spec/backend/gemini-signature-rectifier.md", "reason": "Gemini native /v1beta ForwardNative rectifier contract and non-interference with Claude Forward"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "AccountUsageCell and modal edit conventions"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "Non-mutating props and EditAccountModal extra assembly ordering"}
+{"file": ".trellis/tasks/12-13-sync-plugins-v0229/research/v0229-converged-plan-audit.md", "reason": "AUTHORITATIVE converged Gate 1 plan (GD-A1-2, GD-A3-1, QE-A1-1/A2-1/A3-1, CC-A1/A2/A3, GSR-C, TOOL-C, ASD-STE100 comments, exact d>=4 coordinates)"}
+{"file": ".trellis/tasks/12-13-sync-plugins-v0229/research/audit-gemini-decisions-and-quota-ext.md", "reason": "Full v0.2.27->v0.2.29 hunk inventory and 13-file coexistence matrix for gemini-decisions and sub2api-quota-extension"}
+{"file": ".trellis/tasks/12-13-sync-plugins-v0229/research/audit-candy-rectifier-and-tooling.md", "reason": "Full v0.2.27->v0.2.29 inventory and upstream verification for codex-candy-eval, gemini-signature-rectifier, template, and root tooling"}
+{"file": ".trellis/tasks/12-13-sync-plugins-v0229/research/fix-plan-structural-audit.md", "reason": "AUTHORITATIVE converged post-final-check fix spec (C1 0-line !IsOpenAI() guard, M1, M3, M-LIVE-1, M-LIVE-2+3(a), and explicitly rejected items)"}
+{"file": ".trellis/tasks/12-13-sync-plugins-v0229/research/acp-content-parse-audit.md", "reason": "AUTHORITATIVE ACP parseACPSessionUpdate .content array parse bug fix spec (net -4 lines with gjson, fake agent + unit regression tests)"}
+{"file": ".trellis/tasks/12-13-sync-plugins-v0229/research/final-check-codex-v2-verification.md", "reason": "AUTHORITATIVE Wave 7 Blocker 1 fix spec (Antigravity empty base_url guard in sendCodexGeminiEvaluation, +3 patch / +2 test lines)"}
+{"file": ".trellis/tasks/12-13-sync-plugins-v0229/research/account-usage-cell-spec-option2-audit.md", "reason": "AUTHORITATIVE Wave 7 Option 2 fix spec (3 exact AccountUsageCell.spec.ts hunks in quota-extension.patch, +1 net source line, 99 passed | 2 skipped, plus spec sentences)"}

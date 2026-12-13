@@ -1,0 +1,14 @@
+{"file": ".trellis/spec/guides/index.md", "reason": "Verify zero unsolicited README/spec/.gitmodules edits, clean bytecode hygiene, and no GitHub credential use"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Verify CC-A1 deletes custom/dead code and reuses upstream native helpers, QE-A2-1 removes duplicated probe deletions, and GD-A1-2 reuses narrowing pattern"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Verify NO BREAKING CHANGES TOWARDS Sub2API, zero upstream struct edits, ASD-STE100 comments, gofmt, and zero regressions"}
+{"file": ".trellis/spec/backend/minimal-linux-delivery.md", "reason": "Verify zero-offset standalone apply, 4-plugin root build, 5-plugin bidirectional apply (d>=4), and fresh v0.2.29 binaries"}
+{"file": ".trellis/spec/backend/gemini-decisions.md", "reason": "Verify GD-A1-2 /v1/systemone narrowing, valid-body tests, and exact 1-sentence spec parity on line 103"}
+{"file": ".trellis/spec/backend/api-key-quota.md", "reason": "Verify QE-A1-1 EditAccountModal sanitizer order, QE-A2-1 proxy-only pause clear, and QE-A3-1 AccountUsageCell contract"}
+{"file": ".trellis/spec/backend/native-inspection.md", "reason": "Verify CC-A1/A2/A3 fixes, DegradedRemoveModels unchanged, and codex_eval_inspection_* preservation"}
+{"file": ".trellis/spec/backend/gemini-signature-rectifier.md", "reason": "Verify zero functional drift in gemini-signature-rectifier and clean v0.2.29 rebase"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "Verify EditAccountModal and AccountUsageCell frontend tests pass"}
+{"file": ".trellis/tasks/12-13-sync-plugins-v0229/research/v0229-converged-plan-audit.md", "reason": "AUTHORITATIVE Gate 2 verification baseline: exact included/dropped scope, net line deltas, coexistence coordinates, and ASD-STE100 comments"}
+{"file": ".trellis/tasks/12-13-sync-plugins-v0229/research/fix-plan-structural-audit.md", "reason": "AUTHORITATIVE Gate 2 post-final-check verification baseline for C1, M1, M3, M-LIVE-1, M-LIVE-2+3(a), and rejected items"}
+{"file": ".trellis/tasks/12-13-sync-plugins-v0229/research/acp-content-parse-audit.md", "reason": "AUTHORITATIVE Gate 2 verification baseline for ACP parseACPSessionUpdate .content array parse fix and regression tests"}
+{"file": ".trellis/tasks/12-13-sync-plugins-v0229/research/final-check-codex-v2-verification.md", "reason": "AUTHORITATIVE Gate 2 Wave 7 baseline for Blocker 1 Antigravity empty base_url guard and regression test"}
+{"file": ".trellis/tasks/12-13-sync-plugins-v0229/research/account-usage-cell-spec-option2-audit.md", "reason": "AUTHORITATIVE Gate 2 Wave 7 baseline for Option 2 AccountUsageCell.spec.ts hunks, 99 passed | 2 skipped verification, and spec sentences"}
