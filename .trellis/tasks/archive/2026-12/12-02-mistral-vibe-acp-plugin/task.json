@@ -1,0 +1,40 @@
+{
+  "id": "sub2api-mistral-provider",
+  "name": "sub2api-mistral-provider",
+  "title": "Mistral provider plugin with Vibe quota, managed vibe-acp runtime, and native budget support",
+  "description": "Create plugins/sub2api-mistral-provider on Sub2API v0.2.27 supporting Mistral single-key API accounts, Mode 1 vibe_http, Mode 2 managed vibe-acp runtime with McpBridge, same-key allow_api_fallback, Mistral model catalog, and standalone MistralQuotaCell budget bars.",
+  "status": "completed",
+  "dev_type": null,
+  "scope": "sub2api-mistral-provider",
+  "package": null,
+  "priority": "P2",
+  "creator": "sub2api-plugins",
+  "assignee": "sub2api-plugins",
+  "createdAt": "2026-12-02",
+  "completedAt": "2026-12-13",
+  "branch": "main",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [
+    "12-13-sync-plugins-v0229"
+  ],
+  "parent": null,
+  "relatedFiles": [
+    "plugins/sub2api-mistral-provider/patches/0001-platform-catalog.patch",
+    "plugins/sub2api-mistral-provider/patches/0002-runtime-install.patch",
+    "plugins/sub2api-mistral-provider/patches/0003-runtime-session.patch",
+    "plugins/sub2api-mistral-provider/patches/0004-gateway-forwarding.patch",
+    "plugins/sub2api-mistral-provider/patches/0005-quota-account-policy.patch",
+    "plugins/sub2api-mistral-provider/patches/0006-admin-ui.patch",
+    "plugins/sub2api-mistral-provider/tests/test_mistral_acp_runtime_test.go",
+    "plugins/sub2api-mistral-provider/tests/test_mistral_service_test.go",
+    "plugins/sub2api-mistral-provider/tests/test_mistral_handler_test.go",
+    "plugins/sub2api-mistral-provider/tests/test_account_repo_mistral_quota_test.go",
+    "plugins/sub2api-mistral-provider/tests/test_mistral_account_ui.test.ts"
+  ],
+  "notes": "",
+  "meta": {}
+}
