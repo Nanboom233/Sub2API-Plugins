@@ -416,3 +416,27 @@ Adapted gemini-decisions (3e3f478: rebased content_moderation_input.go into extr
 ### Status
 
 [OK] **Completed**
+
+
+## Session 16: Sync Sub2API plugins to v0.2.29 and deliver Mistral provider
+<!-- trellis-session: v=2 fp=3d58e94331db682f -->
+
+**Date**: 2026-12-13
+**Task**: Sync Sub2API plugins to v0.2.29 and deliver Mistral provider
+**Branch**: `main`
+
+### Summary
+
+Committed aligned build-kit perf updates and Sub2API v0.2.29 / Go 1.27.5 sync across all five registered plugin submodules and root (with specs, README, and workflow updates), committed standalone sub2api-mistral-provider locally (build kit + v0.2.29 provider/vibe-acp/quota/UI with live-verified ACP fixes), verified all 20 release binaries and zero-regression test suites, and archived both tasks.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `b715791` | perf(build): disable DWARF and isolate installer GOCACHE |
+| `4eb9b75` | chore(plugins): upgrade plugin delivery and specs to Sub2API v0.2.29 |
+| `ccef48d` | chore(trellis): update check agents and hooks to read-only review |
+
+### Status
+
+[OK] **Completed**
