@@ -11,6 +11,7 @@
 | [sub2api-quota-extension](https://github.com/Nanboom233/sub2api-quota-extension) | API Key 账户额度查询和自定义额度脚本 |
 | [sub2api-gemini-signature-rectifier](https://github.com/Nanboom233/sub2api-gemini-signature-rectifier) | 原生 Gemini 思考签名 HTTP 400 自动整流与独立后台开关 |
 | [sub2api-gemini-decisions](https://github.com/Nanboom233/sub2api-gemini-decisions) | 原生 Gemini Decisions API 与 System One 路由 |
+| [sub2api-mistral-provider](https://github.com/Nanboom233/sub2api-mistral-provider) | Mistral 平台支持（vibe_http / vibe_acp / payg）、限流回退与额度展示 |
 | [sub2api-plugin-template](https://github.com/Nanboom233/sub2api-plugin-template) | 创建新插件的模板 |
 
 ## Installation

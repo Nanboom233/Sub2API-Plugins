@@ -13,3 +13,6 @@
 [submodule "plugins/gemini-decisions"]
 	path = plugins/gemini-decisions
 	url = https://github.com/Nanboom233/sub2api-gemini-decisions
+[submodule "plugins/sub2api-mistral-provider"]
+	path = plugins/sub2api-mistral-provider
+	url = https://github.com/Nanboom233/sub2api-mistral-provider
