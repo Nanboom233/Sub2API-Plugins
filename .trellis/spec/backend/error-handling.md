@@ -61,6 +61,8 @@ Preserve context cancellation, timeout causes, and stream closure.
 `executeModel` closes the response on completion and uses `context.AfterFunc` to close it on cancellation.
 Keep background task lifetime separate from the completed HTTP start request.
 Explicit stop must cancel the task and supplier request.
+Settle SSE proxy tap readers on `data: [DONE]` so client close before upstream EOF keeps the reply complete.
+Flush buffered SSE frames only on `nil` or `io.EOF` read errors so mid-frame cancellation preserves `errors.Is` semantics.
 
 Record asynchronous failures in their result or sample fields. Keep existing error truncation.
 Cancellation stops active streams, retry waits, and later sends. Release each response before the next wait or attempt.

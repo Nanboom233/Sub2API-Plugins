@@ -3,7 +3,7 @@
 ## 1. Scope / Trigger
 
 Use this contract when you change the native Gemini Decisions route, the System One Gemini bridge, billing, or text controls.
-The verified integration baseline is Sub2API v0.2.27.
+The verified integration baseline is Sub2API v0.2.29.
 Owner: [production patch](../../../plugins/gemini-decisions/patches/gemini-decisions.patch).
 
 The plugin adds `POST /v1beta/decisions` for model `gemini-decision-1`.
@@ -100,7 +100,7 @@ When risk control excludes accounts, legacy moderation defers until account sele
 On `POST /v1/systemone`, the route wrapper checks `getGroupPlatform(c) == service.PlatformGemini`.
 Pure Gemini groups and Composite groups that resolve to Gemini enter `SystemOneDecisions`.
 Pure TypeSafe groups and non-Gemini groups stay on `GatewayHandler.SystemOne`.
-When no explicit route or platform detection resolves to Gemini, mixed Composite groups without one exact Gemini claim stay on `GatewayHandler.SystemOne`.
+When no explicit route or platform detection resolves to Gemini, mixed Composite groups that also contain an eligible TypeSafe account or lack an exact Gemini claim stay on `GatewayHandler.SystemOne`.
 Ambiguous exact claims from both TypeSafe and Gemini also stay on `GatewayHandler.SystemOne`.
 `SystemOneDecisions` rechecks `effectiveAPIKeyPlatform(c, apiKey) == service.PlatformGemini` and returns Anthropic HTTP 404 otherwise.
 

@@ -4,7 +4,7 @@
 
 Use [administrator evaluation](./runtime-installation.md), [native inspection](./native-inspection.md), and [binary delivery](./minimal-linux-delivery.md) for current contracts.
 Delivery uses the selected upstream tag on Linux amd64/arm64, Darwin amd64/arm64, and Windows amd64.
-Sub2API v0.2.27 is the verified integration baseline.
+Sub2API v0.2.29 is the verified integration baseline.
 Installer version mismatches produce warnings and require explicit confirmation. Matching executable versions need no version prompt.
 The common build downloads upstream source and discovers initialized plugin submodules with production patches under `plugins/`.
 Each plugin and the template retain a complete aligned build kit. Local builds and CI use the same argument-free entry.
@@ -56,6 +56,14 @@ Keep tests synthetic. Do not expose credentials in fixtures, logs, or reports.
 Use existing result and error owners.
 Review handler, service, runtime, and page fields together when a contract changes.
 Keep generated output outside the user package and work commits.
+
+### No Breaking Changes Towards Sub2API
+
+Do not introduce breaking changes to upstream Sub2API.
+Keep upstream function signatures, struct fields, HTTP routes, JSON payloads, and database schemas unchanged for existing platforms.
+Keep all plugin behavior strictly additive and scoped to the target plugin or platform.
+Do not alter behavior, defaults, error responses, or UI flows for unrelated upstream platforms.
+Update existing upstream test fixtures only for registered platform lists or native assertions that contradict a documented plugin contract.
 
 Compatibility profiles, legacy migrations, shims, and multi-version adapters are retired mechanisms.
 Gateway private keys, directed billing, activation, maintenance, and universal builders are retired mechanisms.

@@ -2,7 +2,7 @@
 
 ## 1. Scope / Trigger
 
-Use this contract for the evaluation plugin on Sub2API v0.2.27.
+Use this contract for the evaluation plugin on Sub2API v0.2.29.
 Production source lives in the [plugin patches](../../../plugins/codex-candy-eval/patches/), applied in lexical filename order.
 The [integration patch](../../../plugins/codex-candy-eval/patches/0007-sub2api-integration.patch) adds native routes, initialization, sidebar, URL resolution, page bypass, and navigation translations.
 The current implementation replaces the historical internal-key, activation, billing, maintenance and recovery designs.
@@ -55,9 +55,14 @@ Responses-Lite requests and bound SIWC-token requests retain their existing mode
 Non-Lite OpenAI OAuth requests set `store:false`, add missing instructions, and convert string input content to `input_text` blocks.
 
 The evaluation model catalog reuses native raw discovery for OpenAI and default/mapped catalogs for Anthropic, Gemini, and Antigravity.
+Ollama Cloud accounts use native `GetOllamaCloudOutboundModels` and `DefaultOllamaCloudModelIDs`, and show the `Ollama Cloud` label.
 Chat Completions, Anthropic Messages, and Gemini GenerateContent accounts convert requests and stream Responses SSE events back.
 Antigravity API key accounts follow native model routing: `gemini-*` uses Gemini. Other models use Anthropic Messages.
 Keep other Antigravity credential types on their existing transport path.
+
+Multi-protocol API-key accounts resolve Anthropic URLs with `GetAnthropicProtocolBaseURL` and `nativeAnthropicMessagesURL`, without the beta query parameter.
+Adaptive Responses requests use `GetCNProtocolBaseURL(APIProtocolResponses)` and `normalizeDeepSeekResponsesRequestBody`.
+Reject empty base URLs on non-official platforms instead of falling back to official OpenAI, Anthropic, or Gemini endpoints.
 
 Preserve native stream completion behavior through the evaluation adapter.
 Use `apicompat.FinalizeAnthropicResponsesStream` for Anthropic EOF or `[DONE]` handling.

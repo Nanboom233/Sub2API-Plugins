@@ -2,7 +2,7 @@
 
 ## 1. Scope / Trigger
 
-The `sub2api-quota-extension` plugin adds default upstream quota detection and custom JavaScript queries on Sub2API v0.2.27.
+The `sub2api-quota-extension` plugin adds default upstream quota detection and custom JavaScript queries on Sub2API v0.2.29.
 Both paths use the existing account-management usage column for API-key accounts.
 Both paths synchronize account scheduling state from reported balance and window utilization.
 Default detection also synchronizes native account expiration and shares unsupported probe memoization with billing probes.
@@ -137,6 +137,7 @@ Validate and normalize bulk `quota_script` input through the existing string-or-
 Remove cleared managed keys from JSONB. Do not leave JSON null values.
 
 Single and bulk account updates clear only pauses whose reason starts with `apikey_quota_`.
+Evaluate `probeIdentityChanged` after `input.ProxyID` and upstream probe cleanup. Proxy-only saves clear quota pauses without duplicating probe flag deletions.
 Use the existing update transaction and synchronize scheduler snapshots after commit.
 Failed validation must leave persisted state unchanged. Preserve non-quota pauses in mixed batches and during concurrent updates.
 
@@ -239,12 +240,15 @@ Use no editor package, example button, subtitle, or nested card.
 
 Clear the entered create-form script when the modal resets.
 Preserve native scheduling-threshold resets in that same reset handler.
+Assemble `quota_script` extra fields in `EditAccountModal` before upstream `auto_reset_credit_*` cleanup.
 
 ### Display and refresh
 
 Without a script, add general usage requests only for standard-cell API-key platforms with a nonempty `base_url`.
 Keep existing multi-protocol eligibility and native platform cells for those accounts.
 With a script, use the standard API-key remote quota display for every API-key platform.
+Hide the native `account.ollama_cloud_usage` cell while `usesQuotaScript` is true.
+
 Do not issue a second remote query or fall back after a custom failure. Keep local usage and quota information visible.
 Reuse native `5h`, `1d`, `7d`, `30d`, and `total` badges, progress bars, and balance text.
 
@@ -348,6 +352,7 @@ Check immediate saved-configuration refresh outside the viewport and script remo
 Use [the shared editor suite](../../../plugins/sub2api-quota-extension/tests/test_quota_editor.test.ts) for editor behavior and form wiring.
 Preserve existing default-error, placeholder, local-information, and zero-balance cases.
 Check that create-modal resets clear the entered script and preserve native threshold defaults.
+Patch only upstream AccountUsageCell.spec.ts assertions that conflict with Gemini API-key usage queries and updated_at cache invalidation.
 
 Frontend and handler cases consume mapped output without repeating the backend result matrix.
 Keep all tests and support flat under plugin `tests/`. Add no platform, period, race, coverage, browser, or container acceptance matrix.

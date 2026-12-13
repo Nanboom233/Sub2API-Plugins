@@ -217,6 +217,7 @@ A failed verdict save prevents the priority write. A failed priority write retai
 After detection establishes a degraded state, apply the round's removal list only when `control_models` is on.
 Remove a stored `credentials.model_mapping` entry only when its key and value both equal the configured name.
 Skip absent entries and automatic-passthrough accounts. Keep unrestricted accounts unrestricted.
+Skip `model_mapping` edits for Ollama Cloud accounts to preserve upstream pricing-gate validation.
 Preserve aliases, wildcard entries, compact mappings, other credentials, and native `schedulable`.
 Merge actual removals into `extra.codex_eval_inspection_removed_models` without duplicate names.
 If removal empties the complete mapping, insert `{"blacklist":"blacklist"}`.

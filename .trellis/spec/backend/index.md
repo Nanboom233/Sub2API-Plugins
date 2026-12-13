@@ -3,7 +3,7 @@
 ## Current scope
 
 Active delivery builds the selected upstream tag on Linux amd64/arm64, Darwin amd64/arm64, and Windows amd64.
-The verified integration baseline is Sub2API v0.2.27.
+The verified integration baseline is Sub2API v0.2.29.
 Builds discover plugin submodules automatically.
 The common build downloads upstream source. Plugins own production patches, business tests, and their licenses.
 Each plugin and the template carry a complete standalone build kit. Local builds and CI both run `python3 scripts/build.py`.
@@ -46,6 +46,7 @@ Plugin registration, dependency resolution, standalone cleanup, compatibility co
 8. Check native handler, runner and page consumers before changing their contracts.
 9. Preserve unrelated work.
 10. Keep private deployment values out of files and reports.
+11. Enforce [no breaking changes towards Sub2API](./quality-guidelines.md#no-breaking-changes-towards-sub2api).
 
 The shared guides contain upstream Trellis examples. Apply their general reasoning to this delivery. Do not assume their upstream package paths exist here.
 
