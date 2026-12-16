@@ -1,0 +1,15 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "Active v0.2.29 scope and English STE-100 comment compliance"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "No breaking changes towards Sub2API and test/build gates"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Patch and flat test boundary compliance"}
+{"file": ".trellis/spec/backend/api-key-quota.md", "reason": "Quota extension UsageProgressBar reset tooltip contract and test compliance"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend scope and pre-dev compliance"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "Native Vue and API module placement audit"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "Flat native form layout, accessibility, and styling checks"}
+{"file": ".trellis/spec/frontend/hook-guidelines.md", "reason": "Request counter and timer cleanup verification"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "Polling lifecycle and stale-reply race verification"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "i18n parity, vue-tsc, amber alert, and Vitest wrapper hygiene"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "TypeScript strictness and payload contract audit"}
+{"file": ".trellis/spec/guides/index.md", "reason": "Doc/cache/thinking guide compliance"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Duplication and structural reuse audit"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Cross-layer contract consistency audit"}
+{"file": ".trellis/tasks/12-13-mistral-acp-account-create-download/research/acp-precreate-download-evidence.md", "reason": "Sibling-plugin d>=4 coexistence anchors, modal hooks, and Chromium harness reference"}

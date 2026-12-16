@@ -1,0 +1,28 @@
+{
+  "id": "mistral-acp-account-create-download",
+  "name": "mistral-acp-account-create-download",
+  "title": "Mistral ACP pre-creation download UI and submit gate",
+  "description": "Add vibe-acp pre-creation download UI, progress bar, teleported hover tooltips, and submit gate in Mistral modals (preserving request-time auto-download), and fix clipped UsageProgressBar reset tooltips in sub2api-quota-extension.",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "sub2api-plugins",
+  "assignee": "sub2api-plugins",
+  "createdAt": "2026-12-13",
+  "completedAt": "2026-12-17",
+  "branch": "main",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [
+    "12-15-go-build-cache-redesign"
+  ],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}

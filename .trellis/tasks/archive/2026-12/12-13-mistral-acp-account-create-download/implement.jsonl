@@ -1,0 +1,15 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "Active v0.2.29 scope, pre-dev checklist, and English STE-100 comment rules"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "No breaking changes towards Sub2API, gofmt, flat tests, and build verification"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Plugin patch ownership and flat tests/ layout rules"}
+{"file": ".trellis/spec/backend/api-key-quota.md", "reason": "Quota extension UsageProgressBar reset tooltip contract and test requirements"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend overview and pre-development checklist"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "Native Vue component, API module, and flat test placement conventions"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "Vue script-setup, flat native form rows, role=alert, and Tailwind/dark-mode conventions"}
+{"file": ".trellis/spec/frontend/hook-guidelines.md", "reason": "Vue composition helpers, monotonic request counters, and timer cleanup"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "Local modal state, polling cleanup, and stale-reply guards"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "EN/ZH i18n parity, vue-tsc, amber inline error, and Vitest finally unmount rules"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "TypeScript interfaces and JSON payload contracts"}
+{"file": ".trellis/spec/guides/index.md", "reason": "Documentation boundaries, temporary cache hygiene, and thinking guides"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Shared helper and 3x duplication elimination rules"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Cross-layer contract tracing across Vue, handler, service, and installer"}
+{"file": ".trellis/tasks/12-13-mistral-acp-account-create-download/research/acp-precreate-download-evidence.md", "reason": "Verified 0002-0006 installer, v0.2.29 routes/auth/modals/CSS, coexistence anchors, and Chromium harness"}
