@@ -440,3 +440,25 @@ Committed aligned build-kit perf updates and Sub2API v0.2.29 / Go 1.27.5 sync ac
 ### Status
 
 [OK] **Completed**
+
+
+## Session 17: Redesign Go build cache handling and align 7 repos
+<!-- trellis-session: v=2 fp=6824476fdc2e5d92 -->
+
+**Date**: 2026-12-16
+**Task**: Redesign Go build cache handling and align 7 repos
+**Branch**: `main`
+
+### Summary
+
+Unified local, CI, and build unit-test Go compilation onto one shared GOCACHE using -gcflags="-dwarf=false -buildid=" and deterministic mtime=0 gzip payloads, injected buildVersion via -ldflags for accurate installer test invalidation, split CI dependency and Go build caches across all 7 repositories, synced backend specs within 32 KiB, and archived 12-15-go-build-cache-redesign while leaving 12-13-mistral-acp-account-create-download uncommitted for later follow-up.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `7d1dcf7` | perf(build): share GOCACHE cleanly, split CI caches, and sync specs |
+
+### Status
+
+[OK] **Completed**
