@@ -1,0 +1,10 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend quality check entry and documentation rules"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Verify aligned standalone build kits across parent and all 6 submodules"}
+{"file": ".trellis/spec/backend/minimal-linux-delivery.md", "reason": "Verify delivery, installer embed, shared GOCACHE, and CI workflow contracts"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Verify focused tests, non-breaking Sub2API rules, and hygiene"}
+{"file": ".trellis/spec/guides/index.md", "reason": "Verify zero cache residue and workspace hygiene"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Audit for duplicated flags or hollow wrappers"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Audit consistency across build.py, support.py, test_build.py, build.yml, and 6 submodules"}
+{"file": ".trellis/tasks/12-15-go-build-cache-redesign/research/go-cache-architecture-evidence.md", "reason": "Primary codebase and Go 1.27.4 toolchain probe evidence"}
+{"file": ".trellis/tasks/12-15-go-build-cache-redesign/research/go-cache-benchmark-evidence.md", "reason": "Real-payload zero-write benchmark baselines and compiled binary verification"}
+{"file": ".trellis/tasks/12-15-go-build-cache-redesign/research/go-cache-ecosystem-survey.md", "reason": "Upstream Go issues and split CI cache key validation rules"}

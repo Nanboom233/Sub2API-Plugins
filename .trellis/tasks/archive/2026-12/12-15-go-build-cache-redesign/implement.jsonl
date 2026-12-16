@@ -1,0 +1,10 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend build entry, guidelines index, and documentation rules"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Build kit ownership and 6-submodule file layout alignment"}
+{"file": ".trellis/spec/backend/minimal-linux-delivery.md", "reason": "Authoritative binary delivery, installer, build.py, and CI cache contract"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Test execution, build hygiene, and commit workflow contracts"}
+{"file": ".trellis/spec/guides/index.md", "reason": "Workspace cache hygiene and shared thinking guides"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Keep INSTALLER_GCFLAGS in one owner without cross-script duplication"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Align build.py, support.py, test_build.py, CI YAML, and 6 submodules"}
+{"file": ".trellis/tasks/12-15-go-build-cache-redesign/research/go-cache-architecture-evidence.md", "reason": "Primary codebase anchors, 6-submodule parity, and Go 1.27.4 -gcflags/-buildid probes"}
+{"file": ".trellis/tasks/12-15-go-build-cache-redesign/research/go-cache-benchmark-evidence.md", "reason": "Real-payload 5-target zero-write benchmarks and darwin/arm64 codesign verification"}
+{"file": ".trellis/tasks/12-15-go-build-cache-redesign/research/go-cache-ecosystem-survey.md", "reason": "Upstream Go issues, native DiskCache.Trim, and split CI cache key rules"}
