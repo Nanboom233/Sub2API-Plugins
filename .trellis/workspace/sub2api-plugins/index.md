@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 17
-- **Last Active**: 2026-12-16
+- **Total Sessions**: 18
+- **Last Active**: 2026-12-17
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~464 | Active |
+| `journal-1.md` | ~487 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 18 | 2026-12-17 | Mistral ACP Pre-Creation Download UI, Teleported Tooltips, and Spec Cleanup | `11c6f75`, `93fc8d3` | `main` |
 | 17 | 2026-12-16 | Redesign Go build cache handling and align 7 repos | `7d1dcf7` | `main` |
 | 16 | 2026-12-13 | Sync Sub2API plugins to v0.2.29 and deliver Mistral provider | `b715791`, `4eb9b75`, `ccef48d` | `main` |
 | 15 | 2026-12-03 | Adapt plugins to Sub2API v0.2.27 | `9a1d9a6` | `main` |

@@ -462,3 +462,26 @@ Unified local, CI, and build unit-test Go compilation onto one shared GOCACHE us
 ### Status
 
 [OK] **Completed**
+
+
+## Session 18: Mistral ACP Pre-Creation Download UI, Teleported Tooltips, and Spec Cleanup
+<!-- trellis-session: v=2 fp=8ca3de55914d1c06 -->
+
+**Date**: 2026-12-17
+**Task**: Mistral ACP Pre-Creation Download UI, Teleported Tooltips, and Spec Cleanup
+**Branch**: `main`
+
+### Summary
+
+Shipped pre-creation vibe-acp download UI, submit gate, and body-teleported hover tooltips across sub2api-mistral-provider (2b5c026) and sub2api-quota-extension (0fb0870), pruned non-prescriptive spec remarks (11c6f75), updated parent submodule pointers (93fc8d3), and deferred plugin-wide type and structural slimming to a dedicated new task.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `11c6f75` | docs(spec): align tooltip specs and remove non-prescriptive notes |
+| `93fc8d3` | feat(plugins): update Mistral ACP download UI and quota tooltip pointers |
+
+### Status
+
+[OK] **Completed**
