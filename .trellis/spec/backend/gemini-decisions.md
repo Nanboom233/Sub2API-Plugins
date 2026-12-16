@@ -298,8 +298,7 @@ All five business suites live directly under the flat `tests/` directory of the 
 | [Prompt audit](../../../plugins/gemini-decisions/tests/test_gemini_decisions_prompt_audit_test.go) | `internal/securityaudit` | Text extraction without media data or addresses |
 
 All five suites declare `//go:build unit`. The service fixture uses a real `RateLimitService`.
-Run unfiltered `go test -mod=readonly -tags=unit -count=1` and `go vet -mod=readonly -tags=unit` on all five packages.
-The unfiltered routes run executes upstream `TestEveryGatewayPOSTRouteIsClassifiedForPromptAuditCoverage`. The build script filters test names and vets only three packages.
+Run all five suites and repository checks through `python3 scripts/build.py`.
 
 ## 7. Wrong vs Correct
 

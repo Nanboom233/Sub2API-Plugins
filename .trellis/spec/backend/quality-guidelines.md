@@ -25,6 +25,10 @@ Check affected scripts, resources, and references.
 Directory and documentation changes do not require another product build.
 Report actual failures, skipped checks, and execution limits.
 
+Run Go builds, vet, and tests through `python3 scripts/build.py`.
+Do not run manual `go build`, `go vet`, or `go test` commands directly.
+Keep `tests/test_build.py` on the same shared `GOCACHE` with no throwaway cache directory.
+
 Use plugin `tests/test_ui.cjs` directly for existing native page assertions.
 Manual `tests/native_*` helpers belong to the evaluation plugin and stay outside automatic `test_*` discovery.
 Use [the native installer tests](../../../tests/test_installer_test.go) for shared transactions and changed native/Apple control paths.
@@ -47,7 +51,7 @@ Replace obsolete version allowlist assertions with advisory-warning assertions i
 Test shared parsing and confirmation once. Do not multiply version cases by probe positions and confirmation inputs.
 The default build already executes test entries. Do not rerun unchanged entries as a separate acceptance gate.
 One CI build job runs shared checks once and compiles selected programs and installers sequentially.
-Restore dependency caches once after source download. Upload only final executable pairs after the complete build succeeds.
+Restore dependency and Go build caches separately after source download. Upload only final executable pairs after the complete build succeeds.
 Use native Actions logs and status. Do not add custom summaries, duplicate log artifacts, or intermediate artifact transfers.
 Use builder output assembly and native Action/job failures instead of duplicate workflow output checks or successful-upload status aggregation.
 

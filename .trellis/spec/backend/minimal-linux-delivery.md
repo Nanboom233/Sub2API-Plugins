@@ -127,7 +127,7 @@ Treat output paths as data in shell messages. Do not evaluate them through comma
 Use native Actions step logs, annotations, and workflow status for build and upload failures.
 Do not add custom summaries, duplicate log artifacts, or file-capture pipelines.
 Optional manual Release publication reuses the exact successful selected products. PR and Release-disabled manual runs remain artifact-only.
-Place `Save caches` after SDK artifact upload and before `Publish Release` in the same job.
+Place both cache save steps after SDK artifact upload and before `Publish Release` in the same job.
 Release failure must not suppress saving successful build caches.
 Use `if: github.event_name == 'workflow_dispatch' && inputs.release` with normal success handling.
 Read the actual tag, source commit, and selected platforms from `steps.source.outputs`.
@@ -181,13 +181,18 @@ The existing builder inherits these variables. Cache pnpm's configured parent di
 pnpm 12 ignores `npm_config_store_dir`. Use `pnpm_config_store_dir` and do not hardcode a store-version child.
 Use setup step IDs `go` and `node` with outputs `go-version` and `node-version`.
 Use the source step's `pnpm` output for the package-manager version. Do not add a separate cache-path discovery step.
-Restore all three paths in one `Load caches` step. Save the same paths in one `Save caches` step after successful work.
-Use one combined key for runner OS/architecture, Go and Node versions, selected pnpm, actual dependency files, builder, and source revision.
-The dependency files are downloaded `backend/go.mod`, `backend/go.sum`, and `frontend/pnpm-lock.yaml`.
-Use a restore prefix without the source revision. Save with the restore step's primary key unless the exact cache key hit.
-All three paths share cache hit and invalidation behavior. Do not add a cache SDK wrapper or separate workflow.
-One Go compilation cache holds multiple targets. Go distinguishes target OS and architecture internally.
-Use normal restore prefixes. Cache misses retain normal installation, frozen lockfiles, tests, and compilation.
+Restore dependency and Go build caches in separate steps.
+Save each cache group after successful work unless its exact primary key hit.
+Key `dependencies` (`GOMODCACHE`, `pnpm_config_store_dir`) on OS/architecture, Go, Node, pnpm, `backend/go.mod`, `backend/go.sum`, and `frontend/pnpm-lock.yaml`.
+Key `gocache` (`GOCACHE`) on OS/architecture, Go version, `backend/go.mod`, `backend/go.sum`, `scripts/build.py`, source commit, and selected platforms.
+Use prefix restore keys for both caches, with two fallback prefixes for `gocache`.
+Do not add a cache SDK wrapper or separate workflow.
+
+One Go compilation cache holds multiple targets across server, plugin, installer, and build unit-test runs.
+Pass `-gcflags="-dwarf=false -buildid="` on installer builds and tests so dependencies share `GOCACHE` without caching embedded payloads.
+Pass `-ldflags=-X sub2api-plugins-installer.buildVersion=<version>` on installer tests so version changes invalidate cached passes.
+Write gzip installer payloads with an empty filename and `mtime=0` so identical servers reuse cached installer tests.
+Cache misses retain normal installation, frozen lockfiles, tests, and compilation.
 Do not cache patched source, node_modules, final programs, or installer payloads.
 
 Manual container fixtures remain optional test support under the evaluation plugin's flat `tests/native_*` paths.
@@ -320,7 +325,7 @@ Good: a Darwin/arm64-only CI build embeds Linux/arm64 while publishing only the 
 Bad: repeat shared tests per target or publish support payloads as unselected products.
 Good: one upload step publishes separate raw server and installer artifacts with their existing basenames.
 Good: repeated same-tag publication removes the old Release and tag, then creates a clean Release at the build commit.
-Good: one cache load uses declared effective tool paths, and a disabled Release skips only its publication step.
+Good: separate cache loads use declared effective tool paths, and a disabled Release skips only its publication step.
 Bad: claim that a step condition restricts job-wide token permissions.
 
 ## 6. Tests Required
@@ -357,20 +362,16 @@ Build final platform pairs and retain their platform paths. Cross-compilation do
 Use focused fixtures for automatic discovery, shared-file cooperation, failure propagation, and recursive license contents.
 Test shared version parsing and confirmation once. Use installer fixtures for matching versions and combined-warning continuation or cancellation.
 Do not multiply parser cases by confirmation inputs or probe positions.
-Use one real v0.2.29 build for integration evidence. Do not run its test entries separately as another acceptance gate.
-Reuse passed evidence when inputs and affected behavior remain unchanged.
 Extend the existing composition fixture for standalone roots, empty-template exclusion, and once-per-build common tests.
 Adapt those same builder cases for source/resume, selected targets and Linux payload closure, and failed publication preserving previous outputs.
 Inspect workflow conditions and Release CLI arguments directly. Do not add workflow-text suites or deliberate failing Release runs.
 For the SDK upload integration, inspect paths and failure propagation. Check YAML, copy alignment, and temporary SDK loading once.
 Add no upload test files, unchanged product rebuild, or hosted-run acceptance gate.
 For workflow-only cache and Release changes, check YAML, shell syntax, output wiring, and aligned copies.
-Reuse the completed path probes and SDK checks. Add no cache benchmark, repeated version probe, or test Release.
 Capture expected failure output inside the existing failure-propagation fixture. Reveal it when an assertion unexpectedly fails.
 Keep real child-process failure details visible. Do not suppress output globally.
 Extend the existing Docker-helper case for single error output. Do not repeat installer transaction scenarios or mirror progress strings.
 Do not add naming compatibility tests, generated-repository fixtures, separate workflow-lint gates, or deliberate remote failure runs.
-No fixed test count, v0.2.17 comparison build, retained container, manual browser check, or additional full-suite matrix applies.
 
 ## 7. Wrong vs Correct
 
