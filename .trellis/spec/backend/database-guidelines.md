@@ -61,7 +61,6 @@ Do not route inspection writes through the general full-account update method.
 Do not send a partial credentials object through generic administrator updates. They preserve omitted sensitive fields only.
 Recovery reads the saved removal list even when the global list changes or model control becomes off.
 Keep current administrator mappings, remove the reserved identity placeholder, and clear pending removals in the same write.
-No extra table, snapshot, scheduling flag, original scheduling value, or restore phase is necessary.
 See [Native Candy Inspection](./native-inspection.md) for confirmed-state application and placeholder behavior.
 
 Write root field `schema_version: 3` and history keys `results`, `fingerprints`, `pelicans`, and `siwc`.
@@ -79,7 +78,6 @@ Before migration, copy the original bytes to same-directory `history.v0.json`, `
 If the copy fails, retain memory records, expose the error, and block replacement and later saves.
 Use the existing atomic saver for migration. A failed save retains memory records, the original file, and the recovery copy.
 Schema 3 needs no migration copy or write. Invalid and future markers keep the original file protected.
-An executable downgrade needs a compatible old history snapshot. That snapshot excludes records saved after the copy.
 
 Retain the latest 20 records per account and evaluation type.
 Hold `mu` during shared history access and `saveStateLocked`.
@@ -90,7 +88,6 @@ Other read/decode errors prevent later overwrite. A JSON `null` snapshot is inva
 Save all four maps together.
 Write `statePath + ".tmp"` with mode `0600`, then rename it over the destination.
 Keep this temporary file beside the destination.
-Atomic replacement does not provide an fsync durability guarantee.
 Keep memory results and expose save errors.
 A failed clear restores previous history maps. Clear does not cancel running tasks.
 Restart reloads saved history/settings without restoring tasks or the previous inspection schedule.
@@ -129,16 +126,13 @@ Bad: a null history file must not become an empty snapshot after the next result
 
 ### 6. Tests Required
 
-Use existing native evaluation persistence tests for load protection, latest-20 retention, saves, and clear rollback.
-Extend that fixture for retained maps, original variants, migration copies, write failures, and schema-3 reload.
-Do not add a separate migration suite.
+Cover load protection, latest-20 retention, saves, and clear rollback in the native evaluation persistence tests.
+Cover retained maps, original variants, migration copies, write failures, and schema-3 reload in that suite.
 Use plugin `tests/test_service_codex_inspection_settings_test.go` for settings persistence, secrets, validation, and write failures.
-Reuse existing persistence evidence. Add focused checks only for changed storage behavior without coverage.
-Account participation needs key-only-save and full-edit-preservation assertions, without a separate restart or copy test matrix.
-Extend the same metadata fixtures for the verdict key and absent-state normal default.
-Extend the full-edit fixture for pending removals. Use account-helper tests for compound model writes and recovery.
+Cover key-only saves, full-edit preservation, verdict defaults, and pending removals in account metadata fixtures.
+Cover compound model writes and recovery in account-helper tests.
 Check inspection conditional updates, current unrelated-field retention, rejected stale credentials, and rollback before scheduler events commit.
-Use the focused coordinator tests for verdict-save failure. Do not repeat lifecycle checks in storage tests.
+Cover verdict-save failure in the coordinator tests rather than repeating lifecycle checks in storage tests.
 Tests use temporary files and synthetic data. Do not delete real history or settings.
 
 ### 7. Wrong vs Correct

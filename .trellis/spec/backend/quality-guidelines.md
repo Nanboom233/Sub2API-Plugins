@@ -18,7 +18,6 @@ For native behavior changes, use the approved focused checks:
 python3 scripts/build.py
 ```
 
-Reuse completed baseline and unchanged integration evidence.
 Add only checks needed for changed behavior.
 Format changed Go files with `gofmt`.
 Check affected scripts, resources, and references.
@@ -44,12 +43,9 @@ Do not hide test suites in assets, encoded payloads, or source strings behind wr
 Reuse the existing command and local HTTP harness for changed installer behavior.
 Check locale precedence, plain streams, and changed cancellation behavior within the existing suite.
 Inspect actual dynamic terminal selection, spinner-to-prompt transitions, and cancellation for terminal presentation changes.
-Compile the five approved outputs in one default combined build. Cross-compilation does not prove runtime installation on every platform.
+Compile the five approved outputs in one default combined build.
 Automatic acceptance requires no retained Docker container or manual browser session.
-Do not create another suite for retired interfaces.
-Replace obsolete version allowlist assertions with advisory-warning assertions instead of retaining both sets.
 Test shared parsing and confirmation once. Do not multiply version cases by probe positions and confirmation inputs.
-The default build already executes test entries. Do not rerun unchanged entries as a separate acceptance gate.
 One CI build job runs shared checks once and compiles selected programs and installers sequentially.
 Restore dependency and Go build caches separately after source download. Upload only final executable pairs after the complete build succeeds.
 Use native Actions logs and status. Do not add custom summaries, duplicate log artifacts, or intermediate artifact transfers.
@@ -68,10 +64,6 @@ Keep upstream function signatures, struct fields, HTTP routes, JSON payloads, an
 Keep all plugin behavior strictly additive and scoped to the target plugin or platform.
 Do not alter behavior, defaults, error responses, or UI flows for unrelated upstream platforms.
 Update existing upstream test fixtures only for registered platform lists or native assertions that contradict a documented plugin contract.
-
-Compatibility profiles, legacy migrations, shims, and multi-version adapters are retired mechanisms.
-Gateway private keys, directed billing, activation, maintenance, and universal builders are retired mechanisms.
-Race, coverage, full-suite, runtime architecture matrices, and source-resource parity are not current acceptance requirements.
 
 ## Commit and Finish Work
 
@@ -154,5 +146,3 @@ References:
 - [Archive implementation](../../scripts/common/task_store.py): scoped task commits.
 - [Session implementation](../../scripts/add_session.py): scoped workspace commits.
 - [Backend documentation rules](./index.md#documentation-rules): English specifications and hybrid commit workflow.
-
-The user clarified this ownership boundary during the bootstrap task. Native artifact handling is not an exception to Trellis. It is part of the hybrid workflow.

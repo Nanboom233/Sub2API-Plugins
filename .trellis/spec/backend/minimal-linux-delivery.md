@@ -6,7 +6,6 @@ Deliver combined programs from the selected upstream tag for Linux amd64/arm64, 
 The verified integration baseline is v0.2.29.
 Each self-contained Go installer carries its native program, required Linux container program, and original license texts.
 Support official Docker/Compose, native executable, and Apple container installations through their existing startup owners.
-Standalone cleanup was removed from delivery.
 
 ## 2. Signatures
 
@@ -75,7 +74,6 @@ Every build executes discovered plugin tests against the combined source. The ru
 Preserve existing local source and plugin checkouts. Clean temporary workspaces on success and failure.
 Prepare source, dependencies, and the frontend once. Run host tests once and compile the selected targets, all five by default.
 Use CGO disabled and the native `embed` tag. Add `.exe` to Windows programs.
-The v0.2.29 source contains `0.2.29` in `backend/cmd/server/VERSION`.
 Resolve the actual selected tag once. Remove only its leading `v` for canonical server and installer version metadata.
 Use that same selection for source download, test context, both linker values, artifact names, validation, and upload paths.
 Do not read a hardcoded version separately during output validation.
@@ -144,7 +142,6 @@ This command removes an existing Release, its old assets, and `refs/tags/$UPSTRE
 It is a no-op when no Release exists yet.
 Then run `gh release create` with selected assets, `--target`, the title, and `--generate-notes`.
 Keep the CLI's native create-with-assets path, which stages assets before publishing the Release and creating the tag.
-GitHub's automatic Source code archives follow this build's repository commit, and the tagged parent commit records exact plugin revisions.
 Native Release creation failures fail publication.
 Titles use `Sub2API-Plugin <first-seven-commit-characters> (v<canonical-upstream-version>)`, with exactly one leading `v`.
 Do not add Git reference lookups, annotated-tag traversal, or a tag-to-build-commit equality check before publication.
@@ -354,24 +351,19 @@ Keep aligned copies of this suite in each complete build kit. Do not create sepa
 Check selection, version/format checks, candidate cleanup, replacement, readiness, and restoration within that set.
 Include numbered `More`, no-match selection, stopped-container restoration, and Ctrl-C in that same test set.
 Keep timeout control inside tests. The public deadline stays fixed at 120 seconds.
-Extend existing cases for changed native/Apple control and recovery, host/payload selection, locale precedence, and plain/cancellation behavior.
+Cover native and Apple control and recovery, host/payload selection, locale precedence, and plain/cancellation behavior in the installer suite.
 Do not multiply shared cases by installation form, language, rendering mode, or target.
 Inspect actual terminal selection, spinner-to-prompt transitions, and cancellation without a snapshot suite.
 For progress rendering changes, include a long readiness wait in a narrow terminal. Short prompts do not establish redraw correctness.
-Build final platform pairs and retain their platform paths. Cross-compilation does not prove platform runtime installation.
+Build final platform pairs and retain their platform paths.
 Use focused fixtures for automatic discovery, shared-file cooperation, failure propagation, and recursive license contents.
 Test shared version parsing and confirmation once. Use installer fixtures for matching versions and combined-warning continuation or cancellation.
 Do not multiply parser cases by confirmation inputs or probe positions.
-Extend the existing composition fixture for standalone roots, empty-template exclusion, and once-per-build common tests.
-Adapt those same builder cases for source/resume, selected targets and Linux payload closure, and failed publication preserving previous outputs.
-Inspect workflow conditions and Release CLI arguments directly. Do not add workflow-text suites or deliberate failing Release runs.
-For the SDK upload integration, inspect paths and failure propagation. Check YAML, copy alignment, and temporary SDK loading once.
-Add no upload test files, unchanged product rebuild, or hosted-run acceptance gate.
-For workflow-only cache and Release changes, check YAML, shell syntax, output wiring, and aligned copies.
-Capture expected failure output inside the existing failure-propagation fixture. Reveal it when an assertion unexpectedly fails.
+Cover standalone roots, empty-template exclusion, and once-per-build common tests in the builder suite.
+Cover source/resume stages, selected targets, Linux payload closure, and atomic publication rollback in that suite.
+Capture expected failure output inside the failure-propagation fixture. Reveal it when an assertion unexpectedly fails.
 Keep real child-process failure details visible. Do not suppress output globally.
-Extend the existing Docker-helper case for single error output. Do not repeat installer transaction scenarios or mirror progress strings.
-Do not add naming compatibility tests, generated-repository fixtures, separate workflow-lint gates, or deliberate remote failure runs.
+Cover single error output in the Docker-helper case. Do not repeat installer transaction scenarios or mirror progress strings.
 
 ## 7. Wrong vs Correct
 

@@ -82,7 +82,6 @@ In native Vue components, use upstream utility classes (`input`, `input-label`, 
 Pair light-mode text and surface classes with explicit `dark:` variants (`text-amber-600 dark:text-amber-400`).
 In `QuotaScriptEditor.vue`, stack the syntax-highlighted `<pre>` and transparent `<textarea>` in one CSS grid cell (`grid-area: 1 / 1`).
 Keep the script editor auto-expanding without internal scrollbars or third-party code editor packages.
-In `UsageProgressBar.vue`, render the formatted reset timestamp inside a hover tooltip using `group-hover:opacity-100`.
 
 In `backend/internal/codexeval/web/`, style elements with theme variables from `theme.css` and layout rules from `style.css`.
 Match the native tag and dropdown layout when mirroring a widget in `inspection.js`.

@@ -141,7 +141,7 @@ A second cleanup with the same mode and target returns `false` for the cleaned b
 
 ### countTokens and Ops events
 
-Use Option B for `countTokens`: attempt eligible signature recovery before its existing local-estimate behavior.
+For `countTokens`, attempt eligible signature recovery before its existing local-estimate behavior.
 A successful resend returns upstream token counts. A second signature HTTP 400 remains an error, without a fabricated token result.
 Preserve existing local estimates for their original transient failure conditions.
 
@@ -204,7 +204,6 @@ Check exact large integers, all-Contents rollback, idempotence, disabled behavio
 
 Use the built host executable for Chromium checks when settings UI behavior changes.
 Check both locales and themes, toggle save/reload, visible labels, and browser errors.
-Reuse completed checks when the candidate and inputs remain unchanged.
 Spec-only changes require source and reference checks, without a product build.
 
 ## 7. Wrong vs Correct

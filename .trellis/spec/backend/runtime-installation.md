@@ -5,7 +5,6 @@
 Use this contract for the evaluation plugin on Sub2API v0.2.29.
 Production source lives in the [plugin patches](../../../plugins/codex-candy-eval/patches/), applied in lexical filename order.
 The [integration patch](../../../plugins/codex-candy-eval/patches/0007-sub2api-integration.patch) adds native routes, initialization, sidebar, URL resolution, page bypass, and navigation translations.
-The current implementation replaces the historical internal-key, activation, billing, maintenance and recovery designs.
 
 ## 2. Signatures
 
@@ -84,7 +83,7 @@ Other restrictions and other evaluation tabs retain their existing eligibility r
 
 Preserve observed usage and actual error text, including incomplete streams and response-copy failures.
 Keep native snapshots and 401/429 handling.
-The new sender omits broad successful-test recovery.
+The evaluation sender omits broad successful-test recovery.
 Ordinary `/test` and the user gateway retain their existing behavior.
 
 Evaluation uses default identity `codex-tui/0.163.0 (Debian 13.0.0; x86_64) xterm-ghostty (codex-tui; 0.163.0)`.
@@ -138,8 +137,6 @@ Require `max(80, ceil(expected * 0.55))` values and truncate excess values to th
 Sequence acceptance requires at least one of three median measures to meet its threshold.
 The lag-one autocorrelation must be at most -0.23, or the small-step share must be at most 0.05.
 The nearby-pair share across lags one through three can also be at most 0.07.
-The v0.4.7 detector uses a 5,232,052-byte `shared_detector.bin` and matching model metadata.
-The model metadata has `built_at: 2026-11-17T19:37:59.839365+00:00`.
 The detector revision identifies the embedded binary with a SHA-256 label.
 Explicit failed or cancelled status takes precedence over attribution.
 Cancellation before three completed challenge events remains cancelled.
@@ -206,9 +203,8 @@ Page-only headers permit same-origin framing and original inline scripts/styles.
 Native parent/global headers remain unchanged. Rebuild the patched native frontend before embedding it in the server.
 Retain original layout, controls, Markdown/math and Pelican sandbox behavior.
 Preserve the original CPA footer attribution, upstream MIT link, and dynamic version.
-Immediately after MIT, show the user-requested `LGPL-3.0` link to `https://github.com/Wei-Shaw/sub2api/blob/main/LICENSE`.
+Immediately after MIT, show the `LGPL-3.0` link to `https://github.com/Wei-Shaw/sub2api/blob/main/LICENSE`.
 License-file changes do not authorize other footer rewrites.
-Remove assistant-added explanatory small print and tooltips.
 Keep field labels, units, actual errors, result data, progress, and concise action feedback.
 Use native light/dark theme variables.
 
@@ -254,12 +250,12 @@ Use existing relevant tests for changed code and add focused assertions only for
 Pelican extraction tests own language preference, page preparation, and the byte boundary.
 Runtime tests own variant admission, saved versions, and migration. Reuse shared retry tests without a per-variant matrix.
 The existing UI harness owns preferences, prompt/copy updates, payloads, and record-derived labels.
-For toolbar, preview, or animation changes, use the actual browser. Migration without page behavior changes reuses existing coverage.
+Verify toolbar, preview, or animation changes in an actual browser.
 The focused UI checks use two groups with exclusive and shared accounts, membership moves, pagination, and obsolete responses.
 Check submitted targets after inventory failures and after successful inventory refresh followed by evaluation-state failure.
 Check manual preference reload before blur through actual input events.
 Use the existing UI initialization harness for Settings-first entry followed by an evaluation-tab switch.
-Check the selected group and account rows without a manual refresh. Browser checks apply when that page behavior changes.
+Check the selected group and account rows without a manual refresh.
 The native delayed-stream lifetime test covers start/state request completion and explicit stop through both supported response protocols.
 Normal HTTP request completion preserves background work. Explicit stop cancels supplier work and retains the actual history outcome.
 [Runtime tests](../../../plugins/codex-candy-eval/tests/test_codexeval_runtime_test.go) cover admission, cancellation, history and stream outcomes.
@@ -271,8 +267,6 @@ Use the existing UI suite to check SIWC row, selected, all-account, and refresh 
 Check that other restrictions and evaluation tabs retain their current blocking behavior.
 Algorithm suites live directly under plugin `tests/`. Native package annotations retain private access in temporary upstream packages.
 The [plugin builder](../../../plugins/codex-candy-eval/scripts/build.py) owns the automatic standalone entry and plugin-owned inputs.
-Reuse completed pristine and local integration evidence unless a change or concrete finding requires another check.
-No race, coverage, full-suite, architecture matrix or source-resource parity gate is required.
 
 ## 7. Wrong vs Correct
 

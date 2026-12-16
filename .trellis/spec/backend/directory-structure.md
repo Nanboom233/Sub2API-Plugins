@@ -68,8 +68,8 @@ Keep terminal messages under `scripts/installer/`, separate from installation de
 The template submodule lives at `plugins/sub2api-plugin-template` and has a Chinese usage README.
 Its empty patches directory excludes it from combined builds. Its standalone build produces unmodified upstream Sub2API.
 
-The first plugin lives at `plugins/codex-candy-eval`.
-Its existing numbered filenames sort into the original order below. Other plugins need no numeric prefix or series file.
+The evaluation plugin lives at `plugins/codex-candy-eval`.
+Its numbered patch filenames sort in lexical order. Other plugins need no numeric prefix or series file.
 
 ```text
 0001-evaluation-core.patch
@@ -114,7 +114,6 @@ See [Gemini Native Signature Rectifier](./gemini-signature-rectifier.md) for exe
 
 The Gemini Decisions plugin lives at `plugins/gemini-decisions`.
 Its [production patch](../../../plugins/gemini-decisions/patches/gemini-decisions.patch) adds `POST /v1beta/decisions` and routes Gemini `POST /v1/systemone` requests to Decisions.
-It adds three new upstream files, edits six production files and one existing route-coverage fixture, and shares no file with other plugins.
 Its five flat business suites cover the protocol helper, service, handler, routes, and prompt audit:
 
 ```text
@@ -138,7 +137,7 @@ Evidence: [repository ignore rules](../../../.gitignore) and [documentation rule
 
 - Keep evaluation tasks and account admission in `codexeval/runtime.go`.
 - Keep each evaluation's request types, results, runner, and algorithm in its existing package.
-- Keep the LM detector in `fingerprint.go` and `fingerprint_detector.go`. Retired ModelTrace and probe algorithms have no runtime owner.
+- Keep the LM detector in `fingerprint.go` and `fingerprint_detector.go`.
 - Keep detector assets under `codexeval/data/lm-detector/` in patch `0002`, including its Git binary hunk.
 - Keep the detector golden fixture at plugin `assets/lm-detector-golden.json`, outside production patches.
 - Keep shared request retries in `model.go` and the shared context decoder in `codex.go`.

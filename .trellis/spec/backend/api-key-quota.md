@@ -66,7 +66,7 @@ Do not multiply reported amounts again. Key remaining does not expose the underl
 Subscription `remaining` summarizes the smallest remaining period allowance. Keep the three period bars instead of adding a wallet balance.
 
 For default subscription weekly progress, use reported `weekly_window_start + 7 * 24 hours` as `ResetsAt`.
-The user accepts this simplified calculation. Explain the omitted native legacy-anchor correction in a code comment.
+Explain the omitted native legacy-anchor correction in a code comment.
 Use the existing countdown calculation. Keep a missing weekly start absent.
 Read key-level and nested subscription `expires_at`. Select the earlier available timestamp and save it to native account expiration.
 Use the one reported timestamp when the other is absent. If neither is present, preserve saved expiration.
@@ -253,7 +253,7 @@ Do not issue a second remote query or fall back after a custom failure. Keep loc
 Reuse native `5h`, `1d`, `7d`, `30d`, and `total` badges, progress bars, and balance text.
 
 Pass reported `resets_at` to native `UsageProgressBar.resetsAt`. Keep its inline countdown and existing expired-time behavior.
-Show the mapped reset date/time in the native hover tooltip copied from `AccountStatusIndicator.vue`.
+Show the mapped reset date/time in a hover tooltip.
 Reuse `formatDateTimeToMinute` and `dashboard.platformQuota.resetsAt`. A missing timestamp produces no reset tooltip.
 Keep unknown reset times absent, except for the approved default subscription calculation above.
 Do not infer custom-script reset times from period labels.
@@ -324,7 +324,7 @@ Bad: a custom error triggers default detection, an empty response hides the plac
 Use the focused cases in [the native Go suite](../../../plugins/sub2api-quota-extension/tests/test_upstream_quota_test.go).
 Check `ProvideAccountUsageService` for `opsMonitoring`, `upstreamHTTP`, and `upstreamConfig`.
 Cover response mapping once in the backend, including zero, omission, rate-only windows, and ignored unlimited values.
-Extend the existing subscription case for the approved reset calculation and missing source timestamps.
+Cover the simplified subscription weekly reset calculation and missing source timestamps in the subscription case.
 Use existing default mapping and usage-entrypoint cases for expiry selection, narrow persistence, and removal of the monthly expiry reset.
 Use `TestUpstreamQuotaProbeMemoization` for shared probe memoization, manual pass-through, transient-error retries, and identity-change invalidation.
 Use `TestUpstreamQuotaSchedulingIntegration` and `TestQuotaScriptSchedulingIntegration` for exhaustion pause, recovery resumption, and threshold evaluation.
@@ -342,9 +342,9 @@ Use [the preview suite](../../../plugins/sub2api-quota-extension/tests/test_quot
 
 Use [the native Vue suite](../../../plugins/sub2api-quota-extension/tests/test_usage_cell.test.ts) for mapped rendering, query eligibility, and refresh.
 Check native mapped display, custom units/errors, and changed-row refresh there.
-Extend its existing cache-refresh case for a key-only save with redacted credentials and a changed `updated_at`.
+Cover key-only saves with redacted credentials and a changed `updated_at` in the cache-refresh case.
 Check Gemini API-key `tier_id` and `last_used_at` invalidation with equal `updated_at`, and script stability on `last_used_at`.
-Extend its existing display case for the formatted reset tooltip and its absence without a timestamp.
+Cover the formatted reset tooltip and its absence without a timestamp in the display case.
 Use [the batch suite](../../../plugins/sub2api-quota-extension/tests/test_usage_batch.test.ts) for obsolete replies and native request ordering.
 
 Check stale success and failure, same-key overlap, unchanged-key reuse, and native snapshot refresh in the cell and batch suites.
@@ -355,8 +355,7 @@ Check that create-modal resets clear the entered script and preserve native thre
 Patch only upstream AccountUsageCell.spec.ts assertions that conflict with Gemini API-key usage queries and updated_at cache invalidation.
 
 Frontend and handler cases consume mapped output without repeating the backend result matrix.
-Keep all tests and support flat under plugin `tests/`. Add no platform, period, race, coverage, browser, or container acceptance matrix.
-Use the default build once for integration. Reuse unchanged helper, cache, installer, and composition evidence.
+Keep all tests and support flat under plugin `tests/`.
 Review unchanged source boundaries and local quota ownership through the diff.
 
 ## 7. Wrong vs Correct

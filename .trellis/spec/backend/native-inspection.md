@@ -85,10 +85,10 @@ Use current-group model suggestions from the manual catalog without another all-
 Preserve newer unsaved model edits during discovery.
 Place `模型`, `推理强度`, and `检查方式` (`candy` / `fingerprint`) on the first row of `#inspection-auto-fields`.
 Place `包含账户通配符（INCLUDE）` and `排除账户通配符（EXCLUDE）` on the third row of `#inspection-auto-fields`.
-Remove the independent Free switch. Use the Candy plan filter and native availability and busy rules.
+Do not add an independent Free switch. Use the Candy plan filter and native availability and busy rules.
 Hide normal and degraded priority fields while automatic adjustment is off.
 Hide automatic inspection configuration fields while scheduling is off.
-Remove visible switch captions. Keep accessible names on header switches.
+Omit visible switch captions. Keep accessible names on header switches.
 Keep collapsed configuration values during automatic saves.
 The settings page has no save button or account list.
 Show account progress and results on the Candy and Fingerprint tabs.
@@ -96,7 +96,7 @@ Keep inspection runtime controls available when automatic scheduling is off.
 Keep immediate-inspection and stop buttons on the settings tab, outside its collapsed configuration.
 Automatic saves show no saving, saved, or unsaved-change captions. Preserve actual validation and save failures.
 Keep evaluation errors in the original Candy result records and history.
-Remove inspection runtime and notification error prompts, including the account-header summary. Do not move them to Settings.
+Omit inspection runtime and notification error prompts, including the account-header summary and Settings.
 Keep settings validation/save errors in Settings and account-switch save errors beside the affected switch.
 Do not show a completed-phase caption or stale completed progress. Hide empty status containers.
 Read an existing nonpositive stored normal priority as default 10 before validating loaded settings.
@@ -195,7 +195,7 @@ Keep per-account pending UI state during refresh. A failed save restores the sav
 Store `normal` or `degraded` in native `extra.codex_eval_inspection_verdict`.
 An account without a saved verdict starts as normal, regardless of its actual priority.
 Read the saved verdict for both scheduled and immediate rounds. Manual tests do not change it.
-Do not infer verdicts from old priorities or migrate priority-based state. This is an accepted breaking change.
+Do not infer verdicts from old priorities or migrate priority-based state.
 Use `InspectionAccount.Verdict` and `InspectionHooks.PersistVerdict(context.Context, int64, InspectionVerdict, InspectionSettings) error`.
 The callback receives the round settings and delegates to `AccountTestService.PersistCodexInspectionVerdict`.
 Save verdict-only and model changes through the narrow `UpdateCodexInspectionState` repository operation.
@@ -346,24 +346,20 @@ Bad: inspection saves a copied full account after token refresh. Reject stale cr
 
 Use the default `python3 scripts/build.py` entry and existing inspection, runtime, admin, service, and UI tests.
 Use one adjustment-off lifecycle for confirmed degradation, a stable wrong round, confirmed recovery, and a stable correct round.
-Extend existing transition, mixed-answer, provider-error, cancellation, and opt-out cases with verdict assertions.
-Extend those cases for stable-state controls, matching-write suppression, and application before unrelated accounts complete.
-Check the new verdict-save and priority-write failure boundaries without repeating that lifecycle.
+Cover verdict assertions, stable-state controls, matching-write suppression, and immediate per-account application in transition, mixed-answer, provider-error, cancellation, and opt-out cases.
+Check the verdict-save and priority-write failure boundaries without repeating that lifecycle.
 Reuse native metadata fixtures for the normal default, key-only persistence, and full-edit preservation.
-Retain manual fixed counts for opted-out accounts. Reuse existing scheduling, settings, notification, and unchanged UI coverage.
-Follow the active task's bounded check scope. Add no separate restart, copy, DTO, custom-priority, or browser matrices for backend-only changes.
-Reuse valid evidence for unchanged inputs.
-Extend settings and metadata fixtures for model-control fields and pending-removal preservation.
+Retain manual fixed counts for opted-out accounts.
+Cover model-control fields and pending-removal preservation in settings and metadata fixtures.
 Check mode-aware `#inspection-status` placement between `#candy-credentials` and `#fp-credentials` and single-run Fingerprint transitions.
 Use focused account-helper cases for partial/final removal, native admission, recovery, skipped entries, and failed compound writes.
 Cover changes between the service read and atomic write with deterministic synchronization or repository expectations.
 Assert that stale inspection writes cannot restore credentials, status, priority, participation, or quota metadata.
 Check transaction rollback, conditional-update rejection, narrow JSON payloads, and scheduler event ownership in repository tests.
-Reuse the existing adjustment-off lifecycle and unchanged sender evidence. Add no separate restart or sender matrix.
-Extend existing UI cases for the array field and widget. Compare the actual render with the native selector.
-Extend existing settings cases for the notification default, stored false, and saved-secret placeholder.
-Update the existing lifecycle and write-failure cases for saved-transition delivery and notification switch-off.
-Keep common fixtures and unchanged cases. Do not add another lifecycle or public-topic send.
+Cover the array field and widget in UI tests. Compare the render with the native selector.
+Cover the notification default, stored false, and saved-secret placeholder in settings tests.
+Cover saved-transition delivery and notification switch-off in lifecycle and write-failure tests.
+Do not send requests to public notification topics in tests.
 
 ## 7. Wrong vs Correct
 

@@ -22,7 +22,7 @@ Use the existing category that owns the failure:
 | --- | --- | --- |
 | Invalid administrator request | Native HTTP status and response message | Administrator handlers |
 | Supplier HTTP or stream failure | Actual upstream status and error | Native account sender and `executeModel` |
-| Evaluation request failure | Result or sample `error` field | `candy.go`, `modeltrace.go` |
+| Evaluation request failure | Result `error` field | `candy.go` |
 | State read or save failure | `storageError` and `/state` response `storage_error` | `state.go`, `State` |
 | Inspection or notification failure | Backend state `error`, account result `error`, or `notification_error` | Inspection coordinator |
 | Settings persistence failure | Native response message and form error | Native settings service and page |
@@ -30,7 +30,7 @@ Use the existing category that owns the failure:
 
 Do not describe an incorrect answer as an application crash.
 Transport success and answer correctness are separate outcomes.
-Keep inspection runtime and notification errors in backend state. Do not show their removed page prompts or a duplicate header summary.
+Keep inspection runtime and notification errors in backend state. Do not render inspection error prompts on the page or in the header summary.
 Keep original Candy request errors in result records. Settings and account-switch save failures retain their local UI errors.
 
 References: [administrator channel](../../../plugins/codex-candy-eval/patches/0004-admin-channel.patch) and [evaluation UI](../../../plugins/codex-candy-eval/patches/0006-evaluation-ui.patch).
@@ -43,11 +43,11 @@ Preserve the JSON field names consumed by the UI. The state endpoint returns `st
 
 Candy records include model, effort, time, duration, token counts, answer, the `ok` flag, and request error. These are result fields, not a separate event-log schema.
 
-Use `truncate` for bounded user-visible request errors where adjacent runners do so. Candy and trace samples retain at most 500 runes of those errors.
+Use `truncate` for bounded user-visible request errors where adjacent runners do so. Candy records retain at most 500 runes of those errors.
 
 This bound is not secret redaction. Do not treat truncated supplier text as safe to publish.
 
-Evidence: results and trace samples in the [evaluation core](../../../plugins/codex-candy-eval/patches/0001-evaluation-core.patch), and notices in the [evaluation UI](../../../plugins/codex-candy-eval/patches/0006-evaluation-ui.patch).
+Evidence: results in the [evaluation core](../../../plugins/codex-candy-eval/patches/0001-evaluation-core.patch) and notices in the [evaluation UI](../../../plugins/codex-candy-eval/patches/0006-evaluation-ui.patch).
 
 ---
 

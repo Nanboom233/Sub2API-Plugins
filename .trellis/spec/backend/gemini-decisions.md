@@ -22,10 +22,7 @@ These items are out of scope:
 
 ## 2. Signatures
 
-The patch adds three files and edits seven upstream files.
-Six edited files are production files, and one edited file updates an existing upstream route-coverage fixture.
-The patch includes zero new plugin test files.
-It shares no file with `codex-candy-eval`, `gemini-signature-rectifier`, or `sub2api-quota-extension`.
+Keep plugin tests out of the production patch.
 
 ```go
 // backend/internal/pkg/geminidecisions/decisions.go

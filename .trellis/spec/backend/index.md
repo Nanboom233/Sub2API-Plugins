@@ -30,10 +30,6 @@ The installer uses dynamic terminal interaction where supported, plain numbered 
 | [Diagnostics](./logging-guidelines.md) | Error visibility and private-data boundaries |
 | [Quality and Commits](./quality-guidelines.md) | Changed-code checks and commit workflow |
 
-The current task and active contracts supersede historical v0.2.17 build rules and retired adapter, gateway, and activation designs.
-Historical specification files remain evidence; they do not add implementation or test requirements.
-Plugin registration, dependency resolution, standalone cleanup, compatibility configurations, and assistant-added race gates are excluded.
-
 ## Pre-Development Checklist
 
 1. Read the active task's requirements and approved planning artifacts.
@@ -48,8 +44,6 @@ Plugin registration, dependency resolution, standalone cleanup, compatibility co
 10. Keep private deployment values out of files and reports.
 11. Enforce [no breaking changes towards Sub2API](./quality-guidelines.md#no-breaking-changes-towards-sub2api).
 
-The shared guides contain upstream Trellis examples. Apply their general reasoning to this delivery. Do not assume their upstream package paths exist here.
-
 ## Quality Check
 
 For changed native code, use the current entry:
@@ -59,11 +53,8 @@ python3 scripts/build.py
 ```
 
 It downloads source, combines plugins, runs executable test entries, and builds versioned program and installer outputs.
-Reuse completed baseline and unchanged integration evidence.
 Add focused checks only for changed behavior lacking coverage.
 Format changed Go files and check affected scripts/resources.
-Do not run retired universal helpers, full root suites or a repeated pristine baseline for this task.
-No race, coverage, runtime architecture matrix, v0.2.17 comparison build, or manual Docker or browser gate is required.
 Report actual results and any visual or hardware execution limits.
 Keep task/fixture logs outside the user package.
 
