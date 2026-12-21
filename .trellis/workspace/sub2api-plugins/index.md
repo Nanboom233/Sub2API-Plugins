@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 19
-- **Last Active**: 2026-12-21
+- **Total Sessions**: 20
+- **Last Active**: 2026-12-22
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~511 | Active |
+| `journal-1.md` | ~535 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 20 | 2026-12-22 | Sync codex-candy-eval v0.4.9 and expand degraded model defaults | `01f53ba`, `4677bed`, `11dc3c5` | `main` |
 | 19 | 2026-12-21 | Mistral slimming, v0.2.30 rebase, and plugin follow-up fixes | `5aa8065`, `293d466`, `6b3927d` | `main` |
 | 18 | 2026-12-17 | Mistral ACP Pre-Creation Download UI, Teleported Tooltips, and Spec Cleanup | `11c6f75`, `93fc8d3` | `main` |
 | 17 | 2026-12-16 | Redesign Go build cache handling and align 7 repos | `7d1dcf7` | `main` |

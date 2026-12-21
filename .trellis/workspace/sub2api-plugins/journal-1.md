@@ -509,3 +509,27 @@ Slimmed Mistral ACP runtime and types, rebased all six plugins and workflows ont
 ### Status
 
 [OK] **Completed**
+
+
+## Session 20: Sync codex-candy-eval v0.4.9 and expand degraded model defaults
+<!-- trellis-session: v=2 fp=7fbe9b4acc359f80 -->
+
+**Date**: 2026-12-22
+**Task**: Sync codex-candy-eval v0.4.9 and expand degraded model defaults
+**Branch**: `main`
+
+### Summary
+
+Synced codex-candy-eval cumulatively through upstream v0.4.9 and README commit 68e5547, expanded default degraded_remove_models to 9 models, cleaned native-inspection spec, verified five-platform binaries and live Docker E2E.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `01f53ba` | chore(trellis): raise context injection cap to 196 KiB |
+| `4677bed` | docs(spec): sync candy evaluation and inspection specs |
+| `11dc3c5` | feat(codex-candy-eval): advance submodule to v0.4.9 sync and model list |
+
+### Status
+
+[OK] **Completed**
