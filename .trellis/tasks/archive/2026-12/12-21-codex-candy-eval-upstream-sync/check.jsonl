@@ -1,0 +1,16 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend specification index and documentation rules"}
+{"file": ".trellis/spec/backend/runtime-installation.md", "reason": "Verify SIWC UA, fingerprint rerank/threshold, aliases, persisted model_match, and UI rendering contracts"}
+{"file": ".trellis/spec/backend/native-inspection.md", "reason": "Verify Fingerprint inspection comparator polarity and ModelMatch contract"}
+{"file": ".trellis/spec/backend/database-guidelines.md", "reason": "Verify schema_version 3 persistence and legacy 1017 backfill without schema bump"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Verify patch boundaries, two-file detector layout, and asset paths"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Verify build-only Go rules, 5-platform outputs, and fork two-parent sync contract"}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "Verify scoring-error return, cancellation precedence, and retry boundaries"}
+{"file": ".trellis/spec/backend/logging-guidelines.md", "reason": "Verify diagnostic fields and non-leak failure boundaries"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Verify frontend specification coverage"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "Verify embedded web.go, web/fingerprint.js, and test_ui.cjs boundaries"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Verify frontend build, Vitest, and Node UI checks"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "Verify strict JS checks for optional r.model_match JSON boolean"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "Verify embedded styling, theme variables, and accessibility checks"}
+{"file": ".trellis/spec/guides/index.md", "reason": "Verify attribution, license text, cache hygiene, and public Git credential rules"}
+{"file": ".trellis/tasks/12-21-codex-candy-eval-upstream-sync/research/upstream-v049-analysis.md", "reason": "Primary-source v0.4.9 upstream diff, binary metrics, and local anchor register"}
+{"file": ".trellis/tasks/12-21-codex-candy-eval-upstream-sync/research/degraded-models-default-probe.md", "reason": "Verify single-source DefaultInspectionSettings().DegradedRemoveModels anchors, persisted-settings contract, and test fixtures"}

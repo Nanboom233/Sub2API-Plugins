@@ -1,0 +1,16 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend specification index and documentation rules"}
+{"file": ".trellis/spec/backend/runtime-installation.md", "reason": "Administrator evaluation plugin contracts including SIWC UA, fingerprint scoring, rerank, aliases, and UI states"}
+{"file": ".trellis/spec/backend/native-inspection.md", "reason": "Native Fingerprint inspection comparator contract switching to persisted ModelMatch"}
+{"file": ".trellis/spec/backend/database-guidelines.md", "reason": "schema_version 3 history.json persistence and legacy load backfill constraints"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Candy patch boundaries (0001-0007), two-file detector layout, data/lm-detector/ and golden fixture ownership"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Build-only Go rules, 5-platform build contract, and fork two-parent merge sync contract (lines 114-121)"}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "Scoring-error return, result failure, cancellation, and retry boundaries in runFingerprint"}
+{"file": ".trellis/spec/backend/logging-guidelines.md", "reason": "Existing diagnostic field ownership and distinct failure outcomes for scoring errors"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend specification index and cross-layer review rules"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "Embedded evaluation web.go, web/fingerprint.js, and flat tests/test_ui.cjs ownership"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Frontend build, i18n, Vitest, and Node UI contract testing rules"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "Strict JS runtime property checks for optional Go JSON booleans such as r.model_match"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "Embedded evaluation rendering, theme variables, baseline styling, and accessibility rules"}
+{"file": ".trellis/spec/guides/index.md", "reason": "Upstream attribution, license preservation, temporary cache hygiene, and public Git credential rules"}
+{"file": ".trellis/tasks/12-21-codex-candy-eval-upstream-sync/research/upstream-v049-analysis.md", "reason": "Verified primary-source diff of upstream v0.4.7..v0.4.9 (297523c6), binary header metrics, and local anchors"}
+{"file": ".trellis/tasks/12-21-codex-candy-eval-upstream-sync/research/degraded-models-default-probe.md", "reason": "Verified single-source backend anchor, persisted-settings behavior matrix, and test fixtures for DefaultInspectionSettings().DegradedRemoveModels"}
