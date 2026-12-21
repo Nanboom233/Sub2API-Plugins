@@ -55,7 +55,7 @@ Each value contains the JSON representation of that field.
 | --- | --- |
 | `enabled`, `adjust_priority`, `control_models` | Boolean, false |
 | `notify_enabled` | Boolean, true when absent. Preserve a stored false. |
-| `degraded_remove_models` | String array, `gpt-6.1-sol`, `gpt-6-sol`, `gpt-5.6-sol`, `gpt-6-astra`, `gpt-6.1-terra`, `gpt-6.2-sol` |
+| `degraded_remove_models` | String array, default list defined by `DefaultInspectionSettings`. Preserve stored lists, including empty. |
 | `model`, `effort`, `test_type` | String, `gpt-6.1-sol`, `low`, and `candy` (`candy` or `fingerprint`) |
 | `max_tests_per_account` | Integer, 3 |
 | `min_wait_minutes`, `max_wait_minutes` | Integer, 15 and 35 |
@@ -250,8 +250,8 @@ Retain that sender's native protocol normalization.
 Each eligible account gets one first test in the selected check mode.
 Candy requires a completed, error-free result. Its `ok` field determines the normal or degraded answer.
 
-Fingerprint requires error-free `completed` or `partial` status with a non-null attribution.
-Compare `FingerprintModelID(Model)` with `FingerprintModelID(Attribution.Prediction)` for normal or degraded answers.
+Fingerprint requires error-free `completed` or `partial` status with non-null `Attribution` and `ModelMatch`.
+Use `*ModelMatch` directly for normal or degraded answers.
 Fingerprint runs one three-challenge evaluation per account with concurrency 1 and applies transitions without confirmation rounds.
 
 Candy tests and individual Fingerprint challenges permit up to three request attempts.

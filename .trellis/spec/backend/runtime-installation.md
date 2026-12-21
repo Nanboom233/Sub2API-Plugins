@@ -70,7 +70,7 @@ Keep native errors and observed usage. Add no separate provider termination requ
 
 SIWC sends one Responses streaming probe through `SendCodexEvaluation`, without retries.
 Its body contains `model`, `store:false`, `stream:true`, and one user message: `Reply with OK.`.
-Use `User-Agent: cpa-siwc-check/0.4.7` and a one-minute timeout.
+Use `User-Agent: cpa-siwc-check/0.4.9` and a one-minute timeout.
 Classify completed responses as `available` and explicit cancellation as `cancelled`.
 Classify `subscription_sharing_user_not_eligible` as `restricted`.
 Classify `subscription_sharing_usage_limit_exceeded` or HTTP 429 as `limited`.
@@ -128,21 +128,27 @@ Do not add XML validation or grade picture content and its Candy answer.
 Use the existing shared retry runner, usage accounting, and native result statuses.
 
 Fingerprint progress has `done`, `total: 3`, model, and concurrency.
-Records retain native identity, detector revision, samples, usage, status, and optional attribution.
+Records retain native identity, detector revision, samples, usage, status, optional attribution, and persisted `model_match`.
 Summaries clear samples, full ranking, and diagnostics. The page accepts their null JSON values.
 Details retain challenge instructions, prompts, answers, parsed counts, acceptance, and attempt counts.
-After sequence acceptance, three valid answers produce probabilities. One or two produce partial rankings with null probabilities.
+
+After sequence acceptance, three valid answers run top-four shortlist reranking and produce calibrated probabilities when calibration bindings match.
+Uncalibrated three-answer rankings keep an empty decision with null probabilities, and one or two valid answers produce partial rankings with null probabilities.
 Sequence rejection produces `attribution.decision: not_model` without rankings or probabilities.
-Parse the longest numeric run within 64,000 bytes. Keep values from 1 through 355.
+Scoring errors mark the record `failed` with `指纹评分失败：` plus the error text.
+
+Parse the longest numeric run within 64,000 bytes and keep values from 1 through 355.
 Require `max(80, ceil(expected * 0.55))` values and truncate excess values to the expected count.
 Sequence acceptance requires at least one of three median measures to meet its threshold.
-The lag-one autocorrelation must be at most -0.23, or the small-step share must be at most 0.05.
-The nearby-pair share across lags one through three can also be at most 0.07.
+Lag-one autocorrelation must be at most -0.23, or small-step share must be at most 0.05.
+Nearby-pair share across lags one through three can be at most 0.08 with a rerank bank, or 0.07 without one.
 The detector revision identifies the embedded binary with a SHA-256 label.
+
 Explicit failed or cancelled status takes precedence over attribution.
 Cancellation before three completed challenge events remains cancelled.
 Comparison aliases do not change the literal sent model.
-Use `gpt-6.1-sol` to `gpt-6-astra` and `deepseek-flash` to `deepseek-v4.1-flash-1017` for comparison only.
+New runs compare `gpt-6.1-sol` as `gpt-6-astra` and `deepseek-flash` as `deepseek-v4.1-flash-1214`.
+`loadState` backfills pre-v0.4.9 records lacking `model_match` with `deepseek-v4.1-flash-1017` so historical verdicts stay unchanged.
 
 ### Standalone page
 
@@ -187,7 +193,8 @@ Fingerprint retains model and concurrency preferences. Do not read retired mode 
 Fingerprint details show three summary cards, probability bars, and expandable challenge samples.
 The `not_model` detail explains the adjacent-number and three-lag checks.
 A saved ModelTrace tab falls back to Candy.
-Render `not_model` as `不像语言模型回答` and null probability as `—`.
+Render `not_model` as `不像语言模型回答`, null probability as `—`, and `r.model_match` directly without browser-side alias tables.
+In detail headers with null probability, label `decision === "partial"` as `有效回答不足三条，不计算归因概率` and uncalibrated results as `未校准，不计算归因概率`.
 Account enable uses `POST /api/v1/admin/accounts/:id/schedulable` with `{schedulable:boolean}`.
 Derive disabled/switch-off from `schedulable:false`; display account status and future rate-limit, overload and temporary restrictions separately.
 Retain all account rows, but fetch model suggestions only for `schedulable !== false` accounts.
