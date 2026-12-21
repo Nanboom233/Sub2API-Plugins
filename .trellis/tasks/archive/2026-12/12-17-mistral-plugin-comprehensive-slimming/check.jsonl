@@ -1,0 +1,17 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "v0.2.30 scope and English STE-100 comment rules"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "No breaking changes and build-only Go execution"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Patch ownership and flat test layout"}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "Error wrapping, cancellation, SSE [DONE]/io.EOF"}
+{"file": ".trellis/spec/backend/logging-guidelines.md", "reason": "Secret redaction and diagnostic boundaries"}
+{"file": ".trellis/spec/backend/api-key-quota.md", "reason": "Quota script, default detection, sibling display, and cleanup contracts"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend scope and pre-dev checklist"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "Vue component and flat test layout"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "Vue script-setup, accessibility, styling"}
+{"file": ".trellis/spec/frontend/hook-guidelines.md", "reason": "Request tokens and timer cleanup"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "Modal state and polling guards"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "i18n parity, vue-tsc, Vitest wrapper hygiene"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "TS strictness and payload contracts"}
+{"file": ".trellis/spec/guides/index.md", "reason": "Doc, cache, and thinking guide rules"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Duplication elimination rules"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Cross-layer contract tracing"}
+{"file": ".trellis/tasks/12-17-mistral-plugin-comprehensive-slimming/research/slimming-evidence.md", "reason": "Baseline inventory, deep audit anchors, and coexistence distances"}
