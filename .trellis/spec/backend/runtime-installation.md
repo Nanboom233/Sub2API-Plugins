@@ -2,7 +2,7 @@
 
 ## 1. Scope / Trigger
 
-Use this contract for the evaluation plugin on Sub2API v0.2.29.
+Use this contract for the evaluation plugin on Sub2API v0.2.30.
 Production source lives in the [plugin patches](../../../plugins/codex-candy-eval/patches/), applied in lexical filename order.
 The [integration patch](../../../plugins/codex-candy-eval/patches/0007-sub2api-integration.patch) adds native routes, initialization, sidebar, URL resolution, page bypass, and navigation translations.
 
@@ -82,13 +82,14 @@ Retain SIWC selection during refresh while only that rate limit remains. Keep th
 Other restrictions and other evaluation tabs retain their existing eligibility rules.
 
 Preserve observed usage and actual error text, including incomplete streams and response-copy failures.
-Keep native snapshots and 401/429 handling.
-The evaluation sender omits broad successful-test recovery.
+Keep native snapshots and OpenAI 401 and 429 handling for the gateway credential. The evaluation sender omits broad successful-test recovery.
+A distinct SIWC credential records 401 and 429 in its SIWC result. It does not change the parent account state.
 Ordinary `/test` and the user gateway retain their existing behavior.
 
-Evaluation uses default identity `codex-tui/0.163.0 (Debian 13.0.0; x86_64) xterm-ghostty (codex-tui; 0.163.0)`.
-Retain account-specific User-Agent overrides.
-Use the current captured context and `history_initialization: new`.
+Use standard API-key headers for official OpenAI and Anthropic API endpoints. Honor explicit account User-Agent and header overrides.
+Keep the Codex identity for Codex OAuth and compatible relays. Keep Claude Code identity for Anthropic OAuth, setup tokens, and compatible relays.
+
+Preserve the captured evaluation context, challenge instructions, and `history_initialization: new`.
 Place fingerprint developer instructions in `generic.developer_instructions`.
 
 ### Tasks and history
@@ -197,11 +198,14 @@ Missing token or 401 stops polling and requests native login.
 
 Native administrator sidebar provides `账户评估` beside account management with the existing beaker icon.
 The authenticated administrator route `/admin/codex-eval` uses native `AppLayout` and the evaluation iframe.
-Pass relative `/codex-eval` to `buildEmbeddedUrl`, which resolves it against the full browser `window.location.origin` including nonstandard port; retain theme/language/embedded parameters and existing absolute URLs.
+
+Pass `/codex-eval` with the root-relative opt-in to `buildEmbeddedUrl`. Resolve it against the browser origin, including its port. Preserve the existing absolute URL and invalid-input behavior. Reject a resolved path whose origin differs from the browser origin. Keep theme, language, and embedded parameters.
+
 Use the same-origin session in the frame rather than guessing its external origin from proxy headers.
 Page-only headers permit same-origin framing and original inline scripts/styles.
 Native parent/global headers remain unchanged. Rebuild the patched native frontend before embedding it in the server.
 Retain original layout, controls, Markdown/math and Pelican sandbox behavior.
+
 Preserve the original CPA footer attribution, upstream MIT link, and dynamic version.
 Immediately after MIT, show the `LGPL-3.0` link to `https://github.com/Wei-Shaw/sub2api/blob/main/LICENSE`.
 License-file changes do not authorize other footer rewrites.

@@ -2,12 +2,15 @@
 
 ## 1. Scope / Trigger
 
-The `sub2api-quota-extension` plugin adds default upstream quota detection and custom JavaScript queries on Sub2API v0.2.29.
+The `sub2api-quota-extension` plugin adds default upstream quota detection and custom JavaScript queries on Sub2API v0.2.30.
 Both paths use the existing account-management usage column for API-key accounts.
 Both paths synchronize account scheduling state from reported balance and window utilization.
 Default detection also synchronizes native account expiration and shares unsupported probe memoization with billing probes.
+
 Default detection failures remain silent. Custom-script errors appear in the usage cell and inline test output.
-Accounts without a custom script retain native provider results and errors.
+Without a script, native Gemini, Antigravity, and Grok results and errors stay unchanged.
+A blank base URL also keeps the native path and its errors.
+Other eligible API-key accounts with a nonempty official target return an empty successful usage result.
 
 Owner: [production patch](../../../plugins/sub2api-quota-extension/patches/quota-extension.patch).
 
@@ -79,8 +82,13 @@ Keep decoder expiry internal. Add no usage response field or extra frontend requ
 The existing account-expiry column reflects persistence on the next native account-list refresh.
 
 Default detection reads custom API-key targets independently of the billing probe's switch or result.
-Reuse official-domain and adaptive-target selection. Preserve native Gemini, Antigravity, and Grok results and errors.
-Forward `forceProbe` to native Antigravity usage queries. Retain upstream manual-query controls and account rows during refresh.
+Reuse official-domain and adaptive-target selection.
+A blank base URL uses the native path and keeps its errors.
+For a nonempty base URL, preserve native Gemini, Antigravity, and Grok results and errors.
+For other eligible API-key platforms, an official target returns an empty successful `UsageInfo`.
+
+Forward `forceProbe` to native Antigravity usage queries.
+Retain upstream manual-query controls and account rows during refresh.
 Malformed nonempty URLs must reach URL validation rather than the official-target shortcut.
 
 Reuse `upstreamBillingProbeIdentity(account)` for shared probe memoization across `GET /v1/usage` and `GET /v1/sub2api/billing`.
@@ -246,10 +254,18 @@ Assemble `quota_script` extra fields in `EditAccountModal` before upstream `auto
 
 Without a script, add general usage requests only for standard-cell API-key platforms with a nonempty `base_url`.
 Keep existing multi-protocol eligibility and native platform cells for those accounts.
-With a script, use the standard API-key remote quota display for every API-key platform.
-Hide the native `account.ollama_cloud_usage` cell while `usesQuotaScript` is true.
 
-Do not issue a second remote query or fall back after a custom failure. Keep local usage and quota information visible.
+With a script, show the native observation and the script observation as independent sibling blocks.
+Keep native controls and errors with the native block.
+Show the script result block only when it has visible data or an error, and show a separate pending indicator while a script request is active.
+Display a current script transport error ahead of an older script error.
+
+Show local statistics and local quota bars once.
+Show one placeholder only when no native, script, pending, or local state is visible.
+Keep an applicable native ineligibility reason visible.
+
+Do not issue a second remote query or fall back after a custom failure.
+A separate local Gemini passive request is permitted for a scripted official Gemini API-key account.
 Reuse native `5h`, `1d`, `7d`, `30d`, and `total` badges, progress bars, and balance text.
 
 Pass reported `resets_at` to native `UsageProgressBar.resetsAt`. Keep its inline countdown and existing expired-time behavior.
@@ -265,7 +281,11 @@ Include connection fields, `extra.quota_script`, proxy ID, TLS fields, and `upda
 Account responses omit the saved key. The save timestamp detects key-only changes without exposing credentials.
 
 Reuse the native Gemini snapshot expression as `native_usage` for Gemini API-key accounts without a quota script.
-Omit `native_usage` for script accounts so `last_used_at` changes do not rerun scripts.
+Omit `native_usage` from the script refresh key so `last_used_at` changes do not rerun scripts.
+For an official Gemini API-key account with a script, store the local native result separately.
+Refresh that result when the native Gemini snapshot inputs change.
+Reject obsolete native replies by account, native refresh key, and request sequence.
+Keep native and script loading states and errors separate.
 
 Both `_usageCache` and `usageBatchCache` store only `{ data, ts, refreshKey }` with the native five-minute TTL.
 Use the single `usageRefreshKey` watcher for API-key invalidation and immediate refresh, including cells outside the viewport.
@@ -283,7 +303,7 @@ Keep the native placeholder when no local or visible remote data exists. Zero ba
 
 | Condition | Result |
 | --- | --- |
-| Default mode without usable fields | No mapped fields and no query error |
+| Default mode without usable remote fields | No mapped remote fields and no default-probe error. Native paths can still return their own errors. |
 | Default or billing probe HTTP 404, 405, 501, or invalid 2xx body | Save shared unsupported probe identity and skip automatic probes for that identity |
 | Default HTTP 401, 403, 429, 5xx, timeout, or transport failure | No mapped quota fields, added `error`, or memoization |
 | Default URL-policy rejection or account setup failure | No mapped quota fields, added `error`, or added `error_code` |
@@ -308,7 +328,9 @@ Keep the native placeholder when no local or visible remote data exists. Zero ba
 
 Keep default quota error types and descriptions absent. Add no custom runtime error-code field or global toast.
 Preserve response validation, request deadlines, response-size limits, local statistics, and quota bars.
-Accounts without scripts retain native errors. Custom errors use the existing usage error owner.
+Without a script, the blank-base native path and the Gemini, Antigravity, and Grok native paths retain their errors.
+Other eligible API-key platforms with nonempty official targets return an empty successful `UsageInfo`.
+Custom errors use the script usage error owner.
 
 ## 5. Good / Base / Bad Cases
 
@@ -316,7 +338,9 @@ Good: a rate-only response maps its `used` and `limit` into the matching native 
 Good: an unsaved create-form script uses draft settings and returns a balance unit without creating an account.
 Good: a healthy result clears exhaustion saved after that request read its account snapshot.
 Good: a name edit retains a concurrent quota recovery rather than restoring its old exhausted flag.
-Base: an official target without a script returns no new remote fields and retains the native cell's empty placeholder.
+
+Base: an eligible non-Gemini, non-Antigravity, non-Grok API-key account with a nonempty official target returns an empty successful `UsageInfo`.
+Its cell shows a placeholder when no native or local data is visible.
 Bad: a custom error triggers default detection, an empty response hides the placeholder, or a test replaces saved settings.
 
 ## 6. Tests Required

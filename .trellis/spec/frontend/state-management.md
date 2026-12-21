@@ -56,9 +56,14 @@ watch(usageRefreshKey, (nextKey, prevKey) => {
     usageInfo.value = null
     error.value = null
     loading.value = false
-    if (!shouldFetchUsage.value) return
-    if (isBatchManaged.value) requestParentBatchUsage({ force: true })
-    else void loadUsage({ bypassCache: true })
+    if (isBatchManaged.value) {
+      requestParentBatchUsage({ force: true })
+      return
+    }
+    if (!shouldFetchUsage.value) {
+      return
+    }
+    void loadUsage({ bypassCache: true })
     return
   }
   // Existing native provider branches follow.
@@ -76,7 +81,9 @@ if (!currentAccount || buildAccountUsageRefreshKey(currentAccount) !== refreshKe
 ```
 
 The existing batch request token check still rejects obsolete replies for overlapping requests with the same key.
-Do not add configuration fields, a second key map, or another invalidation watcher.
+Do not add configuration fields or a second batch key map.
+Do not add another invalidation watcher.
+Exception: a scripted official Gemini API-key account may watch its local passive Gemini refresh key.
 
 In `EditAccountModal.vue`, clone `props.account.extra` before setting or deleting `quota_script` so sibling keys remain intact:
 

@@ -3,7 +3,7 @@
 ## 1. Scope / Trigger
 
 Use this contract when you change the native Gemini Decisions route, the System One Gemini bridge, billing, or text controls.
-The verified integration baseline is Sub2API v0.2.29.
+The verified integration baseline is Sub2API v0.2.30.
 Owner: [production patch](../../../plugins/gemini-decisions/patches/gemini-decisions.patch).
 
 The plugin adds `POST /v1beta/decisions` for model `gemini-decision-1`.
@@ -73,6 +73,7 @@ EndpointGeminiV1BetaDecisions = "/v1beta/decisions"
 | `service/content_moderation_input.go` | Adds the `gemini_decisions` protocol case to `extractContentModerationInputCore` for semantic and keyword extraction. |
 | `securityaudit/prompt_snapshot.go` | Adds the `gemini_decisions` protocol case. |
 | `service/gateway_forward.go` | Adds two context-gated hooks in `checkChannelPricingRestriction` and `isUpstreamModelRestrictedByChannel` for bridged requests. |
+| `service/ratelimit_service.go` | Calls `parseGeminiSubsecondRetryResetTime` for official Gemini API-key 429 fallback when `ParseGeminiRateLimitResetTime` returns nil. |
 | `server/routes/prompt_audit_route_coverage_test.go` | Registers `/decisions` and adds `gemini_decisions_handler.go` to `/systemone` in the upstream route-coverage manifest. |
 
 ## 3. Contracts
@@ -134,6 +135,8 @@ After selection, the handler checks `IsGeminiDecisionsAccount` once. An ineligib
 
 Selection is stateless. The handler passes empty session and metadata keys.
 User slots, billing eligibility, inflight reservations via `tokenInflightEstimate(req.baseModel, req.wireBody)`, account waits, and profit admission follow `handler/gateway_systemone.go`.
+
+For both Decisions entry protocols, prepare the native non-stream disconnect tracker before wrapping user and account slot releases. Hold each acquired slot until the attempt or handler ends. Release each slot once.
 Selection failure without earlier failover uses `classifyNoAccountErrorFromGin`. Profit-veto exhaustion calls `markOpsRoutingCapacityLimited`.
 
 The handler creates `NewFailoverState(h.maxAccountSwitches, false)` and passes a same-account retry limit of zero.
@@ -243,6 +246,8 @@ Decisions code adds no log field with the API key, the request body, or prompt t
 Inherited `opsErrorLogger` and `RateLimitService` diagnostics keep their native behavior. See [Diagnostics](./logging-guidelines.md).
 
 Ops events use kinds `response_error`, `http_error`, and `failover`. Each event carries `AccountName`, `ProxyID`, and `ProxyName`.
+Reuse the native billed and unbilled disconnect logs. Record a received upstream error status before returning a cancellation. Keep existing response-error and prompt-block events.
+
 `http_error` and `failover` use the sanitized native upstream message.
 `RecordDecisionsResponseError` writes a fixed `response_error` message (`Cannot read Decisions response` or `Cannot translate Decisions response`).
 
@@ -259,12 +264,12 @@ Ops events use kinds `response_error`, `http_error`, and `failover`. Each event 
 | Selected account is not eligible | Release its slot and exclude it without a switch charge. |
 | Selected non-excluded account fails deferred moderation | Release an acquired slot once, write Google or Anthropic HTTP 403, and stop without forwarding or failover. |
 | Upstream 400, 413, or 422 | Read via `s.readUpstreamErrorBody`. Return `GeminiDecisionsUpstreamError` without account-state change or failover. Bridge keeps status with fixed message. |
-| Other non-2xx status | Read via `s.readUpstreamErrorBody`, check `ctx.Err()`, then call `RateLimitService.HandleUpstreamError` once. |
+| Other non-2xx status | Read the bounded body and check `ctx.Err()`. Then call `RateLimitService.HandleUpstreamError` once. After its policy gates, an official Gemini API-key 429 uses the upstream subsecond parser only when the existing reset parser has no result. |
 | Failover status or account disabled by policy | Return `UpstreamFailoverError` with bounded error body. Handler selects another account. |
 | Other terminal non-2xx status | Return `GeminiDecisionsUpstreamError`. Native writes upstream status and body. Bridge writes HTTP 502 with fixed message. |
 | Transport error | Pass the original error to `handleUpstreamTransportError`. Do not resend on the same account. |
 | All switches used | Native calls `handleGeminiFailoverExhausted`. Bridge calls nil-guarded `handleFailoverExhausted` or `handleFailoverExhaustedSimple`. |
-| Complete 2xx body, then client cancellation | Return the result. Handler submits mandatory usage before projection or write. No replay. |
+| Complete 2xx body, then client cancellation | When non-stream drain is enabled, a client disconnect starts the configured bounded wait for the current upstream attempt. A complete 2xx body produces one mandatory usage task. Do not start another attempt or write a disconnected response. Record status 499 when the response is uncommitted. |
 | 2xx body unreadable, oversized, malformed, `null`, or paired with a transport error | Call `RecordDecisionsResponseError` once. Return a non-failover error. No replay. |
 | Bridge 2xx with empty `answers` and non-blank `prompt_feedback.block_reason` | Submit mandatory usage. Call `MarkOpsRequestScopedError` with no `response_error`. Return Anthropic HTTP 400. |
 | Bridge 2xx with empty/null `prompt_feedback` and empty `answers`, or missing/mismatched answer | Submit mandatory usage. Call `RecordDecisionsResponseError`. Return Anthropic HTTP 502 without replay. |

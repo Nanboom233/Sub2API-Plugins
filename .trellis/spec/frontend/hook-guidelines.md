@@ -45,13 +45,19 @@ if (account.type === 'apikey') {
     proxy_id: account.proxy_id,
     enable_tls_fingerprint: extra.enable_tls_fingerprint,
     tls_fingerprint_profile_id: extra.tls_fingerprint_profile_id,
-    updated_at: account.updated_at
+    updated_at: account.updated_at,
+    ...(account.platform === 'gemini' && !hasQuotaScript(account)
+      ? { native_usage: buildGeminiNativeUsageRefreshKey(account) }
+      : {})
   })
 }
 ```
 
 The helper's existing `Pick<Account, ...>` input also includes `credentials` and `proxy_id`.
-Use one key for both native and API-key caches. Do not add a separate API-key helper or watcher.
+Use one key for native and API-key caches.
+Do not add a general separate API-key helper or watcher.
+Exception: a scripted official Gemini API-key account may use one local passive refresh key and watcher.
+This exception refreshes local Gemini usage on `last_used_at` changes without rerunning the script.
 
 ---
 
