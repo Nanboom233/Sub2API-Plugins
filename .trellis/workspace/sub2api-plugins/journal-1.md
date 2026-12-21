@@ -485,3 +485,27 @@ Shipped pre-creation vibe-acp download UI, submit gate, and body-teleported hove
 ### Status
 
 [OK] **Completed**
+
+
+## Session 19: Mistral slimming, v0.2.30 rebase, and plugin follow-up fixes
+<!-- trellis-session: v=2 fp=f9fd069063427a6b -->
+
+**Date**: 2026-12-21
+**Task**: Mistral slimming, v0.2.30 rebase, and plugin follow-up fixes
+**Branch**: `main`
+
+### Summary
+
+Slimmed Mistral ACP runtime and types, rebased all six plugins and workflows onto Sub2API v0.2.30, added Mistral background refresh and V1 quota-only channel monitoring, isolated Quota script and passive Gemini UI with atomic cleanup, added Candy origin/header/SIWC guards and Decisions disconnect drain plus subsecond 429 fallback, and synced specs.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `5aa8065` | chore(build): update default workflow tag and README to v0.2.30 |
+| `293d466` | docs(spec): align backend and frontend specs with v0.2.30 plugins |
+| `6b3927d` | feat(plugins): advance all six plugin submodules to v0.2.30 updates |
+
+### Status
+
+[OK] **Completed**
