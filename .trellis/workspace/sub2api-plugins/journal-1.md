@@ -533,3 +533,26 @@ Synced codex-candy-eval cumulatively through upstream v0.4.9 and README commit 6
 ### Status
 
 [OK] **Completed**
+
+
+## Session 21: Adapt plugins to Sub2API v0.2.32 with black-box tests
+<!-- trellis-session: v=2 fp=5ba15cc7ba8e7f81 -->
+
+**Date**: 2026-12-24
+**Task**: Adapt plugins to Sub2API v0.2.32 with black-box tests
+**Branch**: `main`
+
+### Summary
+
+Moved all six plugins and the parent build from Sub2API v0.2.30 to v0.2.32. The only new production edit makes the Mistral ACP release URL a constant. All in-scope test suites now check public boundaries, wire data and unmodified pages instead of private state or prose. Independent fresh-cache builds passed and the ten published binaries match. Submodule commits: candy 889d475, decisions 5da806c, rectifier a7b5e81, mistral 63031fa, template e3951b2, quota 5548d51.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `200ae55` | docs(spec): rebuild project specs on the trellis registry layout |
+| `b50d0ba` | chore(build): align plugin revisions and checks with Sub2API v0.2.32 |
+
+### Status
+
+[OK] **Completed**
