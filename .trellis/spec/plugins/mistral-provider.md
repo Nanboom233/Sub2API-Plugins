@@ -22,6 +22,10 @@ Register Mistral identified token pricing alongside fallback pricing checks.
 Stop the `vibe-acp` runtime manager cleanly during gateway shutdown so child processes never outlive the server.
 Stage managed ACP downloads and private GLIBC files in temporary directories and promote them atomically after smoke checks pass.
 Split child process control by host OS and clean up pipes and processes on cancellation or error.
+Keep Vibe-generated `messages[0]` byte-identical in ACP egress; constrain tool routing only through the Vibe-native `system_prompt_id` catalog, egress `tools[]` filtering (`run_typescript` only when caller tools exist), exact-name streaming bridging finalized solely on `data: [DONE]` after raw `observeACPChunk` accounting, and correlated trailing `role: "tool"` corrective notes.
+Derive cold-history and MCP catalog routes from the same `acpToolGroup` and `acpMaxMCPToolName - len(group) - 1` limit (`sess.mcpAlias` strips `mcp_` and retains `sub2api_`), avoiding duplicate prefixes or truncated-name mismatches.
+Reuse `Gateway.StreamDataIntervalTimeout` (`anthropicNativeStreamInterval`) and `Gateway.StreamKeepaliveInterval` for ACP setup, body-read, and active-turn idle bounds plus serialized post-output `: keepalive` comments; never refresh real activity from keepalives, publish concrete causes before `cancelEmit`, and report Windows child exit codes via `ExitCode() int` matching Unix `*exec.ExitError`.
+Enforce `tool_choice` (`required` or forced) per request even on resumed ACP steps, and fail active-caller turns on unsolicited `stopReason: "cancelled"` before frozen-batch emission.
 
 Follow [Persistence and Runtime](persistence-and-runtime.md) for locked `mistral_usage_snapshot` and `mistral:*` rate-limit merges and idempotent SQL migrations.
 Project Mistral fallback policy and quota snapshots into scheduler metadata so lane checks work before full account loads.
