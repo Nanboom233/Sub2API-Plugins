@@ -1,0 +1,13 @@
+{"file": ".trellis/spec/plugins/delivery-and-patches.md", "reason": "Shared build kit parity, build.py entrypoint, licenses, installer payload rules"}
+{"file": ".trellis/spec/build/dependencies.md", "reason": "Pin klauspost/compress version consistently with upstream backend/go.mod and declare zstd >= 1.5.0"}
+{"file": ".trellis/spec/build/runtime-artifacts.md", "reason": "Atomic staging and runtime artifact ownership"}
+{"file": ".trellis/spec/engineering/architecture.md", "reason": "Module ownership and minimal abstractions"}
+{"file": ".trellis/spec/engineering/errors-and-logging.md", "reason": "Fail-fast error propagation and observed-cause preservation"}
+{"file": ".trellis/spec/engineering/testing.md", "reason": "Behavioral assertions, boundary substitution, no test-only production hooks"}
+{"file": ".trellis/spec/languages/python.md", "reason": "Python typing on touched functions, helper inlining, Google-style docstrings"}
+{"file": ".trellis/spec/languages/go.md", "reason": "gofmt and project Go verification rules"}
+{"file": ".trellis/tasks/12-24-optimize-build-packaging/research/packaging-evidence.md", "reason": "Measured baseline sizes, zstd --patch-from decode verification, net/http removal delta"}
+{"file": ".trellis/tasks/12-24-optimize-build-packaging/research/source-census.md", "reason": "Exact file:line source census across scripts, installer, tests, and 6 submodules"}
+{"file": ".trellis/spec/engineering/data-contracts.md", "reason": "Boundary validation for embedded payload format and plaintext HTTP readiness decoder"}
+{"file": ".trellis/spec/guides/tool-use.md", "reason": "Safe file operations and Trash deletion rules"}
+{"file": ".trellis/spec/guides/writing.md", "reason": "Document and comment language rules (Simplified Technical English)"}
