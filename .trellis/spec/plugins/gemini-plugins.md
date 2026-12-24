@@ -18,6 +18,8 @@ Exclude ineligible accounts before selection so exclusions never spend the switc
 Run deferred legacy moderation immediately after account selection, releasing any acquired slot once and stopping with HTTP 403 on rejection.
 Keep the raw public model key in `GeminiDecisionsOwnershipModel` for Composite lookup, stripping `models/` only on mapping targets and billed keys.
 Never apply bridge alias rules to native `/v1beta/decisions` requests, and never forward System One bridge aliases upstream to Google.
+Keep `/v1/systemone` free of hardcoded model allowlists and pass body bytes alone to `TranslateSystemOneRequest` because `/v1` Composite middleware rewrites the body model, while native `/v1beta/decisions` keeps reading `ResolvedUpstreamModelFromContext`.
+Pass pre-channel `baseModel` to `tokenInflightEstimate` so upstream resolves channel mapping once, and pass bare `requestedBillingModel` as `displayModel` on no-account errors so bridged Composite 404 replies show the public alias.
 
 Never write `c.Writer` inside the service layer, and submit one mandatory usage task before writing any 2xx response.
 Project only requested question IDs on bridged replies, dropping extra upstream answers.
@@ -27,6 +29,7 @@ Classify bridged empty answers as a client safety block only when `prompt_feedba
 Treat empty or null `prompt_feedback` without answers as a gateway error without replay.
 
 Price uncached and cached Decisions input tokens at the same fallback rate under group and channel precedence.
+Register exact fallback pricing only for verified Decisions models (`gemini-decision-1` and `gemini-decision-2`) without wildcard prefix matching.
 Extract non-media text fields for both semantic and keyword moderation.
 
 ## Gemini Native Signature Rectifier
