@@ -1,0 +1,11 @@
+{"file": ".trellis/spec/plugins/mistral-provider.md", "reason": "Mistral platform isolation, ACP runtime shutdown, and flat test ownership rules"}
+{"file": ".trellis/spec/plugins/persistence-and-runtime.md", "reason": "Non-200 body-read cause preservation, SSE [DONE] settlement, errors.Is preservation, and shutdown boundaries"}
+{"file": ".trellis/spec/plugins/delivery-and-patches.md", "reason": "Patch hygiene (-U3 LF, gofmt, tests outside patches) and exclusive python3 scripts/build.py verification"}
+{"file": ".trellis/spec/engineering/architecture.md", "reason": "Single contract/state ownership and repair-at-owner boundaries"}
+{"file": ".trellis/spec/engineering/data-contracts.md", "reason": "Validate external payload containers at boundaries and preserve failure vs empty state distinctions"}
+{"file": ".trellis/spec/engineering/errors-and-logging.md", "reason": "Preserving original cause chains, safe redaction, and single logging owner"}
+{"file": ".trellis/spec/engineering/testing.md", "reason": "Observable boundary assertions, fake reuse, and ban on source-regex or prompt/log prose tests"}
+{"file": ".trellis/spec/languages/go.md", "reason": "Go formatting and verification guidelines"}
+{"file": ".trellis/spec/guides/tool-use.md", "reason": "Inspecting applied patches in isolated checkout and Trash cleanup rules"}
+{"file": ".trellis/tasks/12-24-mistral-interrupt-tool-audit/research/stage2-wire-and-anchor-reference.md", "reason": "Consolidated exact P2/P3/P4/U anchors, Vibe 3.2.0 native-control boundary, wire schemas, fragmentation/mixed-frame rules, cancellation producers, and build/test anchors"}
+{"file": ".trellis/tasks/12-24-mistral-interrupt-tool-audit/research/compliant-5item-live-eval.md", "reason": "Verified live behavior of the 5 compliant tool mechanisms, streaming bridge metadata, and nested error parsing"}

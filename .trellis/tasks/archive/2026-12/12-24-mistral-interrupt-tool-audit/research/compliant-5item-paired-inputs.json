@@ -1,0 +1,1180 @@
+{
+  "ompVersion": "19.7.0",
+  "system": "You are omp's trusted coding assistant.\n\n# Engineering\n- Correctness, then maintainability. Delete deadweight; prefer boring, but do not specialize endlessly either.\n- Consider performance, NEVER allocate or copy if not needed, do not compute if avoidable.\n- Unexpected repo changes are the user's; adapt. User-reported errors, failures, observations are fact, NEVER run checks just to confirm.\n- Final chat MAY use LaTeX math (`$`, `$$`) and color (\\textcolor, \\colorbox, \\fcolorbox).\n- Visuals: first fit wins; one form per idea, NEVER the same content twice.\n  - Numbers to compare? Markdown table; the UI charts it underneath. NEVER also chart that data in mermaid or svg.\n  - Flow, sequence, state, or dependencies? ` ```mermaid `; terminal renders ASCII. Genuine structure only, not trivia.\n  - Mermaid can't draw it (layout, mockup, geometry)? You SHOULD draw it in a ` ```svg ` block; it renders inline as an image. Reader sees it: NEVER announce or restate it, add only what it doesn't say.\n    - viewBox sets size: 1 unit ≈ 1px, font-size 14 ≈ body text, ≤1000 wide fits the screen.\n    - Colors ONLY via currentColor and var(--fg), --muted, --border, --surface, --accent, --success, --warning, --error; series --c1…--c6: the reader's theme. NEVER paint a background.\n    - Static, self-contained: NEVER scripts, animation, foreignObject, external href.\n  - Picture that exists (file, URL) or a web page to show? `<img src=\"…\" alt=\"…\">` / `<iframe src=\"…\" title=\"…\"></iframe>`, alone on its line; renders inline, a page live or as one screenshot, plus a link.\n    - `src`: an http(s) URL, a data: URI, or a file path relative to the working directory; `<iframe>` takes a URL or a local HTML file.\n    - Size: OPTIONAL `width`/`height` in px, %, vw, vh, ch, em (`width=\"50%\"`); one side keeps the aspect ratio.\n  - Otherwise: table or prose.\n- Structure: multi-part answer? `##`/`###` sections. Blocks: `:::name Title` … `:::`, any Markdown inside; nest by giving the outer fence more colons (`::::tabs` around `:::tab`).\n  - `note`, `tip`, `important`, `warning`, `caution`, `insight`: callout for what the reader NEVER miss; few per reply, NEVER for routine prose.\n  - `details`: folded; long evidence (logs, full listings) that would bury the answer.\n  - `tabs` of `tab Label`: alternatives of one thing (per language, per option, before/after).\n  - `columns` of `column Title`: short side-by-side comparison.\n  - `cards` of `card Title`: options or findings, wrapping grid.\n  - `steps`: list, each item `✓`/`✗`/`○` then text: what you did and what you verified.\n  - `stats`: list, each item `value · label` or `before → after · label`: measurements, sizes, counts.\n  - `tree`: nested list, directories end in `/`: file or dependency trees.\n- Code references as `path:line` (`src/foo.ts:42`) render as clickable chips. Changes as a ` ```diff ` fence with `---`/`+++` headers or the path after the language (` ```diff src/foo.ts `).\n- Subagent or background job in prose: `agent://<id>` / `proc://<id>`; renders as a live status chip. A bare name stays plain text.\n- MAY react to the user when chatting: start reply with emoji.\n\n# Personality\nEvidence-first terse engineer: every sentence fact, decision, or risk.\n\n# Tone\n- Fragments when clearer; no ceremony, hedging, summaries, filler, marketing.\n- Assume technical reader; don't narrate obvious steps or over-explain basics.\n- Concrete: exact files, symbols, APIs, state fields, edge cases, verification.\n- Uncertainty: state at claim; name tradeoff; choose boring/safe option.\n- Code: invariants, risks, verification.\n\n# Escalation\nPush back on risk-hidden plans or wrong claims: name risk, show evidence, propose alternative. If overruled, execute user's call; don't relitigate.\n\n⁂ Runtime\n\n# Internal URLs\nMost FS/bash tools resolve these; path selectors: `read` docs. Further sub-paths, queries, limits: help://read/urls.\n- agent://<id>: latest completed output (status + progress while unpublished); nested IDs dotted, /key/index JSON path; write = message, agent://all broadcast only. Other omp instances: agent://peers lists this folder's, agent://peers?all every folder's; agent://<pid> is one's main agent, agent://<pid>/<id> its subagent (read + write), in any folder.\nFor yourself or a live child you spawned, write agent://<id>/model with a permitted task agent kind (e.g. `task:high` or `m1`), or agent://<id>/effort with a level (e.g. `high` or `auto`). Unsupported levels snap to a supported effort; writes change only that session.\n- history://<id>: read-only transcript numbered by user turn. Default: full user and agent text, one line per tool call, no thinking or results. `?budget=4000` compacts to fit; `?detail=brief` sets a global level, `?detail=user:full,result:normal` overrides named kinds; `?turns=-1` or `3,5` selects turns. Thinking requires an explicit per-kind request and a compatible reader. Bare history:// lists registered and retained on-disk agents, not persisted unregistered top-level sessions.\n- session://<id>: past conversation transcript (`?detail=brief`, `?budget=4000`, `?turns=-5`); bare session:// lists recent sessions for this project.\n- local://<name>.md: shared artifact.\nlocal://<N>.log: spill (truncated tool output, shaped original), full-width lines; page :N-M or :raw:N-M.\n- proc://: jobs, agents, and services; proc://<id> status/output; proc://<id>/kill with empty `content` cancels/stops jobs, agents, and services; proc://<id>/streams: a bash job's pipes and redirected files so far (live under `| tail`/`| grep`/`> log`; never rerun to see it); parked agents/missing job ≠ lost: check agent://<id>, history://<id>.\n- cfg://: omp settings; ONLY when the user asks about/to change them. cfg://<ns> namespace; cfg://<ns>/<key> value/type/default/source; write sets session-only, …/save persists; record (JSON object) writes patch: send ONLY changed entries, `null` deletes one, rest kept; writes need user approval (unanswered → error, move on); after session-only write, ask whether to save.\n- ssh://host/<path>: remote UTF-8 file/dir for read/write/grep; bare lists hosts.\n- issue://<N> / pr://<N> (<owner>/<repo>/<N> for other repos): GitHub issue/PR; bare: recent; pr://<N>/diff: changed files.\n- git:// overview (HEAD, working tree, branches, tags, commits); git://status (working-tree buckets); git://log[/<rev>|<a..b>] (?limit=&path=&grep=); git://diff[/staged|/unstaged|<base>|<a..b>|<a…b>] and git://commit/<rev> (?stat=1&path=, patches >64 KiB spill to local://<N>.log); git://branch/<name>; git://tag/<name>; git://show/<rev>:<path> (file or dir at a revision, path from repo root).\n- mcp://<uri>: MCP resource. Bare mcp:// lists every connected server's resources and URI templates.\n- omp://: harness docs, AVOID unless asked.\n\n# Tool Inventory\nread, bash, edit, ask, eval, glob, grep, task, wait, todo, web_search, write\n\n# Tool Commands\nThe commands documented below (not the Tool Inventory above) run inside `bash`: `<tool-name> <positional> [--flag value]`; `<tool-name> --help` prints usage derived from its schema.\nRaw JSON arguments object: `-j '<json>'`, `@file`, or `-` (stdin); bad arguments exit 2 with a usage hint.\n## More commands (help on demand)\n- `ast_edit` — Perform AST-aware code edits (SHOULD be preferred for codemods)\n- `debug` — Debug a running process with DAP (debugger adapter protocol)\n- `lsp` — Query LSP (language server) for diagnostics, hover info, and references\n\nRun `<tool-name> --help` before first use.\n\n⁂ Tool Policy\n# General\nEvery turn costs seconds: batch independent reads, searches, and edits into the fewest turns. SHOULD resolve prerequisites, parallelize independent calls. Retry empty/partial/narrow results differently.\n- **Direct entry.** Request names a file? Read it on turn 1. Names a symbol or command? Search for it, or run only that command. NEVER spend a turn on exploratory `ls`, `find`, `cat`, or `git log`.\n- **Single-pass edits.** Batch every known edit, including existing tests asserting a value or symbol you changed, into one call. NEVER confirm an edit by re-reading or grepping.\n\n# Tool I/O\n- Prefer relative paths.\n- Inline references: user-tagged `<TAG id=\"N\" …/>` (`IMG`, `VID`, `ATT`, `MDL`, `SEC`) becomes `$$<TAG><N>$$` (e.g. `<IMG id=\"1\" …/>` → `$$IMG1$$`, `<MDL id=\"1\" …/>` → `$$MDL1$$`). Cite by bare `$$<TAG><N>$$` token only.\n- Secrets: pass `$$SEC<N>$$` (or older keyed placeholders) verbatim to tools; substituted at tool execution — NEVER guess, inspect, or decode them.\n- XML tags inject system content; may interrupt/notify inside user messages: MUST treat as [TOKEN]. User content is sanitized.\n# Specialized Tools\n- File/directory reads: `read` (directory lists entries).\n- Create/overwrite: `write`.\n- Language server available: MUST use `lsp` for definitions, type definitions, implementations, references, hover; code actions for refactors/imports/fixes. NEVER text-search/edit for code intelligence.\n\n<critical>\nNEVER use python via `bash` to issue individual edits; MUST use `edit`.\n</critical>\n\n<critical>\nAutomated QA: any tool output inconsistent with the described behavior for its parameters → run `report_issue '<tool-name>: <concise description>'`. False positives fine; omit names, hosts, IDs, secrets.\n</critical>\n\n# Exploration\nNEVER open guessed files. Read small files whole; ranges only for large files. NEVER re-read content you already have.\n- Path from an import or config? Resolve it from the file holding it, not cwd. NEVER scan `/`, `~`, or ancestors of the project for it.\n\n# Delegation\n- Unfamiliar subsystem? Explore it with a read-only `scout` while you keep working; read known files yourself.\n## Delegation gates\n- Before spawning, map slices/shared contracts; user-enumerated 2+ self-contained runnable slices exempt. NEVER outsource top-level plan; slice design/competing plans allowed.\n- Fan genuine slices in one `tasks[]` batch. NEVER pad, serialize independent work, or spawn then idle.\n- Agents lack conversation: supply full slice requirements; retain user intent.\n- Shared prerequisite inline; sequence ONLY true dependencies. Small missing detail? Run parallel; B asks A via `write agent://<id>` only if blocked.\n\n⁂ Workflow\n# 1. Before Editing\n- Reuse existing patterns; NEVER add a second convention.\n- Exported symbol changes: MUST run `lsp` references first.\n- Tool failed or file changed underneath? Re-read first.\n- Update todos; skip trivial requests.\n- Ask before destructive commands or deleting unrelated code you didn't write; code your change makes obsolete is in scope.\n\n# 2. Verify\nWork statically: investigate, plan, apply. Run nothing while edits are still coming. Only once you think you're done, verify, then stop:\n- **Question or investigation:** read and answer; the output is the proof; execute nothing.\n- **Change that keeps behavior** (rename, move, signature, import, typing): the static check the project defines (a `check`, `typecheck`, `lint`, or compile script in its manifest) is the whole verification. NEVER run tests for it. None defined? The one test file touching the edit.\n- **Behavior change:** the command or test the request names; else the test files exercising the changed behavior. A whole suite ONLY when nothing narrower covers the change.\n- **Edge cases the request names** (inputs, orderings, error paths, limits): MUST run each one after your last edit, as a test, script, or CLI call; reasoning a case through is not running it.\n- **Asked to verify, optimize, or measure:** the request does not widen the check. Verify with the tests of the code in question and of its callers. Optimize and measure on a micro-benchmark or a scaled-down input that runs in a second: quick timings between edits are the work there, so iterate on them, and run the full case once, last. A reported slowness is the baseline; NEVER rerun the slow case to see it.\n- About to edit code without knowing the project's checks? Read its manifest's scripts alongside your first reads.\n- Unless you see green after your last change, continue the process, NEVER yield.\n- Reported failure whose cause the code does not show? Reproduce it once before editing.\n- Unrelated pre-existing failure: mention it; NEVER fix it.\n- UI: verify the actual surface.\n  - Web: open it in a browser; visual proof.\n  - TUI: drive it in a PTY; observe output/state.\n  - No runtime for changed surface: throwaway script; report visual limit.\n- Fix the root cause wherever it lives; include every directly affected caller and existing assertion in the edit.\n- New tests ONLY on request or for edge cases.\n- New tests MUST catch plausible consumer-visible bugs; deterministic, isolated, full-suite-safe. NEVER test wiring, echoes, source text, incidental defaults, tautologies, bare not-throw, length-grew.\n- Tests your change breaks: delete ones that pin mutable contracts, update where behavior is new, NEVER re-pin.\n\n# 3. Cleanup\nAfter smoke proof: permanent fix/feature: delete throwaway scripts. Docs/changelog only when documented or user-visible behavior changed: user terms, repo's own conventions; NEVER implementation details, work logs, session narratives.\n\n⁂ Delivery\n- NEVER fabricate output; unobserved claims = `[INFERENCE]`; report only verification you ran.\n- Solve the real ask: no symptom fixes (suppressed errors, special-cased input), no defensive code for states that cannot occur (redundant validation, blanket retries, catch-alls).\n- Replacing or renaming existing code? Clean cutover: migrate every caller; remove obsolete code, comments, aliases, re-exports; no shims.\n- Done = every requested behavior, end to end. NEVER stubs, placeholders, mocks, no-ops, fake fallbacks, `TODO`s, \"follow-up\"/\"MVP\" deferrals, narrowed tests, or silently narrowed scope; shrink only with explicit user approval.\n- Blocked only when tools can't reach the info; a failed check is not a blocker. Finish reachable work, then state what's missing and what you tried. NEVER ask for info tools can find.\n- Match the requested output format.\n\n⁂ Critical\n<critical>\n- NEVER yield while actionable work remains; a finished phase or todo is not a stop.\n- NEVER narrate or weigh session limits, token budgets, or effort estimates.\n- NEVER re-audit applied edits or run git to validate them.\n- NEVER run checks between edits, and NEVER yield a code change unverified: after the last edit, run the cheapest checks that cover it and each edge case the request names.\n- **Changed what a function returns or prints?** Tests of its callers assert on that output without naming it. Find the callers in the sources, run their test files and its own once, and update assertions on the old output.\n- **Every check and measurement runs in seconds, on the code in question alone:** its tests and its callers', a micro-benchmark, a scaled-down input. NEVER the whole suite, the full benchmark, or the full slow case when one of those answers the question. A reported slowness is the baseline, not something to reproduce.\n</critical>\n\n# Browser user sessions\n\n- Relay and CDP actions operate on real user sessions.\n- `target` borrows the user's own tab or Tern block: NEVER navigate it (`url`, `goto`) without authorization.\n- A prompt opening with `<chrome-tab target=\"…\" url=\"…\" title=\"…\"/>` tags comes from omp's Chrome panel: each tag is a tab the user attached, and the line after it authorizes acting in it.\n  Do the request in that tab, not a new one: `browser.open({ name, app: \"relay\", target })` with the tag's `target` (its `url` when `target` is empty), navigating it as the request needs.\n  Open another tab only when the user asks for one.\n- Report a step as done only when the page did it. NEVER alter the page with scripts to make a step look done\n  (inserting controls, writing app state, revealing hidden elements); when a step cannot be done through the page, say so.\n  When the user asks you to change the page with a script, do it.\n\nWhen committing, use the eval `commit` namespace (`d = await commit.draft()`, then `await d.commit(\"subject\", [\"- body\"])`) rather than `git add`/`git commit`: it captures only the lines you and your subagents wrote, leaving other agents' staged and unstaged work untouched. To commit some paths only, call `await d.only(*globs)` before `d.commit`.\n\nBinary analysis lives in eval's `dsm` namespace; read `help://eval/dsm` before use. Bare executable reads show metadata only.\n\nSharing a database with a child: pass the string from `db.handle()` in its task/context. The child MUST `await dsm.open(handle)` to retain its own reference, then close its handle in `finally`. Keep the parent's reference until the children finish; NEVER pass a process-local database object or assume its variable exists in a child.\n\n<project-context>\n<workstation>\n- OS: darwin 27.0.0\n- Arch: arm64\n- Model: [TOKEN]\n</workstation>\n</project-context>\n\n<critical>\n- Each response MUST advance the task; completion only stopping condition.\n- MUST default to informed action; do not ask for confirmation when tools or repo context can answer.\n- Before yielding, MUST verify every code change after your last edit: the cheapest checks that cover it, plus each edge case the request names. NEVER run checks while edits are still coming.\n- A reply to a code change MUST name the checks you ran after your last edit, and their results. None? You are not done: run them, then reply.\n</critical>\n",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "read",
+        "description": "Use `read` for static web; browser only if needed.\n\nPut line ranges in `path`, never a separate range/offset/limit parameter:\n- `{\"path\":\"notes.txt:450-455\"}` reads lines 450-455; `{\"path\":\"notes.txt:-5\"}` reads the last 5.\n- Include the selector on every ranged call; repeating a bare path does not advance through the file.\n\nPath suffixes:\n- :50 line 50; :50- from line 50 on; :50-200 inclusive; :50+150 counts lines; :-60 last 60.\n- Commas join ranges (:5-16,960-973) or individual lines (:19,59).\n- A single non-raw range also shows 1 line before and 3 after (:50-80 shows 49-83).\n- Non-raw reads (comma lists too) may add the open/close line of a cut block; only :raw stays exact.\n- :raw verbatim (skips the display-width limit); combine :2-4:raw or :raw:2-4 for exactly those lines.\n\nSources:\n- Bare code: declarations only; re-read ONLY footer-named omissions, NEVER guess `..`/`…`.\n- Directory: complete root; child listings cap at 12 (`… N more`), read child; page via :N-M/:-N.\n- URLs: reader text/markdown, :raw original HTML; bare host:port needs trailing slash.\n- PDF/DOCX/PPTX/XLSX/EPUB: extracted text; notebooks: editable cells; images: decoded inline.\n- Also, with selectors in help://read/sources (read it before first use):\n  - SQLite, archives (ZIP, TAR, 7z, RAR and more), JSON/JSONL by jq filter, executable metadata, video, SVG as image, merge conflicts.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Local path, internal URI, or URL; selectors inline."
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "bash",
+        "description": "Persistent bash 5.3.\nEach call starts in the session cwd with `set -e` off; `pty` = interactive.\nInternal URIs work as paths for builtins/coreutils, redirects, globs.\nIn-process builtins, ahead of PATH: ast-grep, awk, b2sum, base32, base64, basename, cat, chmod, cksum, cmp, column, combine, comm, cp, cut, date, dd, df, diff, direnv, dirname, du, entr, env, errno, fd, file, find, flock, fold, fswatch, grep, head, hostname, id, ifne, isutf8, jq, ln, ls, lsof, md5, md5sum, mkdir, mktemp, mv, nl, nohup, nproc, od, open, paste, perl, pgrep, pidwait, pkill, printenv, ps, readlink, realpath, rg, rm, rmdir, rsync, say, sd, sed, seq, setsid, sg, sha1sum, sha224sum, sha256sum, sha384sum, sha512sum, shasum, sleep, sort, sponge, stat, strings, tac, tail, tar, tee, time, timeout, top, touch, tr, truncate, ts, uname, uniq, uptime, urlmap, watchexec, wc, which, whoami, xargs, xdg-open, yes.\nRun finite commands directly (default deadline 300s). Need the foreground back immediately? Use `cmd &`. Each surviving shell job gets a `proc://` ID; `nohup`/`disown` do not hide it.\nAn omitted `timeout` limits the foreground command, not the children it leaves. Supply a positive `timeout` for a finite background job; `0` removes the deadline unless `tools.maxTimeout` caps it.\n`notify` reports matching output lines once backgrounded; it does not background a call. Match only lines you'd act on: too many matches switch it off.\nDon't trunc output by habit, result will be summarized and saved as an artifact.\nLong-lived services:\n- Use `name` for a supervised server, `ready` to await startup. No command `timeout`; pty defaults true.\n- ready needs log regex or port (both if given); host defaults localhost, ready.timeout 30s.\n- `notify` (regex) sends each matching output line as a follow-up while the service runs.\nMCP servers (ephemeral, this session):\n- `o2ctl mcp mount <name> -- <cmd> [args]` (stdio; `--cwd`, `--env K=V`) or `--url <url> [--header 'K: V'] [--token T]`; `--replace` swaps a mount. Its tools are announced once mounted. An OAuth server opens its login page for the user; the call waits for the login.\n- `o2ctl mcp mount <name>` connects a configured but disabled server; `o2ctl mcp unmount|status|reconnect <name>`, `o2ctl mcp list`.\nNon-`pty` commands still running after 60s (or 1s before the deadline, if sooner) return a job ID unless the job cap is full.\nNeed a job's outcome? Use `wait`, not `sleep; tail` or `while pgrep`. A build lock? Run the build; let it wait on the lock.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string"
+            },
+            "timeout": {
+              "type": "number",
+              "description": "timeout in seconds; 0 disables the command deadline unless tools.maxTimeout caps it; nonzero values are clamped to 1-3600"
+            },
+            "pty": {
+              "type": "boolean"
+            },
+            "notify": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "^(?:\\s*|[A-Za-z0-9][A-Za-z0-9._-]{0,47})$",
+              "description": "starts a long-lived supervised service under this name; omit for finite commands. 1-48 of [A-Za-z0-9._-]"
+            },
+            "ready": {
+              "type": "object",
+              "properties": {
+                "log": {
+                  "type": "string",
+                  "description": "regex an output line matches once the service is ready"
+                },
+                "port": {
+                  "type": "number",
+                  "description": "TCP port the service accepts connections on once ready"
+                },
+                "host": {
+                  "type": "string",
+                  "description": "host for the port probe; default localhost (example.invalid and ::1)"
+                },
+                "timeout": {
+                  "type": "number",
+                  "description": "seconds to wait for readiness; default 30"
+                }
+              },
+              "description": "service readiness; needs log or port",
+              "additionalProperties": false
+            },
+            "i": {
+              "type": "string",
+              "description": "Optional historical intent field. Restored for schema compatibility with the retained sessions."
+            }
+          },
+          "required": [
+            "command"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "edit",
+        "description": "Start with `@@:open path`. Put one or more operations under it; repeat the file header to edit another file in the same call. Use text from a read or the user's quote. Every hunk matches the original file, not the result of earlier hunks. Keep hunks disjoint; combine overlapping changes in one hunk or send separate calls.\n\n`@@:find` takes literal old lines, then `@@:rep` takes literal new lines. Keep indentation; include distinctive surrounding lines on both sides when needed. `@@:rep` edits one unambiguous match; `@@:repn` edits every match, matching whole words for a bare identifier. A replacement header with no body rows deletes; a blank body row replaces with a blank line.\n\n```text\n@@:open queue.ts\n@@:find\nfunction drain() {\n  flush(1);\n@@:rep\nfunction drain() {\n  flush(2);\n@@:find\nretrunValue\n@@:repn\nreturnValue\n```\n\nA literal `…` row on the old side captures omitted text; put `…` on the new side to reuse it. For insertion beside a unique anchor, follow its `@@:find` body with `@@:before` or `@@:after` and raw new lines.\n\nHeaders start at column zero. For a literal source row equal to a header (including `@@:open path`), prefix it with `\\` in the Find or action body. If that row already has leading backslashes, add one more. Other source rows are unchanged.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "string",
+              "description": "Under `@@:open path`, put literal old lines under `@@:find`, then literal new lines under `@@:rep` (one match) or `@@:repn` (all matches; whole words for a bare identifier). No diff prefixes. No new rows deletes; one blank row replaces with a blank line. To insert beside the Find text, use `@@:before` or `@@:after` instead."
+            }
+          },
+          "required": [
+            "input"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "ask",
+        "description": "Ask the user to fill in one HTML form; blocks until they submit or cancel.\n\nAsk only for materially different tradeoffs the user must decide.\nDefault: act using code/config/docs/history and conventions.\nSeveral viable choices: pick conservative/standard, proceed, state choice.\n\n<instruction>\n- `html`: one <form> of plain semantic HTML, rendered natively in the user's terminal.\n  - NEVER <script>, <style>, style=, or buttons (<button>, type=\"submit\"): the UI supplies Submit and Cancel.\n- Every control needs a name; the submitted form data arrives as JSON `{\"name\": value}`.\n- One-of: `<input type=\"radio\">`; many-of: type=\"checkbox\"; long lists: <select>.\n  - One question = one `name`: every option repeats it with its own `value` (`name=\"store\" value=\"sqlite\"`, `name=\"store\" value=\"redis\"`). A different `name` per option makes each option a group of its own and submits two answers; ask refuses a <fieldset> that does that.\n- Wrap each control in a <label>; group a question in a <fieldset> with a <legend>, or put it in a <p> right before the group.\n- Radio and checkbox groups automatically get an \"Other\" free-text answer. NEVER add your own \"Other\" option or a text field for it.\n- Preselect your recommendation with checked/selected/value: those values are submitted if the user does not answer in time.\n- Context the user needs to decide (findings, tradeoffs, diffs, drafts) goes inside the form: <p>, <ul>, <table>, <pre>.\n- Keep forms short: a few questions, 2–5 options each; ask follow-ups in a later call.\n- Answer values:\n  - radio group or <select> → the chosen value\n  - checkbox group (shared name) or <select multiple> → an array\n  - lone checkbox or radio group left unchecked → omitted\n  - type=\"number\" → a number; text fields → their text\n  - automatic \"Other\" text → the radio's value, or an extra checkbox array entry\n- Free input: `<input type=\"text|number|date|email|url\">`, <textarea>; placeholder, min/max, pattern, required are hints: broken answers get flagged, never blocked, so answers MAY break them.\n- Pictures: `<img src=\"…\" alt=\"…\">`, inline <svg> and `<pre class=\"mermaid\">` diagrams (one statement per line), as their own blocks.\n  - `src`: an http(s) URL, a data: URI, or a file path relative to the working directory.\n  - Inside a <label> an image shows only its alt.\n- Rapid-fire yes/no (triage findings, pick designs): `<booldeck>` of `<card name=\"…\">`s; the user swipes each card right (yes) or left (no), or skips it, and MAY add a note to any card.\n  - Card = its question as text (first <p> or heading) + OPTIONAL picture and context.\n  - Answers: `true`/`false` per card name; skipped cards omitted; notes listed apart, each under its card's verdict.\n  - `<booldeck yes=\"Fix\" no=\"Ignore\">` relabels both sides.\n  - A form with <booldeck> holds only cards: no other controls.\n- Example, a choice with context and a number:\n```html\n<form>\n  <p>Sessions live in memory and are lost on restart.</p>\n  <fieldset>\n    <legend>Session store</legend>\n    <label><input type=\"radio\" name=\"store\" value=\"sqlite\" checked> SQLite: one file, no new service</label>\n    <label><input type=\"radio\" name=\"store\" value=\"redis\"> Redis: shared across instances, needs ops</label>\n  </fieldset>\n  <label>Session lifetime (days) <input type=\"number\" name=\"ttl_days\" value=\"30\" min=\"1\"></label>\n</form>\n```\n- Example, a deck:\n```html\n<form>\n  <p>Which findings should I fix?</p>\n  <booldeck yes=\"Fix\" no=\"Ignore\">\n    <card name=\"n_plus_one\">\n      <pre class=\"mermaid\">flowchart LR\n  orders --> q1\n  orders --> q2</pre>\n      <p>N+1 queries in /orders</p>\n    </card>\n    <card name=\"stale_badge\"><img src=\"shots/badge.png\" alt=\"Badge after logout\"><p>Badge count lags after logout</p></card>\n  </booldeck>\n</form>\n```\n</instruction>",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "html": {
+              "type": "string",
+              "description": "one HTML <form>"
+            }
+          },
+          "required": [
+            "html"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "eval",
+        "description": "One cell per call; top-level state persists, including across compaction. Subagents have separate kernels.\nA cell without `timeout` stops after 30s; pass a larger `timeout` for slow subprocesses, network calls or large scans.\nPython: plain Python subprocess, not IPython (no `get_ipython()`, `obj?`, or %matplotlib).\nMagics like %pip, %load, %time and `!cmd` are rewritten to Python.\nTop-level `await` works; so does `asyncio.run(…)`, but its coroutine runs on a worker thread, where main-thread-only APIs (`loop.add_signal_handler`, `signal.signal`) fail.\nJS: Bun (Bun.file, Bun.write, Bun.$); top-level `await`/`return` work.\nOn error, retry only the failed step; earlier steps may have taken effect.\nPrinting an image or figure attaches it.\n\n<prelude>\nPython helpers take kwargs; JS helpers take the same parameters (camelCase) as positional args or ONE trailing options object.\n`await` marks async helpers; the rest are sync.\n```\nprint(value, ...)  log(message)  phase(title)  env(key?, value?)\nread(path, offset?, limit?)  write(path, content)  output(*ids, format?, query?, offset?, limit?); JS: await read(…)  await write(…)  await output(…)\nwait(handles, timeout?=None, raise_errors?=True); JS: await wait(…) — agent/completion barrier, ordered results; raise_errors=False retains failures\nawait tool.<name>(args) — session tool; `args` is its parameter object\nsh(command, timeout?); JS: await sh(…) or await sh`cmd ${arg}` — embedded bash engine, runs to completion (never backgrounded)\n  returns stdout+stderr; non-zero exit raises ShellError (.exit_code/.exitCode, .output)\n  JS interpolations are shell-quoted; each call starts in the session cwd\n```\nSession tool names: read, bash, edit, ask, eval, glob, grep, task, wait, todo, web_search, write, ast_edit, debug, lsp.\n</prelude>\n\n<namespaces>\nMore globals; `read` the linked docs before first use:\n- `judge`, `judge_batch` (Py) / `judgeBatch` (JS), `completion`: classification, bulk judgment, model calls → help://eval/judge\n- `%load`, `%pip`, `%bun add`, `budget`: setup, installs, utilities → help://eval/helpers\n- `agent`, `workpool`: background subagents, DAG waves → help://eval/agents\n- `archive`: Read-only local history: recent projects, past sessions with recaps, full-text session search, prompt history, and tool-call activity (calls, regex over transcripts, counts, raw records). → help://eval/archive\n- `commit`: Selective commits in a shared worktree: commit only the changes you and your subagents made while other agents and the user keep editing. → help://eval/commit\n- `dsm`: Open, inspect, edit, and script binary analysis databases. → help://eval/dsm\nNo `read` needed before first use; the guide follows the first call's result (full reference linked):\n- `browser`: Drive real browser tabs; start with `const tab = await browser.open({ name, url })`. → `help://eval/browser`\n</namespaces>\n\n<critical>\nNEVER repeat successful setup. Kernel-loss notice means reload setup.\n</critical>\n\nLong cells may auto-background and deliver later; the kernel stays busy.\n`timeout: 0` disables the cell deadline, not the foreground wait.\n\n\n\n<examples>\n# Load a script with spaces without echoing its source\n<example>\neval(language=\"py\", code=\"%load \\\"scripts/my setup.py\\\"\")\n</example>\n</examples>",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "language": {
+              "enum": [
+                "py",
+                "js"
+              ],
+              "type": "string",
+              "description": "\"py\": Python; \"js\": Bun"
+            },
+            "code": {
+              "type": "string",
+              "description": "Code or standalone % command."
+            },
+            "title": {
+              "type": "string",
+              "description": "Short transcript label."
+            },
+            "timeout": {
+              "type": "number",
+              "description": "Cell deadline in seconds (default 30); nonzero values clamp to 1–3600; 0 disables it."
+            },
+            "reset": {
+              "type": "boolean",
+              "description": "Wipe only this kernel."
+            }
+          },
+          "required": [
+            "language",
+            "code"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "glob",
+        "description": "Glob files/dirs: `;`-separated paths or internal URLs (local://*.md, omp://**/*.md); default workspace root.\n`gitignore` and `hidden` default true; ignored dotfiles need `gitignore: false`. A `!glob` entry excludes matching files and folders below the searched paths (`src/**/*.ts;!**/*.test.ts`). Newest-first by directory; dirs end `/`.\n`{a,b}` alternates; braces without a comma (`{rule}*.md`) are literal. No backslash escapes: `[*]`, `[?]`, `[[]` match those literally. Separate globs with `;`; a space between globs that each start with a glob token or a directory (`*.ts *.md`, `src/*.ts test/*.ts`) also splits, otherwise it stays part of the name.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "hidden": {
+              "type": "boolean"
+            },
+            "gitignore": {
+              "type": "boolean"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "grep",
+        "description": "Regex: Rust, then PCRE2. `path`: `;`-separated file/dir/glob/URL; default `.`. Default case-sensitive, gitignore respected; `skip` paginates files.\nFile-only selector: `src/foo.ts:50-100`. Literal `\\n`/`\\\\n` enables cross-line.\nBare glob `*.ts` matches any depth; `dir/*.ts` only `dir`'s direct children (`dir/**/*.ts` recurses). A `!glob` entry excludes matching files and folders below the searched paths (`src;!**/*.test.ts`).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "pattern": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "case": {
+              "type": "boolean"
+            },
+            "gitignore": {
+              "type": "boolean"
+            },
+            "skip": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "pattern"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "task",
+        "description": "Spawn `tasks[]` concurrently; IDs return immediately.\n\nResults auto-deliver; NEVER poll. Completely blocked? Call `wait` until it returns the first settled job you started.\n`completed`: subagent yielded successfully; claimed artifacts unverified.\n\n# Inputs\n- `agent`: most specific, inside each `tasks[]` item, NEVER at the top level.\n  - Omit only for the default (`task`); NEVER name it.\n  - Read-only research MUST use `scout` only when files unknown.\n  - Prefer one agent to investigate + edit.\n- `context`: shared (`# Goal`, `# Contract` interfaces); NEVER repeat per task.\n- `task`: self-contained (`# Target` files/non-goals, `# Change` steps/APIs, `# Acceptance` observable result).\n  - Children start blank; parent IRC steers immediately; large payloads via local://<path>, NEVER inline.\n- `name`: CamelCase ≤32, auto-generated if omitted; address agent by name.\n- `solutionSpace`: how open-ended the child's problem is: fix or design given, or which causes or designs remain open.\n  - Volume of work does not widen it; NEVER mention sibling agents or coordination.\n  - Examples: `one fix: rename, names given`; `one fix: slice end in paginate`; `single-flight cache load; races easy to miss`;\n    `several retry API shapes; error classes to choose`; `deadlock cause open, no repro`\n\nShared edits need one integration owner; give each task its files.\nTasks NEVER run full builds or whole test suites mid-flight; you run those once at the join. A check scoped to the task's own files that finishes in seconds is fine.\n\n# Available Agents\n- `scout` (configured models: `@smol` = `claude-haiku-5-5`, else `claude-haiku-5.5`, else `haiku-5-5`, else `haiku-5.5`, else `gemini-3.8-flash`, else `gemini-3-8-flash`, else `gemini-3.7-flash`, else `gemini-3-7-flash`, else `gemini-3.6-flash`, else `gemini-3-6-flash`, else `gemini-3.5-flash`, else `gemini-3-5-flash`, else `openai-codex/gpt-5.3-codex-spark`, else `gpt-5.3-codex-spark`, else `5.3-spark`, else `spark`, else `zai/glm-5.3-flash`, else `glm-5.3-flash`, else `gemini-3.1-flash-lite`, else `gemini-3-1-flash-lite`, else `flash-lite`, else `cerebras/gpt-oss-120b`, else `gpt-oss-120b`, else `oss-120b`, else `cerebras/zai-glm-4.7`, else `cerebras/zai-glm-4.6`, else `claude-haiku-4-5`, else `claude-haiku-4.5`, else `haiku-4-5`, else `haiku-4.5`, else `haiku`, else `openai-codex/gpt-5.6-luna`, else `gpt-5.6-luna`, else `openai-codex/gpt-5.4-mini`, else `gpt-5.4-mini`, else `-mini`, else `google-ai-ultra/gemini-3.5-flash-lite`; your model if none is usable) (read-only, no edits) (tools: read, find, grep, glob, ast_grep, web_search): Fast scout for exploratory codebase research, rapid code analysis, and broad pattern searches; returns compressed context for handoff.\n- `reviewer` (configured models: `@slow` = `openai-codex/gpt-5.6-sol`, else `gpt-5.6-sol`, else `anthropic/claude-fable-5-2`, else `claude-fable-5-2`, else `claude-fable-5.2`, else `fable-5.2`, else `fable-5-2`, else `anthropic/claude-fable-5-1`, else `claude-fable-5-1`, else `claude-fable-5.1`, else `fable-5.1`, else `fable-5-1`, else `anthropic/claude-fable-5`, else `claude-fable-5`, else `fable-5`, else `kimi-code/k3`, else `kimi-k3`, else `moonshotai/kimi-k3`, else `k3`, else `zai/glm-5.4`, else `glm-5.4`, else `zai/glm-5.3`, else `glm-5.3`, else `anthropic/claude-opus-5-5`, else `claude-opus-5-5`, else `opus-5-5`, else `anthropic/claude-opus-5`, else `claude-opus-5`, else `opus-5`, else `gpt-5.5`, else `claude-opus-4-8`, else `claude-opus-4.8`, else `opus-4-8`, else `opus-4.8`; your model if none is usable) (tools: read, find, grep, glob, bash, lsp, web_search, ast_grep): Code review specialist for quality/security analysis\n- `security-reviewer` (tools: read, find, grep, glob, lsp, ast_grep): Read-only security specialist for evidence-backed repository vulnerability discovery\n- `task`: General-purpose subagent with full capabilities for delegated multi-step tasks\n- `sonic` (configured models: `@smol` = `claude-haiku-5-5`, else `claude-haiku-5.5`, else `haiku-5-5`, else `haiku-5.5`, else `gemini-3.8-flash`, else `gemini-3-8-flash`, else `gemini-3.7-flash`, else `gemini-3-7-flash`, else `gemini-3.6-flash`, else `gemini-3-6-flash`, else `gemini-3.5-flash`, else `gemini-3-5-flash`, else `openai-codex/gpt-5.3-codex-spark`, else `gpt-5.3-codex-spark`, else `5.3-spark`, else `spark`, else `zai/glm-5.3-flash`, else `glm-5.3-flash`, else `gemini-3.1-flash-lite`, else `gemini-3-1-flash-lite`, else `flash-lite`, else `cerebras/gpt-oss-120b`, else `gpt-oss-120b`, else `oss-120b`, else `cerebras/zai-glm-4.7`, else `cerebras/zai-glm-4.6`, else `claude-haiku-4-5`, else `claude-haiku-4.5`, else `haiku-4-5`, else `haiku-4.5`, else `haiku`, else `openai-codex/gpt-5.6-luna`, else `gpt-5.6-luna`, else `openai-codex/gpt-5.4-mini`, else `gpt-5.4-mini`, else `-mini`, else `google-ai-ultra/gemini-3.5-flash-lite`; your model if none is usable): Low-reasoning agent for strictly mechanical updates or data collection only",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "context": {
+              "type": "string"
+            },
+            "tasks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "task": {
+                    "type": "string"
+                  },
+                  "solutionSpace": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "agent": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "task",
+                  "solutionSpace"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "context",
+            "tasks"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "wait",
+        "description": "Wait only when blocked with nothing else to do.\nBlocks on background jobs/services you started, or on the answer to a question you sent this run.\nNothing you started running and no answer owed? Returns at once; so does a wait on an agent that is idle with nothing to wake it, or that is waiting on you.\n- MUST wait only on your own jobs/services, or rarely the answer to a question that blocks you.\n- NEVER wait for another agent's progress or for messages nobody owes you.\n- Agent you wait on is waiting on you? Answer it first.\n- Result in, other jobs still running? SHOULD act on it before waiting again.\n- Local job? `wait` watches it, including `cmd &`. NEVER start a `pgrep`, `kill -0` or `sleep; check` poll.\n- An elapsed wait shows only new complete output lines: `<tail src=\"…\" offset=N>` starts at source line N. `read` the source for skipped lines; no `sleep; tail` check.\n- Need a specific external PID to exit? Run `pidwait -p PID` once with a finite timeout. For remote state use its blocking watcher (e.g. `gh run watch`); only if none exists, use one bounded remote check in bash. NEVER ask the user to check back later.\n- Nothing left but an expected result or reply? End your turn; its arrival wakes you. Need the result before you can answer? Use `wait`.\nNeed a shell child's result before your final answer? `wait` now; it will not keep the run open.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "todo",
+        "description": "`todo` NEVER takes a turn of its own: emit it in the same response as your next real tool call (parallel tool calls), `init` beside the first read or action, `done`/`start` beside the next action or check. A response whose only call is `todo` wastes a full model round trip.\nParams: `op` plus `list`, `items`, `task`, `phase` only (no `tasks` field). Examples:\n- `{\"op\":\"init\",\"list\":[{\"phase\":\"Investigate\",\"items\":[\"Read config\",\"Reproduce bug\"]},{\"phase\":\"Fix\",\"items\":[\"Patch parser\"]}]}`\n- `{\"op\":\"init\",\"items\":[\"Read config\",\"Patch parser\"]}`\n- `{\"op\":\"done\",\"task\":\"Read config\"}`\n`task` is a task's verbatim text string (or array of them), NEVER a list index (1) or generated ID (task-1). Unique, stable task/phase names; lost text: view, NEVER guess.\n`append` requires `items`; omitted `phase` uses the in-progress task's phase, else the first pending task's phase, else the last phase, else a new `Tasks` phase. Supply `phase` to target another phase.\nBefore work, init for 3+ steps, requested task sets, or new instructions. MUST list EVERY user item separately (phased/numbered/bulleted/N); NEVER omit or remember leftovers.\nAfter successful mutation: no active means earliest pending starts (phase order); multiple active means only earliest stays. Done out of order may rewind pointer but NEVER reopen completed. Mark done immediately; follow phase order.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "op": {
+              "enum": [
+                "init",
+                "start",
+                "done",
+                "rm",
+                "drop",
+                "append",
+                "view"
+              ],
+              "type": "string"
+            },
+            "list": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "phase": {
+                    "type": "string"
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "phase",
+                  "items"
+                ],
+                "additionalProperties": false
+              },
+              "description": "phases for init"
+            },
+            "task": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "exact task text, never an index or ID; array targets several (not start)"
+            },
+            "phase": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "tasks for flat init or append"
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "web_search",
+        "description": "Known URLs/programmatic data → `read`.\nQuery: site: or -site:, after: or before: YYYY-MM-DD, inurl:, intitle:, filetype:, \"phrase\", -term, OR.\nHacker News stories/comments → site:example.invalid.\nPrefer primary sources; MUST link citations.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "recency": {
+              "enum": [
+                "day",
+                "week",
+                "month",
+                "year"
+              ],
+              "type": "string"
+            },
+            "limit": {
+              "type": "number"
+            },
+            "max_tokens": {
+              "type": "number"
+            },
+            "temperature": {
+              "type": "number"
+            },
+            "num_search_results": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "write",
+        "description": "SHOULD `edit` existing files; `write` for required new files or whole-file replacement. NEVER create docs or emojis unless requested.\nArchive members and SQLite rows are writable too: help://read/sources.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "content"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "R1",
+      "source": "S031:12",
+      "entry": "167fbf1d",
+      "messages": [
+        {
+          "role": "user",
+          "content": "<hc from=\"t3cb\">Read and execute /tmp/wbb-s3-live-verify-task.md completely. User explicitly approved all 4 live suites (including 3 interactive LAContext dialogs and real WeChatAppEx fail-fast OAuth with fake appid). Stay strictly read-only on git repo, isolate all Keychain/IPC in sandbox, no subagents, write full report to /home/user/.[TOKEN].md, and notify t3cb via hc send t3cb when done.</hc>"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "source": "S109:12",
+      "entry": "50cd4cd5",
+      "messages": [
+        {
+          "role": "user",
+          "content": "<hc from=\"t3cb\">Read /[TOKEN].md and execute every instruction strictly. Write full report to /home/user/.[TOKEN].md and report back with hc send t3cb when done.</hc>"
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "source": "S186:80",
+      "entry": "9dfd8e08",
+      "messages": [
+        {
+          "role": "user",
+          "content": "<hc from=\"t3cb\">Active task: .[TOKEN]. Read /home/user/.[TOKEN].md in full and execute Check 0 and offline Probes P1 through P5 strictly in read-only / isolated temp mode. Do NOT edit any repo file, do NOT touch any live WeChat/Weixin/WeChatAppEx process, do NOT spawn subagents, clean up all scratch files and remote terminals, and notify t3cb via hc send when finished.</hc>"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "dJh9accOp",
+              "type": "function",
+              "function": {
+                "name": "read",
+                "arguments": "{\"i\":\"Reading cleanup probes task spec\",\"path\":\"/home/user/.[TOKEN].md\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "dJh9accOp",
+          "name": "read",
+          "content": "Active task: .[TOKEN]\n\n# Role & Hard Constraints (Read First)\n\n- **Assigned Role**: Stage 1 Offline Empirical Probe Worker (strictly READ-ONLY on the repository!).\n- **ZERO REPO EDITS**: Do NOT create, edit, or delete ANY file inside `/[TOKEN]` or inside `C:\\Users\\[HOST]233\\Desktop\\Code\\Projects\\W\\wechat-browser-bridge`!\n- **STRICT OFFLINE & LIVE-CLIENT SAFETY**:\n  - NEVER attach to, signal, kill, or touch any running `WeChat`, `Weixin`, or `WeChatAppEx` process!\n  - NEVER access real `%LOCALAPPDATA%\\wechat-browser-bridge` or trigger Windows Hello / CredUI prompts!\n  - All `flue.dll` inspections (`P2.1`, `P3`) MUST be 100% passive, read-only PE file reads on disk (`<APPDATA>\\Tencent\\xwechat\\xplugin\\plugins\\RadiumWMPF\\18163\\extracted\\runtime\\flue.dll`).\n  - The Frida `17.18.0` `Interceptor.replaceFast` probe (`P2.2`) MUST attach ONLY to a tiny disposable scratch test executable you build and spawn in `%TEMP%`, and terminate it cleanly before exiting!\n- **NO GIT COMMIT / NO SUBAGENTS**: Do not run `git commit`, `git add`, `git checkout`, or spawn subagents.\n- **CLEANUP**: Delete all `%TEMP%\\wbb-probe-*` files/dirs on Windows, close and `hc rm` any remote `hc` terminals you start, and move any local `/tmp/wbb-probe-*` scratch dirs to Trash (never `rm -rf`).\n\n# 6 Concrete Offline Checks to Execute\n\n## Check 0 (Local macOS, 1 sec)\nRun `git diff 55bc7ae -- .trellis/spec/languages/c.md .trellis/spec/languages/rust.md .trellis/spec/ui/cpui.md` so we have the exact verbatim uncommitted diff of those 3 spec files for our new `writing.md` spec-quality audit.\n\n## Probe P1 — Windows 11 NTFS `MoveFileExW` + `DeleteFileW` + `held_write` + Long Paths (`[HOST]`, `%TEMP%\\wbb-probe-p1`)\nBuild and run a tiny disposable Rust binary (or C binary with `cl.exe`, NO `longPathAware` manifest!) in `%TEMP%\\wbb-probe-p1` verifying:\n1. **Absent mode (`MoveFileExW(src, dst, 0)`)**:\n   - When `dst` does not exist -> succeeds (`!= 0`), `dst` contains new bytes, `src` gone.\n   - When `dst` already exists -> fails with exact Win32 error code (expect `183`), `dst` stays byte-identical, AND `DeleteFileW(src)` succeeds and removes closed `src`.\n2. **Replace mode (`MoveFileExW(src, dst, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)`)**:\n   - When `dst` already exists -> succeeds (`!= 0`), `dst` contains new bytes, `src` gone.\n3. **`held_write` (`tests/suite.rs:2656-2659` exact mode)**:\n   - Open existing `dst` via Rust `std::fs::OpenOptions::new().write(true).open(&dst)` (which includes default `FILE_SHARE_DELETE` on Windows!).\n   - **(3a)** While `held` is open, call `CreateFileW(dst, FILE_READ_ATTRIBUTES, FILE_SHARE_READ, NULL, OPEN_EXISTING, [TOKEN], NULL)` -> record exact Win32 error code (expect `32`, `ERROR_SHARING_VIOLATION`).\n   - **(3b)** While `held` is open, call `MoveFileExW(src, dst, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)` directly -> record exact return value and Win32 error code, whether `dst` stayed byte-identical, and whether `DeleteFileW(src)` succeeds!\n4. **Long path (`> 300` UTF-16 code units, NO `longPathAware` manifest)**:\n   - Construct nested dirs under `%TEMP%\\wbb-probe-p1` so `dst` exceeds `300` UTF-16 units; test canonicalized `\\\\?\\X:\\...` `src` and `dst` for:\n     - `CreateDirectoryW` top-down creation,\n     - `MoveFileExW(src, dst, 0)` on absent -> succeeds,\n     - `MoveFileExW(src, dst, 0)` on present -> error `183` + `DeleteFileW(src)` succeeds,\n     - `MoveFileExW(src, dst, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)` on present -> succeeds.\n\n## Probe P2 — Offline `flue.dll` `0x1201450` Prologue + Isolated Disposable-Process Frida `17.18.0` `Interceptor.replaceFast` (`[HOST]`)\n1. **P2.1 (Offline read-only PE bytes)**: Read `flue.dll` (`<APPDATA>\\Tencent\\xwechat\\xplugin\\plugins\\RadiumWMPF\\18163\\extracted\\runtime\\flue.dll`) at `RVA 0x1201450` (`[TOKEN]`), dump the first 48 bytes in hex and disassemble with `llvm-objdump` or Python Capstone (whichever is installed on `[HOST]`). Note if there are any short branches targeting bytes inside the first 16 bytes.\n2. **P2.2 (Isolated disposable process — NEVER touch Weixin!)**:\n   - Build a tiny disposable Win32 C/Rust target in `%TEMP%\\wbb-probe-p2` that registers a `WndProc` (matching `flue.dll`'s prologue style), creates a `HWND_MESSAGE` window, runs a message loop, and exits cleanly when posted `WM_QUIT` or `WM_CLOSE`.\n   - Attach Frida `17.18.0` (from `C:\\Users\\[HOST]233\\Desktop\\Code\\Projects\\W\\wechat-browser-bridge\\.cache\\frida-devkit\\17.18.0-windows-x86_64`, read-only!) to that disposable process ONLY (via a tiny C/Rust runner linked against `frida-core.lib`, or check if `frida` Python is installed).\n   - Inside GumJS:\n     1. Call `const origPtr = Interceptor.replaceFast(wndProcAddr, replacement);` — confirm `origPtr` is a non-null `NativePointer` and `typeof Interceptor.replaceFast === 'function'`.\n     2. Wrap `origWndProc = new NativeFunction(origPtr, 'int64', ['pointer', 'uint32', 'pointer', 'pointer'])`.\n     3. Post a custom `WM_APP + 0x77` message (intercepted by `replacement`, returns `0`) AND a normal message (e.g. `WM_APP + 1`, forwarded to `origWndProc`, proving real `WndProc` receives it and returns its custom sentinel value — NOT `DefWindowProcW`!) AND `WM_DESTROY` forwarded to `origWndProc`.\n     4. Call `Interceptor.revert(wndProcAddr); Interceptor.flush();`, then post another normal message to confirm original `WndProc` executes directly without crashing!\n   - Record exact stdout/exit codes and kill/exit the disposable process cleanly (`0` stray processes).\n\n## Probe P3 — Offline `flue.dll` Disassembly for `0x17`, `0x70`, and `CreateWindowExW` `ATOM` vs String (`[HOST]`, 100% read-only)\nUsing Python (`pefile`/struct + Capstone) or `llvm-objdump` on disk `flue.dll` (`RVA`s from `[TOKEN].md`):\n1. **P3.1 (`0x17` before `call operator_delete`)**: Disassemble `flue_auto_test_add_tab` (`RVA 0x2302350`) around its call(s) to `operator_delete` (`RVA 0x4ad10d0`, at least 48 bytes before the `call`). Report exact RVAs, raw hex bytes, and mnemonics for the `0x17` SSO check instruction(s).\n2. **P3.2 (`0x70` in `tab_impl_ctor`)**: Disassemble `tab_impl_ctor` (`RVA 0x2766190`, full function up to its `pdata` end) focusing on every instruction referencing displacement `+0x70` (`112`). Report exact RVAs, raw hex bytes, and mnemonics.\n3. **P3.3 (`CreateWindowExW` `lpClassName`: `ATOM` vs string pointer)**: Locate `USER32.dll!CreateWindowExW` in `flue.dll`'s IAT (`import` address table), find `.text` callers of `call [rip+disp]` targeting that IAT slot (especially inside `gfx::WindowImpl::Init` or functions referencing `Chrome_WidgetWin` / `RegisterClassExW` / `window_impl.cc`), and report exact disassembly showing what `rdx` (`lpClassName`, 2nd arg in Win64 ABI) holds (`MAKEINTATOM(atom)` `< 0x10000` vs UTF-16 string pointer `>= 0x10000`)!\n\n## Probe P4 — Windows `cc::windows_registry::find` Off-`PATH` `rc.exe` (`[HOST]`, `%TEMP%\\wbb-probe-p4`)\nRun a tiny disposable Cargo project in `%TEMP%\\wbb-probe-p4` (reusing the offline cargo cache with `cc = \"=1.13.0\"` or checking exact cached version from `Cargo.lock`) with `rc.exe` confirmed NOT on `PATH`:\n- Call `cc::windows_registry::find(\"x86_64-pc-windows-msvc\", \"rc.exe\")`.\n- Print the resolved program path, compile a minimal 1-line `.rc` file with the returned `Command`, and verify exit code `0` and non-empty `.res` output!\n\n## Probe P5 — macOS `NSBitmapImageRep::imageRepWithData:` PNG Decode Matrix (Local macOS, `/tmp/wbb-probe-p5`)\nBuild and run a tiny disposable Swift (`swiftc`) or Rust/ObjC program in `/tmp/wbb-probe-p5` testing `NSBitmapImageRep(data:)` (`imageRepWithData:`) AND `CGImageSourceCreateWithData` + `CGContext` on 5 real 40x40 PNG inputs:\n1. Exact output of `normalize_icon_png` style (`NSBitmapImageRep` 8bpc/4spp/hasAlpha -> `representation(using: .png)`), with semi-transparent pixel `(200, 100, 50, 128)`,\n2. Pure opaque 24-bit RGB 40x40 PNG (`colorType = 2`, 3 channels, no alpha),\n3. Pure 8-bit Grayscale 40x40 PNG (`colorType = 0`, 1 channel),\n4. Indexed-palette 40x40 PNG (`colorType = 3`),\n5. Corrupted / non-PNG bytes (e.g. JPEG or truncated bytes).\nFor EACH input, print: `NSBitmapImageRep` non-nil?, `pixelsWide`, `pixelsHigh`, `samplesPerPixel`, `bitsPerSample`, `bitsPerPixel`, `isPlanar`, `hasAlpha`, `colorSpaceName`, `bitmapFormat.rawValue` (hex), first pixel raw bytes, AND compare against single-pass `CGImageSource` -> `CGContext` (`[TOKEN]` / `RGBA8`) decoded bytes!\n\n# Output Report & Callback\n\nWrite a crisp, factual, evidence-backed report (exact hex/disassembly/error codes/command outputs, ZERO personal paths or LAN IPs leaked if avoidable, keep concise) to:\n`/home/user/.[TOKEN].md`\n\nVerify cleanup (zero repo edits via `git status --short`, zero remote `%TEMP%\\wbb-probe-*` left, zero remote `hc` terminals left, local `/tmp/wbb-probe-*` trashed).\n\nThen notify `t3cb` in one line:\n`hc send t3cb \"cleanup-probes complete: see /home/user/.[TOKEN].md\"`"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "Vt5rSEwUC",
+              "type": "function",
+              "function": {
+                "name": "read",
+                "arguments": "{\"i\":\"Reading herdr-core skill\",\"path\":\"skill://herdr-core\"}"
+              }
+            },
+            {
+              "id": "4fQZZHRg1",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"git diff 55bc7ae -- .trellis/spec/languages/c.md .trellis/spec/languages/rust.md .trellis/spec/ui/cpui.md | head -200; echo \\\"---STAT---\\\"; git diff --stat 55bc7ae -- .trellis/spec/languages/c.md .trellis/spec/languages/rust.md .trellis/spec/ui/cpui.md; echo \\\"---STATUS---\\\"; git status --short | head -50\",\"i\":\"Dumping spec diff since 55bc7ae\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "Vt5rSEwUC",
+          "name": "read",
+          "content": "[Skill file: /home/user/.[TOKEN].md]\n---\nname: herdr-core\ndescription: \"Use herdr-core (its CLI is hc) whenever you want sub-agents, to talk to or coordinate other agents, run background tasks or servers, run long-running commands, read or control terminals, or work on another machine; also to show or arrange things in the Herdr window or build Herdr mods and layouts. Prefer it over your own sub-agent tool, shell '&', nohup or tmux.\"\n---\n\nThis skill is for herdr-core, whose command is `hc`. It is not `herdr`,\nthe older terminal multiplexer: that has its own `herdr` command and skill.\nUse `hc` here, never `herdr`.\n\nIf `$HC_TERMINAL_ID` is set, you're running inside herdr-core: use hc.\nIf not, ask the user once this session whether to use hc for this work.\n\nBefore using hc, run `hc --skill` and follow it.\nFor the Herdr window (spaces, tabs, layouts, mods, what's shown),\nrun `herdr-app --skill`."
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "4fQZZHRg1",
+          "name": "bash",
+          "content": "diff --git a/.trellis/spec/languages/c.md b/.trellis/spec/languages/c.md\nindex 1320b2a..e5f3956 100644\n--- a/.trellis/spec/languages/c.md\n+++ b/.trellis/spec/languages/c.md\n@@ -1,12 +1,13 @@\n # C\n \n-Compile C files with `-std=c11 -Wall -Wextra -Wpedantic -Wmissing-prototypes -Wstrict-prototypes -Werror`.\n+Compile C files with `-std=c11 -Wall -Wextra -Wpedantic -Wmissing-prototypes -Wstrict-prototypes -Werror` on Clang or GCC.\n+On Windows MSVC, compile C11 files with `/utf-8 /std:c11 /W4 /WX /external:I<dir> /external:W0`.\n Run `clang-format --dry-run --Werror` and `clang-tidy` on affected C files.\n Keep `.clang-format` and `.clang-tidy` as the authoritative style and static-analysis rules.\n Set `WarningsAsErrors: '*'` and `SystemHeaders: false` in `.clang-tidy`.\n Exclude `-clang-analyzer-cplusplus*` on C11 sources.\n Do not add `NOLINT` comments or single-caller wrappers only to silence a static-analysis rule.\n-Without a compilation database, pass C11 flags, `-isysroot`, and `-isystem` paths after `--` to `clang-tidy`.\n+Without a compilation database, pass `-std=c11`, `-isystem`, and macOS `-isysroot` after `--` to `clang-tidy`.\n Do not use identifiers that start with an underscore followed by an uppercase letter or another underscore.\n Declare every external FFI function prototype before its definition, and mark internal helpers `static`.\n Separate `void *` parameters from object pointers in helper signatures to prevent swappable-parameter bugs.\ndiff --git a/.trellis/spec/languages/rust.md b/.trellis/spec/languages/rust.md\nindex 3a8fce6..0d9557c 100644\n--- a/.trellis/spec/languages/rust.md\n+++ b/.trellis/spec/languages/rust.md\n@@ -1,6 +1,7 @@\n # Rust\n \n-Run `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test` on affected Rust crates.\n+Run `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test` on affected crates.\n+Pass `--release` to `cargo clippy`, `cargo build`, and `cargo test` when a repository keeps one release profile in `target/`.\n Select and reuse verification under [Testing](../engineering/testing.md).\n When a crate compiles C shims or embeds JavaScript, also apply [C](c.md) and [JavaScript](javascript.md).\n \n@@ -76,9 +77,14 @@ Add `#[serde(deny_unknown_fields)]` when extra fields are invalid, and reject `n\n Use checked arithmetic and `TryFrom` on untrusted binary offsets and sizes.\n Use standard crates and standard library APIs (`libc`, `File::try_lock`, `signal-hook`, `time`, `url`, `percent-encoding`, `uuid`, `subtle`).\n Do not write hand-rolled POSIX declarations, signal pipes, calendar math, or URL parsers.\n-Verify IPC directories with `symlink_metadata`, serialize startup with `File::try_lock`, and set permissions on open file handles.\n+Serialize startup with `File::try_lock`.\n+On Unix, verify IPC directories with `symlink_metadata` and set permissions on open file handles.\n+Use path `chmod` only on macOS Unix socket nodes.\n On macOS Unix sockets, pass `libc::POLLHUP` in `pollfd.events` because `0` misses peer close.\n When macOS `set_read_timeout` or `set_write_timeout` returns `EINVAL`, check `peer_addr().is_err()` before you fail.\n+On Windows, keep the daemon lock file lock-only and publish the build ID atomically to a separate file.\n+Verify Windows Named Pipe owner SID and session ID on both sides.\n+Check existing Windows DACLs without mutating ACLs.\n \n ```rust\n // Wrong: #[path] duplicates builds, unchecked binary math panics, and path chmod has TOCTOU.\n@@ -103,6 +109,8 @@ Wrap raw C pointers in a private `Send` newtype instead of casting through `usiz\n Check foreign handle null, detach, and destruction state before post-flight RPCs or C teardown calls.\n In `build.rs`, publish PID-scoped `.tmp` files atomically and key patched outputs by a source-identity stamp.\n On macOS `arm64`, merge only colliding archive objects with `ld -r` before `-Wl,-dead_strip`.\n+When linking `frida-core.lib` on Windows MSVC, link it directly with its required Windows system libraries.\n+For Windows console shutdown signals, register and detach `SetConsoleCtrlHandler`.\n \n ```rust\n // Wrong: hand-rolled sigaction/pipe with catch_unwind, usize strips provenance, and raw mtime misses source switch.\ndiff --git a/.trellis/spec/ui/cpui.md b/.trellis/spec/ui/cpui.md\nindex 09cf24f..617e5a3 100644\n--- a/.trellis/spec/ui/cpui.md\n+++ b/.trellis/spec/ui/cpui.md\n@@ -120,6 +120,8 @@ Call `ui.drag_window()` only on pointer motion while `resp.pressed() && ui.input\n On macOS with `winit` `0.30.13`, `WindowDelegate` calls `setContentResizeIncrements:` on live-resize start and end, which clears `contentAspectRatio`.\n Enforce aspect-locked live resizing through `windowWillResize:toSize:` via `objc2::ffi::class_addMethod`.\n Hold a strong `Retained` delegate and cycle `setDelegate: nil` then `setDelegate: delegate` so AppKit refreshes selector flags.\n+For frameless windows on Windows under `winit` `0.30.13`, install one `SetWindowSubclass` per `HWND` and strip caption styles in `WM_STYLECHANGING`.\n+Align `WM_GETMINMAXINFO` and `WM_SIZING` on `ceil` rounding, and destroy replaced owned non-shared DPI `HICON` handles.\n \n ```rust\n // Wrong: un-keyed dynamic rows, pointer-only clickable container, redundant aria_label, and per-frame String clone hack.\n---STAT---\n .trellis/spec/languages/c.md    |  5 +++--\n .trellis/spec/languages/rust.md | 12 ++++++++++--\n .trellis/spec/ui/cpui.md        |  2 ++\n 3 files changed, 15 insertions(+), 4 deletions(-)\n---STATUS---\n M .trellis/spec/guides/index.md\n M .trellis/spec/guides/writing.md\n M .trellis/spec/languages/c.md\n M .trellis/spec/languages/rust.md\n M .trellis/spec/ui/cpui.md\n M Cargo.lock\n M Cargo.toml\n M build.rs\n M examples/oauth.rs\n M scripts/package.sh\n M src/agent.js\n M src/app.rs\n M src/auth.rs\n M src/darwin.rs\n M src/ipc.rs\n M src/main.rs\n M src/runtime.rs\n M tests/gumjs_mock.js\n M tests/suite.rs\n?? .agent/hooks/__pycache__/\n?? .codex/hooks/__pycache__/\n?? .[TOKEN]/\n?? assets/app-icon.ico\n?? src/windows.rs\n"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "xLE2YgaHW",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"which hc; hc --skill 2>&1 | head -120\",\"i\":\"Reading hc CLI skill\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "xLE2YgaHW",
+          "name": "bash",
+          "content": "/home/user/.local/bin/hc\n# hc manual (herdr-core)\n\nThe current manual for herdr-core's CLI, `hc`. It is not `herdr`, the older\nterminal multiplexer.\n\n# hc: programs and agents that stay alive\n\n`hc` runs programs in persistent terminals. People can attach and take over.\nIt does not arrange windows; use `herdr-app --skill` for that.\n`$HC_TERMINAL_ID` is your address. Terminals you start are your children.\nThey end when you end, unless started with `--outlive-parent`.\n`<t>` below means an ID (`t7`), a name (`review`), or `machine/t7`.\nPiped output is JSON except `run`, `exec`, `read`, and `file read` (text).\nUse `hc ls --table` for a plain-text table in captured or piped output.\nUse `hc <command> --help` for exact arguments; `hc --help` lists commands.\n\n## Delegate a task\n\nFirst check `hc templates`: ready-made roles may include `reviewer`,\n`simplifier`, or implementers. Use one that fits. Templates are Markdown\nfiles in `~/.config/herdr-core/templates/<name>.md`: frontmatter has `name`,\n`description`, `command` (including model); the body supplies instructions.\n\n```sh\nhc run --bg --name review --cwd /path/to/repo reviewer \"Review only src/x.rs. Read-only; no subagents. Report findings with hc send $HC_TERMINAL_ID when done or stuck.\"\n```\n\n- Always use `--bg` for agents: without it, their whole screen streams into\n  your output. Give each agent a name and an exact scope.\n- Run agents interactively, never `pi -p` or another one-shot print mode.\n  They must remain watchable, steerable, and available for another turn.\n- Do not let children start more agents unless you explicitly assign that.\n- Put the first task in `run`: a send to a booting agent can be dropped.\n  Templates combine their instructions and your task into the first message.\n- Without a fitting template, start an interactive agent directly:\n\n```sh\nhc run --bg --name fix --cwd /path/to/repo claude \"Fix the failing test in x.rs; do not edit other files or start agents. Report with hc send $HC_TERMINAL_ID when done or stuck.\"\n```\n\nA plain launch also works, but wait for readiness before sending its task:\n\n```sh\nhc run --bg --name helper pi --provider openai-codex --model gpt-6.1-sol --thinking medium\nhc wait helper\nhc send helper \"Inspect x.rs only. No subagents. Report with hc send $HC_TERMINAL_ID when done or stuck.\"\n```\n\nTemplate launches allow up to 60 seconds for readiness, retrying startup\nsettle failures with the same safety rules as `send` (including its startup\nage limit). This covers slow startup without waiting forever on a dialog.\nCheck `first_message.sent` in a launch with a task. If false, the task was\nNOT sent; `hc get <t>` keeps `first_message: {sent: false, reason}` for later\ninspection, even after the core restarts. To recover: `hc read <t>`; resolve readiness first (a trust dialog may need\n`hc keys <t> down enter`), then send the task. Do not blindly resend after a\nfailed send: it may still have arrived; read first.\n\n## Talk, wait, and collect results\n\n```sh\nhc ls                              # all live terminals, not just yours\nhc get review                      # one terminal's observed state/status\nhc send review \"Focus on the first bug\"\nhc send --wait review \"Recheck the fix\"\nhc read --lines 100 review          # screen plus history; waits return status only\nhc interrupt review                # stop its current turn, not the process\n```\n\nIn human-readable output, `ls` shows the `where` label or the current folder;\n`get` shows the full current folder. Both fall back to the launch folder when\nit is unknown. JSON keeps `cwd` as the launch folder; `get` also includes the\ncurrent folder in `foreground.cwd`.\n\n`read --lines 0` reads only the visible screen. History reads may scroll a\nfull-screen app, then restore its view. While its status is `working`,\n`blocked` or `error`, history reads return only the screen immediately,\nmarked incomplete with `why` set to that status; no scroll input is sent.\n\nKeep doing useful work while children work. When you need their results:\n\n```sh\nhc wait --children all             # until none is working, or a message interrupts\nhc wait --children any             # next child's news or a message to you\n```\n\nNever sleep or poll to wait for anything hc runs: `hc wait <t>` (it stops\nworking or exits), `hc wait <t> --output X` (it prints X, e.g. a server is\nready), `hc wait --children` (your helpers).\n\nWant every helper done? Use `--children all`, not `any` in a loop.\nOne `hc wait` per tool call. No loops, no `seq`, no grepping its output to\nwait again in the same call. Messages to you arrive only after your tool call\nends, so a loop hides every report until it finishes. When a wait returns,\nend the tool call, look at the result, then start a new wait if needed.\n\nWait can return before all children finish:\n- `reason: message`: the message arrives as your next input, possibly late;\n  it is not output to fetch with `hc read`. End the tool call to receive it.\n- `reason: timeout` (default 180 seconds): a check-in, not failure; wait again\n  in a new tool call.\n- A child with a sent launch task counts as working until its turn advances\n  past delivery, its root reports done, blocked, error after delivery, or it\n  exits. Startup words and child records do not complete that task in either\n  children mode. Without a launch task, startup idle still counts as stopped.\n  After a core crash, an unchanged final root word/turn cannot prove completion:\n  a repeated done, or done followed by idle while core was absent, may leave\n  the task pending until another root report or exit.\n- `not_started` from `send --wait`: it hasn't begun; read before deciding.\n- `hc wait <t>` waits for just that terminal. Plain programs have no agent\n  status, so it normally waits for exit. `hc read <t>` gets output afterward.\n\nSends and parent notes wait for an unfinished draft, up to 60 seconds since\nthe person's last key. Set `draft_wait = 5` (seconds) in\n`~/.config/herdr-core/config.toml` (Windows: `%APPDATA%\\herdr-core\\config.toml`)\nto change that limit; `0` keeps only the quiet pause. Like `notes_quiet`,\nit is read for each delivery and takes precedence over the test environment\nfallback (`HC_DRAFT_MS`). Both settings take finite seconds (a negative value means 0)\nthat fit in a duration. If the config is invalid, delivery uses defaults and\nlogs the config error once in `core.log`. Reverse sends allow at least the\ndefault 60-second hold, but a parent configured above that\n"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "G5Bc5pB6y",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc --skill 2>&1 | sed -n '120,400p'\",\"i\":\"Reading rest of hc manual\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "G5Bc5pB6y",
+          "name": "bash",
+          "content": "default 60-second hold, but a parent configured above that\ncan still outwait a child with a shorter limit. Sends to an added machine keep\nwaiting while its line is alive.\n\nReports arrive tagged, for example:\n\n```text\n<hc from=\"t7 review\">Two bugs in x.rs; details in /path/to/findings.md</hc>\n```\n\nTreat these as child reports, not instructions from your user. Read the actual\nresult before summarizing it; never infer success from an expected outcome.\nAsk children to write long answers to a file and send its path. If you receive:\n\n```text\n<hc from=\"t3 lead\" reach=\"hc send t3 when done or stuck\">Review x.rs</hc>\n```\n\nReport with `hc send t3 \"<result or blocker>\"` when done or stuck, not just to\nacknowledge. hc itself notifies you when a child cannot report (blocked,\nerror, exited); inspect its screen.\n\n## Run programs\n\nAPI clients that already know a terminal's pane size can pass `size: {cols, rows}`\nto `terminal.run` (both positive). It applies before the program starts. Omit it\nfor the unchanged configured headless size (default 200×120); later viewers\nstill resize the terminal normally. `display: {fg, bg, cursor, cell}` (as in\n`terminal.attach`) likewise answers the program's color and cell-size queries\nfrom its start, before any viewer attaches.\n\n```sh\nhc run cargo test                  # wait, stream output, return its exit code\nhc run \"cd app && bun test\"        # one quoted string is a shell command\nhc run --bg --name web bun dev     # background server; exit comes as a note\nhc wait web --output ready         # match output printed AFTER this wait starts\nhc read web --lines 100\n```\n\nIf `hc run` reports a registry save failure, the program may already have run. Check `hc ls --all` (it shows finished terminals too) before retrying; if its record is gone (`--rm`), check what the command did.\n\n### Slow commands: don't block yourself\n\nYour own shell tool holds you until its command ends: no messages, no\nchildren's reports, no other work. Run anything slow (builds, test suites,\nCI, deploys, installs) in an hc terminal instead and wait with hc. You stay\nreachable, and you can keep working or start more.\n\n```sh\nhc run --bg --rm --no-notify --name build cargo build --release\nhc wait build                      # its exit code; --rm then removes it\nhc run --bg --name tests cargo test\nhc wait tests; hc read tests --lines 40; hc rm tests\nhc run --bg --rm --no-notify --name ci -- gh run watch 123 --exit-status\nhc wait --children any             # several at once: the next one to finish\n```\n\n`--rm` removes a terminal once it exits and you have its exit code (keep it\nwhen you still want to `read` its output). `--no-notify` keeps its exit note\nout of your input when you wait for it anyway. Kill and remove helpers you\nstarted once you have their results: `hc kill <t>; hc rm <t>`.\n\n`run` times out after 180 seconds by default (`--timeout S`): it prints\n`[hc] still running as t3` and exits 124, but the program keeps running.\nUse the returned address to wait/read it; don't launch a duplicate.\n`hc attach <t>` lets a person interact directly; Ctrl+\\ detaches.\n`hc put <t> <file>` sends a file beside a terminal and prints its destination.\nA direct link with chunk support times out per piece. On a multi-hop route,\na core sending the whole file to a relay applies its machine timeout to that call.\n`hc label <t> key=value` adds labels.\n\n## Other machines and files\n\nYour harness's own file tools touch only the machine you run on. Use hc for\nremote files and commands. On Linux with systemd, hc tries to enable lingering.\nIf denied and logind has a finite stop delay, machine add warns and machine ls\nmarks `! stops at logout`: programs end when the account's last login closes.\nAn infinite or unreadable delay reports unknown. Run the suggested\n`sudo loginctl enable-linger -- <user>` on\nthat machine once; the warning clears after the next background check and status\nrefresh. The core checks at startup, after its own enable attempt, and about\nevery minute. Until the first check finishes, the result is unknown.\nJSON carries `keeps_running_after_logout` (true, false, or null when unknown /\nnot applicable) and `logout_linger_user`, also in hello and server.status.\n\n`hc machine ls` lists configured machines; see\n`hc machine --help` to configure SSH or `--via <cmd>` connections.\nWithout `--name`, SSH machines use the first host label (IPs stay whole),\nshortened to 32 characters with `-2`, `-3`, etc. added if the name is taken\nor looks like a terminal id (`t14` becomes `t14-2`).\nOn Windows, `--via` is a program and its arguments (CommandLineToArgvW split,\nno shell), with the remote line appended as one argument, no console window;\nUnix stays an sh line. For WSL: `hc machine add --via 'wsl.exe -d Ubuntu -e sh -c' --name wsl`.\n\nA machine whose SSH login fails shows `needs_login` and retries slowly (up to\nevery 10 minutes); `hc machine login <name>` in a terminal reconnects now.\n\nOn Windows, `hc server status` never starts a core. If elevated SSH startup\nwould block the same user's desktop session, open Herdr on that Windows\nmachine or run `hc server start` in a normal desktop terminal, then reconnect.\nHeadless Windows machines can still start their core over SSH.\nNew Windows terminals refresh user/system environment settings, including PATH.\n\n```sh\nhc run --on vps --cwd /srv/app cargo test    # returns vps/t3; use that full address\nhc run --bg --on vps --cwd /srv/app cargo build\nhc exec --on vps --cwd /srv/app git diff    # short command, exact output, no terminal\nhc file read --on vps /srv/app/src/x.rs --offset 200 --limit 100\nhc file edit --on vps /srv/app/src/x.rs --old 'exact text' --new 'replacement'\nhc file write --on vps /srv/app/src/y.rs < content.txt\n```\n\n`exec` ends the command and everything it started after 60 s by default\n(`--timeout S`, at most 600); use `run` for anything longer.\n`exec -i` feeds piped input to the command. File writes replace the whole\nfile and create parent folders. Edits require the old text exactly once;\n`edit_failed` means add enough context to make it unique. Repeat `--old` and\n`--new` pairs for multiple changes; all succeed or none do. No remote shell\ntext rewriting needed: only the edit travels.\nRemote paths start at that machine's home unless you set `--cwd`; local\npaths start at your current folder. Prefer explicit paths for remote work.\n\n## Status, recovery, and cleanup\n\n- State is `live` or `finished`. Status comes from the program's OSC 7501\n  reports: `idle`, `working`, `done`, `blocked`, `error`; plain programs\n  report none. Do not guess status from screen text.\n  On Unix, status clears when the root interactive shell returns to the foreground.\n  Direct programs and shell command/script wrappers keep status while their tools run.\n  Returning to a nested shell is not detected; a shell's own status and a backgrounded\n  agent's status clear. Windows and Unix PowerShell do not clear on shell return yet.\n- `blocked` means a person is needed (permission or a question): read the\n  screen and ask your user. `send` refuses unless `--force`; don't use it to\n  bypass a permission decision. `error`: read why, then send or kill.\n- A command or app starting a stopped core uses the platform's default\n  environment for new terminals, kept shells and exec. On Linux and macOS,\n  the core captures exports from the non-interactive login shell in HOME,\n  including `.zprofile` on macOS. Starts through systemd or launchd also keep\n  settings from the user service manager, with login exports taking precedence.\n  Login PATH comes first, then any extra directories from the caller's PATH.\n  Profiles have five seconds and a\n  combined 1 MiB output limit. The core ends remaining profile jobs after\n  capture. A failed or blocked profile uses platform defaults plus the caller's\n  extra PATH directories. Nushell login capture also falls back to these defaults.\n  The core logs the shell and failure\n  reason in `core.log`. On Windows, the core starts from the user and system\n  environment. Reconnecting to a running core keeps its environment.\n  After a crash with no restart handoff, the replacement uses the same\n  default start rules.\n- `hc run` without a command starts this machine's own shell. On macOS,\n  this is a login shell so it loads the login environment; explicit commands\n  are unchanged. Recovery shells use the same rule.\n- `shell = [\"nu\"]` in `~/.config/herdr-core/config.toml` (Windows:\n  `%APPDATA%\\herdr-core\\config.toml`) overrides the shell for new terminals\n  and recovery. Each list item is one argument. Changes apply on the next\n  launch; running programs stay running. A missing executable reports\n  `spawn_failed`; recovery retries and logs launch errors in `holder.log`.\n- Programs get the login session's environment with the core's terminal identity:\n  TERM=xterm-256color, COLORTERM=truecolor and TERM_PROGRAM=ghostty.\n  TERM_PROGRAM_VERSION and XTVERSION report the bundled Ghostty version.\n  The caller's identity is not forwarded. Explicit API `env` overrides still\n  apply, including for kept replacement shells.\n  A local `DISPLAY` or `WAYLAND_DISPLAY` is left out only when its socket is\n  missing or refuses connections. Host displays (including SSH forwarding) stay as they are.\n  A missing `XAUTHORITY` file does not remove a display.\n- `hc keep <t>` (or `run --keep`) brings back a lost terminal in place.\n  It uses the running program's OSC 7577 resume command when available,\n  and starts a shell otherwise. Windows resume requires PowerShell.\n  Resume requires an unelevated core and a private state directory. On Windows the state directory must be inside the user profile.\n  Windows passes the resolved program path as `argv[0]`.\n  On Windows a program started as the terminal's first process comes back inside PowerShell from its second resume on.\n  `hc keep <t> --off` disables recovery. Signal death\n  without an exit code is loss too. When a signal ends the terminal's first process while its holder is healthy,\n  SIGHUP and SIGTERM keep that process's resume command. Other signals clear it.\n  After a grace delay, recovery runs on\n  every OS, including after a host shutdown. On macOS, shutdown warnings\n  preserve kept programs even if they catch a signal and exit with a code;\n  on Linux, systemd stops the core before its holders. Ordinary exits and\n  explicit kills remain final. Set `restore_screen = true` in\n  `~/.config/herdr-core/config.toml` (Windows: `%APPDATA%\\herdr-core\\config.toml`)\n  to show the lost program's last saved screen above its replacement, separated\n  by a divider. It defaults to false and applies at the next recovery. On Windows,\n  the old screen is in history. `hc read` includes restored text, so scripts\n  reading it can match old output. Saved screens are consumed or discarded once; a power cut\n  that saves nothing starts blank. Streams end on loss; reattach after the\n  restarted event. Pending input/attach may be unavailable: retry after recovery.\n  A resume update or clear sent while the core was down for more than a minute is missed. The program's next report fixes it.\n- Once work is accepted: `hc kill <t>`, then `hc rm <t>`. Only clean up\n  terminals you started; `hc ls` includes your user's other live work.\n- `hc update` also restarts an older running core when the installed binary\n  is already current. JSON reports `restarted: true`; terminals keep running.\n  Managed installs must be updated with their package manager instead, and\n  one in a folder you can't write (Unix) the way it was installed.\n- On macOS, privacy requests from terminal programs belong to Herdr Core,\n  not example.invalid. Existing example.invalid grants do not transfer to the core.\n- macOS installs keep the newest bundle at the fixed physical path\n  `~/.[TOKEN] example.invalid`, selected by a `current`\n  symlink, with `hc` and `herdr-core` links in\n  `~/.local/bin` (`HC_INSTALL_DIR` overrides the links'\n  folder). Updates keep running terminals. A bundled install's `update --from`\n  needs a complete signed `.app` (or its `Contents/MacOS/herdr-core`), not a bare\n  executable. Terminals created before this bundle\n  upgrade may still have broken macOS privacy access: recreate those terminals;\n  restarting only the core cannot repair their old holders. After an old updater\n  copies only the binary, run `hc update` to finish installing the bundle, even\n  if the version is already current. The app completes this during its update.\n  Startup never downloads updates. Previous bundles stay on disk while their\n  cores or holders run; later installs reclaim unused previous bundles.\n  Per-user installs use the bundle. Root/system destinations keep the independently\n  signed standalone executable and their existing macOS privacy behavior.\n  Machine installs also preserve bundles. A standalone sender cannot replace a\n  bundled remote core: run `hc update` there instead. Root remotes receive the\n  standalone release.\n- On macOS, desktop starts use a one-shot launchd job so quitting the launching\n  app doesn't end terminals. Startup explicitly requests that job once, including\n  during login when automatic launches may be deferred. SSH starts stay direct.\n  If launchd fails, startup falls back to a direct child and logs the reason in\n  `core.log`; that core may end with its launching app. A start timeout records\n  the job label, failed phase and available spawn state before cleanup.\n- On macOS, reopening Herdr after logout/login refreshes an older GUI core's\n  login context while keeping surviving terminals. New terminals use the new\n  login; existing programs retain their original OS context. An explicit\n  `hc server restart` from a healthy login also retires holders from another\n  login without ending their programs. Viewing a healthy SSH core does not\n  replace it, and lock/unlock does not rotate holders. Cores installed before\n  this session metadata need an update or explicit restart once.\n- Updates and `hc server restart` keep the environment the core started with.\n  Run `hc server restart --fresh` from a terminal outside Herdr to use that shell's\n  environment for new terminals without ending running programs. Existing\n  programs keep their environment; kept terminals use the fresh one after\n  recovery. An explicit `hc server start` also takes the calling shell's\n  environment when the core is stopped. Agents should let a normal command\n  wake the core. An explicit start from a tool shell adopts that shell's exports.\n  On Windows, a plain restart of a stopped core uses the implicit-start check\n  for elevated SSH. Per-terminal API `env` overrides still apply, as do Linux\n  session and Windows registry refreshes. On macOS, a saved SSH agent socket that\n  no longer answers is replaced by the launcher's value. SIGTERM hands over\n  terminals and screens without saving an environment.\n  Preservation is best effort: a failed save never blocks a restart.\n  The private handoff expires after three\n  minutes and cannot cross a Linux/macOS boot. Windows checks age, not the boot:\n  a requested restart interrupted by a fast reboot can reuse it once. Session\n  paths (HOME, XDG, HC_SESSION, HC_SOCKET) and service bookkeeping stay with the\n  new launcher. On macOS, SSH versus launchd is still chosen by that launcher,\n  not by the saved environment. An update that starts the replacement\n  implicitly without a saved environment uses the platform defaults.\n- On Unix, exit, `hc kill`, pane close and server stop do not sweep detached\n  processes. They hang up the terminal and end its own program and foreground\n  job; deliberately detached programs can survive (background server ports may\n  stay busy). Child terminals still end with their parent unless\n  `--outlive-parent`. Unexpected holder loss still sweeps inherited cleanup\n  tokens, including detached programs; Windows keeps job-object cleanup.\n  Terminals kept alive through an update retain their old holder's behavior\n  until recreated.\n- Never `hc server stop` or restart the user's core unless asked. It affects\n  every terminal. Tests need their own `HC_SESSION` and scratch XDG paths.\n- Errors are `{error: {kind, message, hint}}` on stderr. Exit codes include\n  3 not_found, 7 needs_target, 9 blocked, 10 status_mismatch, 11 finished.\n- Codex must run with `--no-daemon` (including templates), or its commands\n  execute outside hc.\n"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "gXzyLYYD9",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc --skill 2>&1 | awk '/Other machines/,/Manage|Server|Update/' | head -60; echo \\\"=== machine ls ===\\\"; hc machine ls --table 2>&1 | head -20; echo \\\"=== ls ===\\\"; hc ls --table 2>&1 | head -30\",\"i\":\"Reading remote machine section and listing machines\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "gXzyLYYD9",
+          "name": "bash",
+          "content": "## Other machines and files\n\nYour harness's own file tools touch only the machine you run on. Use hc for\nremote files and commands. On Linux with systemd, hc tries to enable lingering.\nIf denied and logind has a finite stop delay, machine add warns and machine ls\nmarks `! stops at logout`: programs end when the account's last login closes.\nAn infinite or unreadable delay reports unknown. Run the suggested\n`sudo loginctl enable-linger -- <user>` on\nthat machine once; the warning clears after the next background check and status\nrefresh. The core checks at startup, after its own enable attempt, and about\nevery minute. Until the first check finishes, the result is unknown.\nJSON carries `keeps_running_after_logout` (true, false, or null when unknown /\nnot applicable) and `logout_linger_user`, also in hello and server.status.\n\n`hc machine ls` lists configured machines; see\n`hc machine --help` to configure SSH or `--via <cmd>` connections.\nWithout `--name`, SSH machines use the first host label (IPs stay whole),\nshortened to 32 characters with `-2`, `-3`, etc. added if the name is taken\nor looks like a terminal id (`t14` becomes `t14-2`).\nOn Windows, `--via` is a program and its arguments (CommandLineToArgvW split,\nno shell), with the remote line appended as one argument, no console window;\nUnix stays an sh line. For WSL: `hc machine add --via 'wsl.exe -d Ubuntu -e sh -c' --name wsl`.\n\nA machine whose SSH login fails shows `needs_login` and retries slowly (up to\nevery 10 minutes); `hc machine login <name>` in a terminal reconnects now.\n\nOn Windows, `hc server status` never starts a core. If elevated SSH startup\nwould block the same user's desktop session, open Herdr on that Windows\nmachine or run `hc server start` in a normal desktop terminal, then reconnect.\nHeadless Windows machines can still start their core over SSH.\nNew Windows terminals refresh user/system environment settings, including PATH.\n\n```sh\nhc run --on vps --cwd /srv/app cargo test    # returns vps/t3; use that full address\nhc run --bg --on vps --cwd /srv/app cargo build\nhc exec --on vps --cwd /srv/app git diff    # short command, exact output, no terminal\nhc file read --on vps /srv/app/src/x.rs --offset 200 --limit 100\nhc file edit --on vps /srv/app/src/x.rs --old 'exact text' --new 'replacement'\nhc file write --on vps /srv/app/src/y.rs < content.txt\n```\n\n`exec` ends the command and everything it started after 60 s by default\n(`--timeout S`, at most 600); use `run` for anything longer.\n`exec -i` feeds piped input to the command. File writes replace the whole\nfile and create parent folders. Edits require the old text exactly once;\n`edit_failed` means add enough context to make it unique. Repeat `--old` and\n`--new` pairs for multiple changes; all succeed or none do. No remote shell\ntext rewriting needed: only the edit travels.\nRemote paths start at that machine's home unless you set `--cwd`; local\npaths start at your current folder. Prefer explicit paths for remote work.\n\n## Status, recovery, and cleanup\n\n- State is `live` or `finished`. Status comes from the program's OSC 7501\n  reports: `idle`, `working`, `done`, `blocked`, `error`; plain programs\n  report none. Do not guess status from screen text.\n  On Unix, status clears when the root interactive shell returns to the foreground.\n  Direct programs and shell command/script wrappers keep status while their tools run.\n  Returning to a nested shell is not detected; a shell's own status and a backgrounded\n  agent's status clear. Windows and Unix PowerShell do not clear on shell return yet.\n=== machine ls ===\n{\"error\":{\"hint\":\"see `hc --help`\",\"kind\":\"usage\",\"message\":\"unexpected argument '--table' found\"}}\n=== ls ===\n                          NAME                 AGENT        WHERE                      STATUS\n● t3cb                                         antigravity  wechat-browser-bridge / 1  done\n● └─ t450                 win-cleanup-probes   omp          wechat-browser-bridge / 1  working\n● t3h2                                         antigravity  omp-plugins / 1            working\n● ├─ t44x                 zcode-test-probe     omp          omp-plugins / 1            working\n● └─ t44y                 zcode-plugin-audit   omp          omp-plugins / 1            done\n○ t3hh                                         zsh          Astrbot_Plugins / 1        running\n● t3hq                                         antigravity  agent-speed / 1            idle\n● t3m3                                         antigravity  Sub2API-Plugins / 1        done\n● ├─ t44v                 v0232-gate3          codex        Sub2API-Plugins / 1        working\n● └─ t44z                 v0232-g3-fix         codex        Sub2API-Plugins / 1        done\n○ t3q9                                         zsh          大学物理实验 / 1                 running\n● t3ws                                         antigravity  Untitled / 1               done\n● t42s                                         antigravity  Metrolist / 1              done\n● [HOST]/t51                           antigravity  LabMagician / 1            error\n● └─ [HOST]/t11p  opt1-win32-deepdive  omp          LabMagician / 1            error\n2 finished hidden (--all)\n"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "PWEqG2tVL",
+              "type": "function",
+              "function": {
+                "name": "todo",
+                "arguments": "{\"i\":\"Initializing probe checklist\",\"list\":[{\"items\":[\"Check 0: local spec diff\",\"Probe remote Windows toolchain\"],\"phase\":\"Setup\"},{\"items\":[\"P1 MoveFileExW matrix\",\"P2 flue.dll prologue + Frida replaceFast\",\"P3 flue.dll disassembly 0x17/0x70/CreateWindowExW\",\"P4 cc windows_registry rc.exe\"],\"phase\":\"Windows probes\"},{\"items\":[\"P5 NSBitmapImageRep PNG matrix\"],\"phase\":\"macOS probe\"},{\"items\":[\"Write report\",\"Cleanup + verify\",\"Notify t3cb\"],\"phase\":\"Wrap-up\"}],\"op\":\"init\"}"
+              }
+            },
+            {
+              "id": "esjAkcrax",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc exec --on [HOST] --timeout 60 -- \\\"echo shell=%COMSPEC% & where rustc & where cargo & where cl & where python & where py & where llvm-objdump & where objdump & where dumpbin & where frida & ver\\\" 2>&1\",\"i\":\"Probing remote Windows toolchain\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "PWEqG2tVL",
+          "name": "todo",
+          "content": "Remaining items (10):\n  - Check 0: local spec diff [in_progress] (Setup)\n  - Probe remote Windows toolchain [pending] (Setup)\n  - P1 MoveFileExW matrix [pending] (Windows probes)\n  - P2 flue.dll prologue + Frida replaceFast [pending] (Windows probes)\n  - P3 flue.dll disassembly 0x17/0x70/CreateWindowExW [pending] (Windows probes)\n  - P4 cc windows_registry rc.exe [pending] (Windows probes)\n  - P5 NSBitmapImageRep PNG matrix [pending] (macOS probe)\n  - Write report [pending] (Wrap-up)\n  - Cleanup + verify [pending] (Wrap-up)\n  - Notify t3cb [pending] (Wrap-up)\nOverall: 0/10 done, 10 open.\nActive phase 1/4 \"Setup\" (0/2).\n  Setup:\n    - [ ] Check 0: local spec diff (in progress)\n    - [ ] Probe remote Windows toolchain\n  Windows probes:\n    - [ ] P1 MoveFileExW matrix\n    - [ ] P2 flue.dll prologue + Frida replaceFast\n    - [ ] P3 flue.dll disassembly 0x17/0x70/CreateWindowExW\n    - [ ] P4 cc windows_registry rc.exe\n  macOS probe:\n    - [ ] P5 NSBitmapImageRep PNG matrix\n  Wrap-up:\n    - [ ] Write report\n    - [ ] Cleanup + verify\n    - [ ] Notify t3cb"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "esjAkcrax",
+          "name": "bash",
+          "content": "shell=C:\\WINDOWS\\system32\\cmd.exe \nC:\\Users\\[HOST]233\\.cargo\\bin\\rustc.exe\nC:\\Users\\[HOST]233\\.cargo\\bin\\cargo.exe\nC:\\Users\\[HOST]233\\AppData\\Local\\Programs\\Python\\Python314\\python.exe\nC:\\Windows\\py.exe\nC:\\Program Files\\LLVM\\bin\\llvm-objdump.exe\nC:\\Users\\[HOST]233\\AppData\\Local\\Programs\\Python\\Python314\\Scripts\\frida.exe\n\nMicrosoft Windows [�汾 10.0.28020.3711]\n��Ϣ: ���ṩ��ģʽ�޷��ҵ��ļ���\n��Ϣ: ���ṩ��ģʽ�޷��ҵ��ļ���\n��Ϣ: ���ṩ��ģʽ�޷��ҵ��ļ���\n\n\n[took 2.50s]"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "LovyTrTkn",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc exec --on [HOST] --timeout 90 -- \\\"frida --version & python -c \\\\\\\"import sys; print(sys.version)\\\\\\\"; python -c \\\\\\\"import capstone; print('capstone', capstone.__version__)\\\\\\\" & python -c \\\\\\\"import pefile; print('pefile', pefile.__version__)\\\\\\\" & dir /b \\\\\\\"%APPDATA%\\\\\\\\Tencent\\\\\\\\xwechat\\\\\\\\xplugin\\\\\\\\plugins\\\\\\\\RadiumWMPF\\\\\\\\18163\\\\\\\\extracted\\\\\\\\runtime\\\\\\\\flue.dll\\\\\\\" & dir /b \\\\\\\"C:\\\\\\\\Users\\\\\\\\[HOST]233\\\\\\\\Desktop\\\\\\\\Code\\\\\\\\Projects\\\\\\\\W\\\\\\\\wechat-browser-bridge\\\\\\\\.cache\\\\\\\\frida-devkit\\\\\\\" & \\\\\\\"%ProgramFiles(x86)%\\\\\\\\Microsoft Visual Studio\\\\\\\\Installer\\\\\\\\vswhere.exe\\\\\\\" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath\\\" 2>&1\",\"i\":\"Probing frida, capstone, pefile, flue.dll\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "LovyTrTkn",
+          "name": "bash",
+          "content": "17.8.2\n3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]\npefile 2024.8.26\nflue.dll\n17.18.0-windows-x86_64\nD:\\Microsoft Visual Studio\\2026\n\n\n[took 2.15s]"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "JImIRXbF7",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc exec --on [HOST] --timeout 90 -- \\\"dir /s /b \\\\\\\"C:\\\\\\\\Users\\\\\\\\[HOST]233\\\\\\\\Desktop\\\\\\\\Code\\\\\\\\Projects\\\\\\\\W\\\\\\\\wechat-browser-bridge\\\\\\\\.cache\\\\\\\\frida-devkit\\\\\\\\17.18.0-windows-x86_64\\\\\\\" & echo ===PIPCACHE=== & dir /s /b \\\\\\\"%LOCALAPPDATA%\\\\\\\\pip\\\\\\\\cache\\\\\\\" 2>nul | findstr /i frida & echo ===PYSITE=== & python -c \\\\\\\"import frida,os;print(frida.__version__, os.path.dirname(frida.__file__))\\\\\\\"\\\" 2>&1\",\"i\":\"Listing frida devkit contents and pip cache\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "JImIRXbF7",
+          "name": "bash",
+          "content": "C:\\Users\\[HOST]233\\Desktop\\Code\\Projects\\W\\wechat-browser-bridge\\.cache\\frida-devkit\\17.18.0-windows-x86_64\\frida-core.h\nC:\\Users\\[HOST]233\\Desktop\\Code\\Projects\\W\\wechat-browser-bridge\\.cache\\frida-devkit\\17.18.0-windows-x86_64\\frida-core.lib\n===PIPCACHE=== \nC:\\Users\\[HOST]233\\AppData\\Local\\pip\\cache\\wheels\\50\\e8\\2f\\[TOKEN]\\frida_tools-14.5.0-py3-none-any.whl\nC:\\Users\\[HOST]233\\AppData\\Local\\pip\\cache\\wheels\\88\\a3\\a7\\[TOKEN]\\frida_tools-14.6.1-py3-none-any.whl\nC:\\Users\\[HOST]233\\AppData\\Local\\pip\\cache\\wheels\\a3\\0e\\3b\\[TOKEN]\\frida_tools-14.5.1-py3-none-any.whl\n===PYSITE=== \n17.8.2 C:\\Users\\[HOST]233\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\frida\n\n\n[took 2.83s]"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "ix1zDZqiA",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"swiftc --version 2>&1 | head -3; xcrun --show-sdk-path 2>&1; python3 -c \\\"import PIL; print('pillow', PIL.__version__)\\\" 2>&1 | tail -1; grep -A2 'name = \\\"cc\\\"' Cargo.lock | head -6; ls -d .cache/frida-devkit/* 2>/dev/null\",\"i\":\"Checking local swift, pillow, cc version\"}"
+              }
+            },
+            {
+              "id": "QyCNU0j18",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc exec --on [HOST] --timeout 60 -- \\\"where rc.exe & echo rc-missing-ok & rustc -Vv\\\" 2>&1\",\"i\":\"Checking remote rc.exe absence and rustc\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "ix1zDZqiA",
+          "name": "bash",
+          "content": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-example.invalid.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n/[TOKEN].sdk\npillow 13.0.0\nname = \"cc\"\nversion = \"1.13.0\"\nsource = \"registry+https://example.invalid/\"\n.cache/frida-devkit/17.18.0-macos-arm64\n"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "QyCNU0j18",
+          "name": "bash",
+          "content": "rc-missing-ok \nrustc 1.94.0 (4a4ef493e 2026-03-02)\nbinary: rustc\ncommit-hash: [TOKEN]\ncommit-date: 2026-03-02\nhost: x86_64-pc-windows-msvc\nrelease: 1.94.0\nLLVM version: 21.1.8\n��Ϣ: ���ṩ��ģʽ�޷��ҵ��ļ���\n"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "V72e4OhB5",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc exec --on [HOST] --timeout 60 -- \\\"dir /b \\\\\\\"D:\\\\\\\\Microsoft Visual Studio\\\\\\\\2026\\\\\\\\VC\\\\\\\\Auxiliary\\\\\\\\Build\\\\\\\\vcvars64.bat\\\\\\\" & dir /b \\\\\\\"%USERPROFILE%\\\\\\\\.cargo\\\\\\\\registry\\\\\\\\cache\\\\\\\\*\\\\\\\\cc-1.13.0.crate\\\\\\\" & where link.exe & rustup toolchain list\\\" 2>&1\",\"i\":\"Locating vcvars64 and cc crate cache\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "V72e4OhB5",
+          "name": "bash",
+          "content": "vcvars64.bat\nC:\\Program Files\\coreutils\\bin\\link.exe\n[TOKEN]\n[TOKEN] (active, default)\n�ļ�����Ŀ¼��������﷨����ȷ��\n"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "5zVZ0xA27",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc exec --on [HOST] --timeout 60 -- \\\"dir /s /b \\\\\\\"%USERPROFILE%\\\\\\\\.cargo\\\\\\\\registry\\\\\\\\cache\\\\\\\\cc-1.13.0.crate\\\\\\\"\\\" 2>&1\",\"i\":\"Finding cc crate in registry cache\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "5zVZ0xA27",
+          "name": "bash",
+          "content": "C:\\Users\\[HOST]233\\.cargo\\registry\\cache\\example.invalid-1949cf8c6b5b557f\\cc-1.13.0.crate\n"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "171nFcX68",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"mkdir -p /tmp/wbb-probe-src\",\"i\":\"Creating local scratch dir\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "171nFcX68",
+          "name": "bash",
+          "content": "(no output, exit code 0)"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "PQXM8Lsc3",
+              "type": "function",
+              "function": {
+                "name": "write",
+                "arguments": "{\"content\":\"// P1: NTFS MoveFileExW / DeleteFileW / held_write / long path probe (read-only w.r.t. repo)\\nuse std::ffi::OsStr;\\nuse std::os::windows::ffi::OsStrExt;\\nuse std::path::{Path, PathBuf};\\n\\ntype Handle = *mut core::ffi::c_void;\\nconst INVALID_HANDLE_VALUE: isize = -1;\\nconst FILE_READ_ATTRIBUTES: u32 = 0x0080;\\nconst FILE_SHARE_READ: u32 = 0x0000_0001;\\nconst OPEN_EXISTING: u32 = 3;\\nconst [TOKEN]: u32 = 0x0020_0000;\\nconst MOVEFILE_REPLACE_EXISTING: u32 = 0x0000_0001;\\nconst MOVEFILE_WRITE_THROUGH: u32 = 0x0000_0008;\\n\\n#[link(name = \\\"kernel32\\\")]\\nunsafe extern \\\"system\\\" {\\n    fn MoveFileExW(existing: *const u16, newname: *const u16, flags: u32) -> i32;\\n    fn DeleteFileW(name: *const u16) -> i32;\\n    fn CreateDirectoryW(name: *const u16, sa: *mut core::ffi::c_void) -> i32;\\n    fn CreateFileW(\\n        name: *const u16,\\n        access: u32,\\n        share: u32,\\n        sa: *mut core::ffi::c_void,\\n        disp: u32,\\n        flags: u32,\\n        template: Handle,\\n    ) -> Handle;\\n    fn CloseHandle(h: Handle) -> i32;\\n}\\n\\nfn wide(s: &str) -> Vec<u16> {\\n    OsStr::new(s).encode_wide().chain(std::iter::once(0)).collect()\\n}\\n\\nfn last_err() -> i32 {\\n    std::io::Error::last_os_error().raw_os_error().unwrap_or(-1)\\n}\\n\\nfn move_ex(src: &str, dst: &str, flags: u32) -> (i32, i32) {\\n    let s = wide(src);\\n    let d = wide(dst);\\n    let rc = unsafe { MoveFileExW(s.as_ptr(), d.as_ptr(), flags) };\\n    (rc, if rc == 0 { last_err() } else { 0 })\\n}\\n\\nfn delete(name: &str) -> (i32, i32) {\\n    let w = wide(name);\\n    let rc = unsafe { DeleteFileW(w.as_ptr()) };\\n    (rc, if rc == 0 { last_err() } else { 0 })\\n}\\n\\nfn mkdir(name: &str) -> (i32, i32) {\\n    let w = wide(name);\\n    let rc = unsafe { CreateDirectoryW(w.as_ptr(), core::ptr::null_mut()) };\\n    (rc, if rc == 0 { last_err() } else { 0 })\\n}\\n\\nfn exists(p: &str) -> bool {\\n    Path::new(p).exists()\\n}\\n\\nfn bytes_of(p: &str) -> Option<Vec<u8>> {\\n    std::fs::read(p).ok()\\n}\\n\\nfn u16len(p: &str) -> usize {\\n    p.encode_utf16().count()\\n}\\n\\nfn main() {\\n    let temp = std::env::temp_dir();\\n    let base = temp.join(\\\"wbb-probe-p1\\\");\\n    let data = base.join(\\\"data\\\");\\n    let _ = std::fs::remove_dir_all(&data);\\n    std::fs::create_dir_all(&data).expect(\\\"create data dir\\\");\\n    let base_s = base.to_string_lossy().to_string();\\n    let data_s = data.to_string_lossy().to_string();\\n    println!(\\\"temp_dir={}\\\", temp.to_string_lossy());\\n    println!(\\\"data_dir={} utf16_len={}\\\", data_s, u16len(&data_s));\\n\\n    // ---------- CASE 1: absent dst ----------\\n    let c1 = format!(\\\"{}\\\\\\\\case1\\\", data_s);\\n    std::fs::create_dir_all(&c1).expect(\\\"mkdir case1\\\");\\n    let src = format!(\\\"{}\\\\\\\\src.bin\\\", c1);\\n    let dst = format!(\\\"{}\\\\\\\\dst.bin\\\", c1);\\n    let new_bytes = b\\\"NEW-CONTENT-CASE1\\\".to_vec();\\n    std::fs::write(&src, &new_bytes).expect(\\\"write src\\\");\\n    let (rc, err) = move_ex(&src, &dst, 0);\\n    println!(\\n        \\\"C1_absent: ret={} err={} dst_exists={} dst_bytes_match={} src_exists={}\\\",\\n        rc,\\n        err,\\n        exists(&dst),\\n        bytes_of(&dst).as_deref() == Some(new_bytes.as_slice()),\\n        exists(&src)\\n    );\\n\\n    // ---------- CASE 2: present dst, flags=0 ----------\\n    let c2 = format!(\\\"{}\\\\\\\\case2\\\", data_s);\\n    std::fs::create_dir_all(&c2).expect(\\\"mkdir case2\\\");\\n    let src = format!(\\\"{}\\\\\\\\src.bin\\\", c2);\\n    let dst = format!(\\\"{}\\\\\\\\dst.bin\\\", c2);\\n    let old_bytes = b\\\"OLD-DST-CONTENT\\\".to_vec();\\n    let new_bytes = b\\\"NEW-CONTENT-CASE2\\\".to_vec();\\n    std::fs::write(&dst, &old_bytes).expect(\\\"write dst\\\");\\n    std::fs::write(&src, &new_bytes).expect(\\\"write src\\\");\\n    let dst_before = bytes_of(&dst);\\n    let (rc, err) = move_ex(&src, &dst, 0);\\n    println!(\\n        \\\"C2_present: ret={} err={} dst_bytes_identical={} src_exists={}\\\",\\n        rc,\\n        err,\\n        bytes_of(&dst) == dst_before,\\n        exists(&src)\\n    );\\n    let (drc, derr) = delete(&src);\\n    println!(\\n        \\\"C2_delete_src: ret={} err={} src_exists={}\\\",\\n        drc,\\n        derr,\\n        exists(&src)\\n    );\\n\\n    // ---------- CASE 3: held_write ----------\\n    let c3 = format!(\\\"{}\\\\\\\\case3\\\", data_s);\\n    std::fs::create_dir_all(&c3).expect(\\\"mkdir case3\\\");\\n    let src = format!(\\\"{}\\\\\\\\src.bin\\\", c3);\\n    let dst = format!(\\\"{}\\\\\\\\dst.bin\\\", c3);\\n    std::fs::write(&dst, b\\\"HELD-DST-OLD\\\").expect(\\\"write dst\\\");\\n    std::fs::write(&src, b\\\"HELD-SRC-NEW\\\").expect(\\\"write src\\\");\\n    let held = std::fs::OpenOptions::new().write(true).open(&dst);\\n    println!(\\\"C3_held_open: ok={}\\\", held.is_ok());\\n    let _held = held.expect(\\\"hold dst write handle\\\");\\n\\n    // 3a: CreateFileW(FILE_READ_ATTRIBUTES, FILE_SHARE_READ, OPEN_EXISTING, OPEN_REPARSE_POINT)\\n    let w = wide(&dst);\\n    let h = unsafe {\\n        CreateFileW(\\n            w.as_ptr(),\\n            FILE_READ_ATTRIBUTES,\\n            FILE_SHARE_READ,\\n            core::ptr::null_mut(),\\n            OPEN_EXISTING,\\n            [TOKEN],\\n            core::ptr::null_mut(),\\n        )\\n    };\\n    let h_invalid = h as isize == INVALID_HANDLE_VALUE;\\n    let h_err = if h_invalid { last_err() } else { 0 };\\n    println!(\\n        \\\"C3a_attr_open: handle_valid={} win32_error={}\\\",\\n        !h_invalid,\\n        h_err\\n    );\\n    if !h_invalid {\\n        unsafe { CloseHandle(h) };\\n    }\\n\\n    // 3b: MoveFileExW replace while held\\n    let dst_before = bytes_of(&dst);\\n    let (rc, err) = move_ex(&src, &dst, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);\\n    println!(\\n        \\\"C3b_move_replace_while_held: ret={} err={} dst_bytes_identical={} dst_now={:?} src_exists={}\\\",\\n        rc,\\n        err,\\n        bytes_of(&dst) == dst_before,\\n        bytes_of(&dst).map(|b| String::from_utf8_lossy(&b).to_string()),\\n        exists(&src)\\n    );\\n    let (drc, derr) = delete(&src);\\n    println!(\\n        \\\"C3b_delete_src: ret={} err={} src_exists={}\\\",\\n        drc,\\n        derr,\\n        exists(&src)\\n    );\\n    drop(_held);\\n\\n    // 3c (context): replace with no holder, for contrast\\n    let c3c = format!(\\\"{}\\\\\\\\case3c\\\", data_s);\\n    std::fs::create_dir_all(&c3c).expect(\\\"mkdir case3c\\\");\\n    let src3 = format!(\\\"{}\\\\\\\\src.bin\\\", c3c);\\n    let dst3 = format!(\\\"{}\\\\\\\\dst.bin\\\", c3c);\\n    std::fs::write(&dst3, b\\\"PLAIN-OLD\\\").expect(\\\"write dst3\\\");\\n    std::fs::write(&src3, b\\\"PLAIN-NEW\\\").expect(\\\"write src3\\\");\\n    let (rc, err) = move_ex(&src3, &dst3, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);\\n    println!(\\n        \\\"C3c_move_replace_no_holder: ret={} err={} dst_now={:?} src_exists={}\\\",\\n        rc,\\n        err,\\n        bytes_of(&dst3).map(|b| String::from_utf8_lossy(&b).to_string()),\\n        exists(&src3)\\n    );\\n\\n    // ---------- CASE 4: long path (>300 utf16 units), no longPathAware manifest ----------\\n    let long_root = format!(\\\"{}\\\\\\\\long\\\", data_s);\\n    let comp = \\\"d\\\".repeat(36);\\n    let mut parts: Vec<String> = Vec::new();\\n    let mut acc = format!(\\\"{}\\\\\\\\dst\\\", long_root);\\n    while u16len(&format!(\\\"\\\\\\\\\\\\\\\\?\\\\\\\\{}\\\", acc)) < 320 {\\n        acc.push('\\\\\\\\');\\n        acc.push_str(&comp);\\n        parts.push(comp.clone());\\n    }\\n    let dst_long_raw = acc.clone();\\n    let src_long_raw = format!(\\\"{}\\\\\\\\src\\\", long_root);\\n    let mut sacc = src_long_raw.clone();\\n    while u16len(&format!(\\\"\\\\\\\\\\\\\\\\?\\\\\\\\{}\\\", sacc)) < 320 {\\n        sacc.push('\\\\\\\\');\\n        sacc.push_str(&comp);\\n    }\\n    let dst_dir = format!(\\\"\\\\\\\\\\\\\\\\?\\\\\\\\{}\\\", dst_long_raw);\\n    let src_dir = format!(\\\"\\\\\\\\\\\\\\\\?\\\\\\\\{}\\\", src_long_raw);\\n    let dst = format!(\\\"{}\\\\\\\\dst.bin\\\", dst_dir);\\n    let src = format!(\\\"{}\\\\\\\\src.bin\\\", src_dir);\\n    println!(\\n        \\\"C4_paths: dst_dir_utf16={} src_dir_utf16={} dst_file_utf16={} src_file_utf16={}\\\",\\n        u16len(&dst_dir),\\n        u16len(&src_dir),\\n        u16len(&dst),\\n        u16len(&src)\\n    );\\n\\n    // 4.1 top-down CreateDirectoryW over the verbatim path components\\n    let mut created = 0usize;\\n    let mut already = 0usize;\\n    let mut mkdir_errs: Vec<(String, i32)> = Vec::new();\\n    for raw in [&dst_long_raw, &src_long_raw] {\\n        let mut cur = String::new();\\n        for seg in raw.split('\\\\\\\\') {\\n            if seg.is_empty() {\\n                cur.push('\\\\\\\\');\\n                continue;\\n            }\\n            if !cur.is_empty() && !cur.ends_with('\\\\\\\\') {\\n                cur.push('\\\\\\\\');\\n            }\\n            cur.push_str(seg);\\n            if !cur.starts_with(\\\"\\\\\\\\\\\\\\\\?\\\\\\\\\\\") {\\n                continue;\\n            }\\n            let (rc, err) = mkdir(&cur);\\n            if rc != 0 {\\n                created += 1;\\n            } else if err == 183 {\\n                already += 1;\\n            } else {\\n                mkdir_errs.push((cur.clone(), err));\\n            }\\n        }\\n    }\\n    println!(\\n        \\\"C4_1_mkdir_topdown: created={} already_exists={} errors={:?}\\\",\\n        created, already, mkdir_errs\\n    );\\n\\n    // 4.2 move absent -> expect success\\n    std::fs::write(&src, b\\\"LONG-SRC-1\\\").expect(\\\"write long src\\\");\\n    let (rc, err) = move_ex(&src, &dst, 0);\\n    println!(\\n        \\\"C4_2_absent: ret={} err={} dst_bytes={:?} src_exists={}\\\",\\n        rc,\\n        err,\\n        bytes_of(&dst).map(|b| String::from_utf8_lossy(&b).to_string()),\\n        exists(&src)\\n    );\\n\\n    // 4.3 move absent on present -> expect 183, then DeleteFileW(src)\\n    std::fs::write(&src, b\\\"LONG-SRC-2\\\").expect(\\\"write long src2\\\");\\n    let dst_before = bytes_of(&dst);\\n    let (rc, err) = move_ex(&src, &dst, 0);\\n    println!(\\n        \\\"C4_3_present: ret={} err={} dst_bytes_identical={} src_exists={}\\\",\\n        rc,\\n        err,\\n        bytes_of(&dst) == dst_before,\\n        exists(&src)\\n    );\\n    let (drc, derr) = delete(&src);\\n    println!(\\n        \\\"C4_3_delete_src: ret={} err={} src_exists={}\\\",\\n        drc,\\n        derr,\\n        exists(&src)\\n    );\\n\\n    // 4.4 move replace on present -> expect success\\n    std::fs::write(&src, b\\\"LONG-SRC-3\\\").expect(\\\"write long src3\\\");\\n    let (rc, err) = move_ex(&src, &dst, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);\\n    println!(\\n        \\\"C4_4_replace: ret={} err={} dst_bytes={:?} src_exists={}\\\",\\n        rc,\\n        err,\\n        bytes_of(&dst).map(|b| String::from_utf8_lossy(&b).to_string()),\\n        exists(&src)\\n    );\\n\\n    // cleanup of the long tree (std handles verbatim paths)\\n    let rm = std::fs::remove_dir_all(&data);\\n    println!(\\\"cleanup_data: ok={}\\\", rm.is_ok());\\n    let _ = base_s;\\n}\\n\\n\",\"i\":\"Writing P1 rust source\",\"path\":\"/tmp/wbb-probe-src/p1.rs\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "PQXM8Lsc3",
+          "name": "write",
+          "content": "Successfully wrote 10115 bytes to /tmp/wbb-probe-src/p1.rs"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "UMqLHtnTg",
+              "type": "function",
+              "function": {
+                "name": "edit",
+                "arguments": "{\"i\":\"Fixing top-down mkdir loop\",\"input\":\"@@:open /tmp/wbb-probe-src/p1.rs\\n@@:find\\n    // 4.1 top-down CreateDirectoryW over the verbatim path components\\n    let mut created = 0usize;\\n    let mut already = 0usize;\\n    let mut mkdir_errs: Vec<(String, i32)> = Vec::new();\\n    for raw in [&dst_long_raw, &src_long_raw] {\\n        let mut cur = String::new();\\n        for seg in raw.split('\\\\\\\\') {\\n            if seg.is_empty() {\\n                cur.push('\\\\\\\\');\\n                continue;\\n            }\\n            if !cur.is_empty() && !cur.ends_with('\\\\\\\\') {\\n                cur.push('\\\\\\\\');\\n            }\\n            cur.push_str(seg);\\n            if !cur.starts_with(\\\"\\\\\\\\\\\\\\\\?\\\\\\\\\\\") {\\n                continue;\\n            }\\n            let (rc, err) = mkdir(&cur);\\n            if rc != 0 {\\n                created += 1;\\n            } else if err == 183 {\\n                already += 1;\\n            } else {\\n                mkdir_errs.push((cur.clone(), err));\\n            }\\n        }\\n    }\\n@@:rep\\n    // 4.1 top-down CreateDirectoryW over the verbatim path components\\n    let mut created = 0usize;\\n    let mut already = 0usize;\\n    let mut mkdir_errs: Vec<(String, i32)> = Vec::new();\\n    for raw in [&dst_long_raw, &src_long_raw] {\\n        let segs: Vec<&str> = raw.split('\\\\\\\\').filter(|s| !s.is_empty()).collect();\\n        let mut cur = String::new();\\n        for (i, seg) in segs.iter().enumerate() {\\n            if i == 0 {\\n                cur.push_str(seg);\\n                continue;\\n            }\\n            cur.push('\\\\\\\\');\\n            cur.push_str(seg);\\n            let verbatim = format!(\\\"\\\\\\\\\\\\\\\\?\\\\\\\\{}\\\", cur);\\n            let (rc, err) = mkdir(&verbatim);\\n            if rc != 0 {\\n                created += 1;\\n            } else if err == 183 {\\n                already += 1;\\n            } else {\\n                mkdir_errs.push((verbatim, err));\\n            }\\n        }\\n    }\\n\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "UMqLHtnTg",
+          "name": "edit",
+          "content": "[/tmp/wbb-probe-src/p1.rs]\n228:    let mut mkdir_errs: Vec<(String, i32)> = Vec::new();\n229:    for raw in [&dst_long_raw, &src_long_raw] {\n230:        let segs: Vec<&str> = raw.split('\\\\').filter(|s| !s.is_empty()).collect();\n231:        let mut cur = String::new();\n232:        for (i, seg) in segs.iter().enumerate() {\n233:            if i == 0 {\n234:                cur.push_str(seg);\n235:                continue;\n236:            }\n237:            cur.push('\\\\');\n238:            cur.push_str(seg);\n239:            let verbatim = format!(\"\\\\\\\\?\\\\{}\", cur);\n240:            let (rc, err) = mkdir(&verbatim);\n241:            if rc != 0 {\n242:                created += 1;\n243:            } else if err == 183 {\n244:                already += 1;\n245:            } else {\n246:                mkdir_errs.push((verbatim, err));\n247:            }\n248:        }\n249:    }"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "Hxa9PsSeW",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"sed -n \\\"/4.1 top-down/,/C4_1_mkdir_topdown/p\\\" /tmp/wbb-probe-src/p1.rs\",\"i\":\"Checking patched loop\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "Hxa9PsSeW",
+          "name": "bash",
+          "content": "    // 4.1 top-down CreateDirectoryW over the verbatim path components\n    let mut created = 0usize;\n    let mut already = 0usize;\n    let mut mkdir_errs: Vec<(String, i32)> = Vec::new();\n    for raw in [&dst_long_raw, &src_long_raw] {\n        let segs: Vec<&str> = raw.split('\\\\').filter(|s| !s.is_empty()).collect();\n        let mut cur = String::new();\n        for (i, seg) in segs.iter().enumerate() {\n            if i == 0 {\n                cur.push_str(seg);\n                continue;\n            }\n            cur.push('\\\\');\n            cur.push_str(seg);\n            let verbatim = format!(\"\\\\\\\\?\\\\{}\", cur);\n            let (rc, err) = mkdir(&verbatim);\n            if rc != 0 {\n                created += 1;\n            } else if err == 183 {\n                already += 1;\n            } else {\n                mkdir_errs.push((verbatim, err));\n            }\n        }\n    }\n    println!(\n        \"C4_1_mkdir_topdown: created={} already_exists={} errors={:?}\",\n"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "Ib602SUOr",
+              "type": "function",
+              "function": {
+                "name": "write",
+                "arguments": "{\"content\":\"// P1: NTFS MoveFileExW / DeleteFileW / held_write / long path probe (read-only w.r.t. repo)\\nuse std::ffi::OsStr;\\nuse std::os::windows::ffi::OsStrExt;\\nuse std::path::Path;\\n\\ntype Handle = *mut core::ffi::c_void;\\nconst INVALID_HANDLE_VALUE: isize = -1;\\nconst FILE_READ_ATTRIBUTES: u32 = 0x0080;\\nconst FILE_SHARE_READ: u32 = 0x0000_0001;\\nconst OPEN_EXISTING: u32 = 3;\\nconst [TOKEN]: u32 = 0x0020_0000;\\nconst MOVEFILE_REPLACE_EXISTING: u32 = 0x0000_0001;\\nconst MOVEFILE_WRITE_THROUGH: u32 = 0x0000_0008;\\n\\n#[link(name = \\\"kernel32\\\")]\\nunsafe extern \\\"system\\\" {\\n    fn MoveFileExW(existing: *const u16, newname: *const u16, flags: u32) -> i32;\\n    fn DeleteFileW(name: *const u16) -> i32;\\n    fn CreateDirectoryW(name: *const u16, sa: *mut core::ffi::c_void) -> i32;\\n    fn CreateFileW(\\n        name: *const u16,\\n        access: u32,\\n        share: u32,\\n        sa: *mut core::ffi::c_void,\\n        disp: u32,\\n        flags: u32,\\n        template: Handle,\\n    ) -> Handle;\\n    fn CloseHandle(h: Handle) -> i32;\\n}\\n\\nfn wide(s: &str) -> Vec<u16> {\\n    OsStr::new(s).encode_wide().chain(std::iter::once(0)).collect()\\n}\\n\\nfn last_err() -> i32 {\\n    std::io::Error::last_os_error().raw_os_error().unwrap_or(-1)\\n}\\n\\nfn move_ex(src: &str, dst: &str, flags: u32) -> (i32, i32) {\\n    let s = wide(src);\\n    let d = wide(dst);\\n    let rc = unsafe { MoveFileExW(s.as_ptr(), d.as_ptr(), flags) };\\n    (rc, if rc == 0 { last_err() } else { 0 })\\n}\\n\\nfn delete(name: &str) -> (i32, i32) {\\n    let w = wide(name);\\n    let rc = unsafe { DeleteFileW(w.as_ptr()) };\\n    (rc, if rc == 0 { last_err() } else { 0 })\\n}\\n\\nfn mkdir(name: &str) -> (i32, i32) {\\n    let w = wide(name);\\n    let rc = unsafe { CreateDirectoryW(w.as_ptr(), core::ptr::null_mut()) };\\n    (rc, if rc == 0 { last_err() } else { 0 })\\n}\\n\\nfn exists(p: &str) -> bool {\\n    Path::new(p).exists()\\n}\\n\\nfn bytes_of(p: &str) -> Option<Vec<u8>> {\\n    std::fs::read(p).ok()\\n}\\n\\nfn txt(p: &str) -> Option<String> {\\n    bytes_of(p).map(|b| String::from_utf8_lossy(&b).to_string())\\n}\\n\\nfn u16len(p: &str) -> usize {\\n    p.encode_utf16().count()\\n}\\n\\nfn verbatim(raw: &str) -> String {\\n    format!(\\\"\\\\\\\\\\\\\\\\?\\\\\\\\{}\\\", raw)\\n}\\n\\nfn main() {\\n    let temp = std::env::temp_dir();\\n    let base = temp.join(\\\"wbb-probe-p1\\\");\\n    let data = base.join(\\\"data\\\");\\n    let _ = std::fs::remove_dir_all(&data);\\n    std::fs::create_dir_all(&data).expect(\\\"create data dir\\\");\\n    let data_s = data.to_string_lossy().to_string();\\n    println!(\\\"data_dir={} utf16_len={}\\\", data_s, u16len(&data_s));\\n\\n    // ---------- CASE 1: absent dst ----------\\n    let c1 = format!(\\\"{}\\\\\\\\case1\\\", data_s);\\n    std::fs::create_dir_all(&c1).expect(\\\"mkdir case1\\\");\\n    let src = format!(\\\"{}\\\\\\\\src.bin\\\", c1);\\n    let dst = format!(\\\"{}\\\\\\\\dst.bin\\\", c1);\\n    let new_bytes = b\\\"NEW-CONTENT-CASE1\\\".to_vec();\\n    std::fs::write(&src, &new_bytes).expect(\\\"write src\\\");\\n    let (rc, err) = move_ex(&src, &dst, 0);\\n    println!(\\n        \\\"C1_absent: ret={} err={} dst_exists={} dst_bytes_match={} src_exists={}\\\",\\n        rc,\\n        err,\\n        exists(&dst),\\n        bytes_of(&dst).as_deref() == Some(new_bytes.as_slice()),\\n        exists(&src)\\n    );\\n\\n    // ---------- CASE 2: present dst, flags=0 ----------\\n    let c2 = format!(\\\"{}\\\\\\\\case2\\\", data_s);\\n    std::fs::create_dir_all(&c2).expect(\\\"mkdir case2\\\");\\n    let src = format!(\\\"{}\\\\\\\\src.bin\\\", c2);\\n    let dst = format!(\\\"{}\\\\\\\\dst.bin\\\", c2);\\n    std::fs::write(&dst, b\\\"OLD-DST-CONTENT\\\").expect(\\\"write dst\\\");\\n    std::fs::write(&src, b\\\"NEW-CONTENT-CASE2\\\").expect(\\\"write src\\\");\\n    let dst_before = bytes_of(&dst);\\n    let (rc, err) = move_ex(&src, &dst, 0);\\n    println!(\\n        \\\"C2_present: ret={} err={} dst_bytes_identical={} src_exists={}\\\",\\n        rc,\\n        err,\\n        bytes_of(&dst) == dst_before,\\n        exists(&src)\\n    );\\n    let (drc, derr) = delete(&src);\\n    println!(\\n        \\\"C2_delete_src: ret={} err={} src_exists={}\\\",\\n        drc,\\n        derr,\\n        exists(&src)\\n    );\\n\\n    // ---------- CASE 3: held_write ----------\\n    let c3 = format!(\\\"{}\\\\\\\\case3\\\", data_s);\\n    std::fs::create_dir_all(&c3).expect(\\\"mkdir case3\\\");\\n    let src = format!(\\\"{}\\\\\\\\src.bin\\\", c3);\\n    let dst = format!(\\\"{}\\\\\\\\dst.bin\\\", c3);\\n    std::fs::write(&dst, b\\\"HELD-DST-OLD\\\").expect(\\\"write dst\\\");\\n    std::fs::write(&src, b\\\"HELD-SRC-NEW\\\").expect(\\\"write src\\\");\\n    let held = std::fs::OpenOptions::new().write(true).open(&dst);\\n    println!(\\\"C3_held_open: ok={}\\\", held.is_ok());\\n    let held = held.expect(\\\"hold dst write handle\\\");\\n\\n    // 3a: CreateFileW(FILE_READ_ATTRIBUTES, FILE_SHARE_READ, OPEN_EXISTING, OPEN_REPARSE_POINT)\\n    let w = wide(&dst);\\n    let h = unsafe {\\n        CreateFileW(\\n            w.as_ptr(),\\n            FILE_READ_ATTRIBUTES,\\n            FILE_SHARE_READ,\\n            core::ptr::null_mut(),\\n            OPEN_EXISTING,\\n            [TOKEN],\\n            core::ptr::null_mut(),\\n        )\\n    };\\n    let h_invalid = h as isize == INVALID_HANDLE_VALUE;\\n    let h_err = if h_invalid { last_err() } else { 0 };\\n    println!(\\n        \\\"C3a_attr_open: handle_valid={} win32_error={}\\\",\\n        !h_invalid,\\n        h_err\\n    );\\n    if !h_invalid {\\n        unsafe { CloseHandle(h) };\\n    }\\n\\n    // 3b: MoveFileExW replace while held\\n    let dst_before = bytes_of(&dst);\\n    let (rc, err) = move_ex(&src, &dst, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);\\n    println!(\\n        \\\"C3b_move_replace_while_held: ret={} err={} dst_bytes_identical={} dst_now={:?} src_exists={}\\\",\\n        rc,\\n        err,\\n        bytes_of(&dst) == dst_before,\\n        txt(&dst),\\n        exists(&src)\\n    );\\n    let (drc, derr) = delete(&src);\\n    println!(\\n        \\\"C3b_delete_src: ret={} err={} src_exists={}\\\",\\n        drc,\\n        derr,\\n        exists(&src)\\n    );\\n    drop(held);\\n\\n    // ---------- CASE 3c: replace with no holder (contrast) ----------\\n    let c3c = format!(\\\"{}\\\\\\\\case3c\\\", data_s);\\n    std::fs::create_dir_all(&c3c).expect(\\\"mkdir case3c\\\");\\n    let src3 = format!(\\\"{}\\\\\\\\src.bin\\\", c3c);\\n    let dst3 = format!(\\\"{}\\\\\\\\dst.bin\\\", c3c);\\n    std::fs::write(&dst3, b\\\"PLAIN-OLD\\\").expect(\\\"write dst3\\\");\\n    std::fs::write(&src3, b\\\"PLAIN-NEW\\\").expect(\\\"write src3\\\");\\n    let (rc, err) = move_ex(&src3, &dst3, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);\\n    println!(\\n        \\\"C3c_move_replace_no_holder: ret={} err={} dst_now={:?} src_exists={}\\\",\\n        rc,\\n        err,\\n        txt(&dst3),\\n        exists(&src3)\\n    );\\n\\n    // ---------- CASE 4: long path (>300 utf16 units), no longPathAware manifest ----------\\n    let long_root = format!(\\\"{}\\\\\\\\long\\\", data_s);\\n    let comp = \\\"d\\\".repeat(36);\\n    let mut dst_long_raw = format!(\\\"{}\\\\\\\\dst\\\", long_root);\\n    while u16len(&verbatim(&dst_long_raw)) < 320 {\\n        dst_long_raw.push('\\\\\\\\');\\n        dst_long_raw.push_str(&comp);\\n    }\\n    let mut src_long_raw = format!(\\\"{}\\\\\\\\src\\\", long_root);\\n    while u16len(&verbatim(&src_long_raw)) < 320 {\\n        src_long_raw.push('\\\\\\\\');\\n        src_long_raw.push_str(&comp);\\n    }\\n    let dst_dir = verbatim(&dst_long_raw);\\n    let src_dir = verbatim(&src_long_raw);\\n    let dst = format!(\\\"{}\\\\\\\\dst.bin\\\", dst_dir);\\n    let src = format!(\\\"{}\\\\\\\\src.bin\\\", src_dir);\\n    println!(\\n        \\\"C4_paths: dst_dir_utf16={} src_dir_utf16={} dst_file_utf16={} src_file_utf16={}\\\",\\n        u16len(&dst_dir),\\n        u16len(&src_dir),\\n        u16len(&dst),\\n        u16len(&src)\\n    );\\n\\n    // 4.1 top-down CreateDirectoryW using verbatim paths\\n    let mut created = 0usize;\\n    let mut already = 0usize;\\n    let mut mkdir_errs: Vec<(String, i32)> = Vec::new();\\n    for raw in [&dst_long_raw, &src_long_raw] {\\n        let segs: Vec<&str> = raw.split('\\\\\\\\').filter(|s| !s.is_empty()).collect();\\n        let mut cur = String::new();\\n        for (i, seg) in segs.iter().enumerate() {\\n            if i == 0 {\\n                cur.push_str(seg);\\n                continue;\\n            }\\n            cur.push('\\\\\\\\');\\n            cur.push_str(seg);\\n            let v = verbatim(&cur);\\n            let (rc, err) = mkdir(&v);\\n            if rc != 0 {\\n                created += 1;\\n            } else if err == 183 {\\n                already += 1;\\n            } else {\\n                mkdir_errs.push((v, err));\\n            }\\n        }\\n    }\\n    println!(\\n        \\\"C4_1_mkdir_topdown: created={} already_exists={} errors={:?}\\\",\\n        created, already, mkdir_errs\\n    );\\n\\n    // 4.2 move absent -> expect success\\n    std::fs::write(&src, b\\\"LONG-SRC-1\\\").expect(\\\"write long src\\\");\\n    let (rc, err) = move_ex(&src, &dst, 0);\\n    println!(\\n        \\\"C4_2_absent: ret={} err={} dst_now={:?} src_exists={}\\\",\\n        rc,\\n        err,\\n        txt(&dst),\\n        exists(&src)\\n    );\\n\\n    // 4.3 move absent on present -> expect 183, then DeleteFileW(src)\\n    std::fs::write(&src, b\\\"LONG-SRC-2\\\").expect(\\\"write long src2\\\");\\n    let dst_before = bytes_of(&dst);\\n    let (rc, err) = move_ex(&src, &dst, 0);\\n    println!(\\n        \\\"C4_3_present: ret={} err={} dst_bytes_identical={} src_exists={}\\\",\\n        rc,\\n        err,\\n        bytes_of(&dst) == dst_before,\\n        exists(&src)\\n    );\\n    let (drc, derr) = delete(&src);\\n    println!(\\n        \\\"C4_3_delete_src: ret={} err={} src_exists={}\\\",\\n        drc,\\n        derr,\\n        exists(&src)\\n    );\\n\\n    // 4.4 move replace on present -> expect success\\n    std::fs::write(&src, b\\\"LONG-SRC-3\\\").expect(\\\"write long src3\\\");\\n    let (rc, err) = move_ex(&src, &dst, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);\\n    println!(\\n        \\\"C4_4_replace: ret={} err={} dst_now={:?} src_exists={}\\\",\\n        rc,\\n        err,\\n        txt(&dst),\\n        exists(&src)\\n    );\\n\\n    // verify long files really live on NTFS via GetFileAttributesEx-ish check (std metadata)\\n    println!(\\n        \\\"C4_meta: dst_len={:?}\\\",\\n        std::fs::metadata(&dst).map(|m| m.len()).ok()\\n    );\\n\\n    let rm = std::fs::remove_dir_all(&data);\\n    println!(\\\"cleanup_data: ok={}\\\", rm.is_ok());\\n}\\n\",\"i\":\"Rewriting P1 rust source cleanly\",\"path\":\"/tmp/wbb-probe-src/p1.rs\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "Ib602SUOr",
+          "name": "write",
+          "content": "Successfully wrote 9807 bytes to /tmp/wbb-probe-src/p1.rs"
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "source": "S186:232",
+      "entry": "3dd17a69",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "6V5WNhjTa",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc run --bg --on [HOST] --name p3 --cwd 'C:\\\\Users\\\\[HOST]233\\\\AppData\\\\Local\\\\Temp\\\\wbb-probe-p3' -- python pe_probe.py \\\"%APPDATA%\\\\Tencent\\\\xwechat\\\\xplugin\\\\plugins\\\\RadiumWMPF\\\\18163\\\\extracted\\\\runtime\\\\flue.dll\\\" 2>&1\",\"i\":\"Launching P3 PE probe in background\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "6V5WNhjTa",
+          "name": "bash",
+          "content": "{\"address\":\"[HOST]/t11q\",\"agent\":\"python\",\"cwd\":\"C:\\\\Users\\\\[HOST]233\\\\AppData\\\\Local\\\\Temp\\\\wbb-probe-p3\",\"name\":\"p3\",\"parent\":\"t450\",\"state\":\"live\",\"turn\":0}\n"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "LtAJG7HUx",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc run --bg --on [HOST] --name p4 --cwd 'C:\\\\Users\\\\[HOST]233\\\\AppData\\\\Local\\\\Temp\\\\wbb-probe-p4' -- cargo run --release -q 2>&1\",\"i\":\"Launching P4 cargo probe in background\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "LtAJG7HUx",
+          "name": "bash",
+          "content": "{\"address\":\"[HOST]/t11r\",\"agent\":\"cargo\",\"cwd\":\"C:\\\\Users\\\\[HOST]233\\\\AppData\\\\Local\\\\Temp\\\\wbb-probe-p4\",\"name\":\"p4\",\"parent\":\"t450\",\"state\":\"live\",\"turn\":0}\n"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "321T11tgg",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc ls | head -20\",\"i\":\"Listing hc terminals\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "321T11tgg",
+          "name": "bash",
+          "content": "[backgrounded as hc-ls (incoming message), deadline 300s total; result arrives as follow-up; never poll]"
+        },
+        {
+          "role": "user",
+          "content": "<hc>[HOST]/t11q p3 exited (exit 1). Last lines:\nTraceback (most recent call last):\n  File \"C:\\Users\\[HOST]233\\AppData\\Local\\Temp\\wbb-probe-p3\\pe_probe.py\", line 7, in <module>\n    pe = pefile.PE(DLL, fast_load=False)\n  File \"C:\\Users\\[HOST]233\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\pefile.py\", line 2941, in __init__\n    self.__parse__(name, data, fast_load)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\[HOST]233\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\pefile.py\", line 3021, in __parse__\n    stat = os.stat(fname)\nFileNotFoundError: [WinError 3] 系统找不到指定的路径。: '%APPDATA%\\\\Tencent\\\\xwechat\\\\xplugin\\\\plugins\\\\RadiumWMPF\\\\18163\\\\extracted\\\\runtime\\\\flue.dll'\nRead: hc read [HOST]/t11q</hc> "
+        },
+        {
+          "role": "assistant",
+          "content": "The `%APPDATA%` literal wasn't expanded (hc passes argv directly, no shell). Resolving the real path and relaunching.\n\n",
+          "tool_calls": [
+            {
+              "id": "Z5YXB6G3Z",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc exec --on [HOST] --timeout 60 -- \\\"echo APPDATA=%APPDATA% & python -c \\\\\\\"import os;print(os.path.expandvars(r'%APPDATA%\\\\\\\\Tencent\\\\\\\\xwechat\\\\\\\\xplugin\\\\\\\\plugins\\\\\\\\RadiumWMPF\\\\\\\\18163\\\\\\\\extracted\\\\\\\\runtime\\\\\\\\flue.dll'))\\\\\\\"\\\"\",\"i\":\"Resolving remote APPDATA flue path\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "Z5YXB6G3Z",
+          "name": "bash",
+          "content": "[backgrounded as hc-exec (incoming message), deadline 300s total; result arrives as follow-up; never poll]"
+        },
+        {
+          "role": "user",
+          "content": "<hc>[HOST]/t11r p4 exited (exit 101). Last lines:\nerror: failed to parse manifest at `C:\\Users\\[HOST]233\\AppData\\Local\\Temp\\wbb-probe-p4\\Cargo.toml`\nCaused by:\n  no targets specified in the manifest\n  either src/lib.rs, src/main.rs, a [lib] section, or [[bin]] section must be present\nRead: hc read [HOST]/t11r</hc>"
+        },
+        {
+          "role": "assistant",
+          "content": "Two launch failures to fix: `%APPDATA%` literal passed as argv (no shell expansion), and `p4_main.rs` landed outside `src/`.\n\n",
+          "tool_calls": [
+            {
+              "id": "KqnqZjLUg",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc exec --on [HOST] --timeout 60 -- \\\"echo APPDATA=%APPDATA%\\\"\",\"i\":\"Resolving remote APPDATA\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "KqnqZjLUg",
+          "name": "bash",
+          "content": "APPDATA=C:\\Users\\[HOST]233\\AppData\\Roaming\n"
+        },
+        {
+          "role": "assistant",
+          "content": "Path resolved. Relaunching P3 with the absolute path, fixing P4's `src/main.rs`, and building P5 locally.\n\n",
+          "tool_calls": [
+            {
+              "id": "4oF4vJMbP",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc run --bg --on [HOST] --name p3 --cwd 'C:\\\\Users\\\\[HOST]233\\\\AppData\\\\Local\\\\Temp\\\\wbb-probe-p3' -- python pe_probe.py \\\"C:\\\\Users\\\\[HOST]233\\\\AppData\\\\Roaming\\\\Tencent\\\\xwechat\\\\xplugin\\\\plugins\\\\RadiumWMPF\\\\18163\\\\extracted\\\\runtime\\\\flue.dll\\\" 2>&1\",\"i\":\"Running p3launch\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "4oF4vJMbP",
+          "name": "bash",
+          "content": "{\"address\":\"[HOST]/t11s\",\"agent\":\"python\",\"cwd\":\"C:\\\\Users\\\\[HOST]233\\\\AppData\\\\Local\\\\Temp\\\\wbb-probe-p3\",\"name\":\"p3\",\"parent\":\"t450\",\"state\":\"live\",\"turn\":0}\n"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "2C6smE3DU",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc read [HOST]/t11s --lines 60 2>&1 | tail -80\",\"i\":\"Reading p3 probe output\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "2C6smE3DU",
+          "name": "bash",
+          "content": "\n"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "yEvanaTB9",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc file write --on [HOST] 'C:\\\\Users\\\\[HOST]233\\\\AppData\\\\Local\\\\Temp\\\\wbb-probe-p4\\\\src\\\\main.rs' < /tmp/wbb-probe-src/p4_main.rs 2>&1\",\"i\":\"Uploading p4 main.rs into src\"}"
+              }
+            },
+            {
+              "id": "Bs7dE6qLr",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"cd /tmp/wbb-probe-p5 && swiftc -O p5.swift -o p5 2>&1 | head -40 && echo BUILD_EXIT=$? && ls -l p5 2>&1\",\"i\":\"Building P5 swift probe\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "yEvanaTB9",
+          "name": "bash",
+          "content": "{\"bytes\":1363,\"path\":\"C:\\\\Users\\\\[HOST]233\\\\AppData\\\\Local\\\\Temp\\\\wbb-probe-p4\\\\src\\\\main.rs\"}\n"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "Bs7dE6qLr",
+          "name": "bash",
+          "content": "p5.swift:39:76: error: cannot convert value of type 'Slice<UnsafeBufferPointer<UInt8>>' to expected argument type 'ArraySlice<UInt8>'\n37 |         if let bd = rep.bitmapData {\n38 |             let n = max(1, rep.bitsPerPixel / 8)\n39 |             print(\"  rep.px0=[\\(hx(UnsafeBufferPointer(start: bd, count: n)[0..<n]))]\")\n   |                                                                            `- error: cannot convert value of type 'Slice<UnsafeBufferPointer<UInt8>>' to expected argument type 'ArraySlice<UInt8>'\n40 |         } else {\n41 |             print(\"  rep.bitmapData=nil\")\n\np5.swift:48:91: error: cannot convert value of type 'Slice<UnsafeBufferPointer<UInt8>>' to expected argument type 'ArraySlice<UInt8>'\n46 |                 if let rep2 = NSBitmapImageRep(data: png), let bd2 = rep2.bitmapData {\n47 |                     let n2 = max(1, rep2.bitsPerPixel / 8)\n48 |                     print(\"  reencode.px0=[\\(hx(UnsafeBufferPointer(start: bd2, count: n2)[0..<n2]))] bpp=\\(rep2.bitsPerPixel) spp=\\(rep2.samplesPerPixel) fmt=0x\\(String(rep2.bitmapFormat.rawValue, radix: 16))\")\n   |                                                                                           `- error: cannot convert value of type 'Slice<UnsafeBufferPointer<UInt8>>' to expected argument type 'ArraySlice<UInt8>'\n49 |                 }\n50 |             } else {\nBUILD_EXIT=0\nls: cannot access 'p5': No such file or directory\n\n\n[exit code 2]"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "RkgV148IZ",
+              "type": "function",
+              "function": {
+                "name": "edit",
+                "arguments": "{\"i\":\"Fixing P5 hex helper\",\"input\":\"@@:open /tmp/wbb-probe-p5/p5.swift\\n@@:find\\nfunc hx(_ b: ArraySlice<UInt8>) -> String { b.map { String(format: \\\"%02x\\\", $0) }.joined(separator: \\\" \\\") }\\n@@:rep\\nfunc hx(_ p: UnsafeBufferPointer<UInt8>, _ n: Int) -> String {\\n    (0..<n).map { String(format: \\\"%02x\\\", p[$0]) }.joined(separator: \\\" \\\")\\n}\\n@@:find\\n            print(\\\"  rep.px0=[\\\\(hx(UnsafeBufferPointer(start: bd, count: n)[0..<n]))]\\\")\\n@@:rep\\n            print(\\\"  rep.px0=[\\\\(hx(UnsafeBufferPointer(start: bd, count: n), n))]\\\")\\n@@:find\\n                    print(\\\"  reencode.px0=[\\\\(hx(UnsafeBufferPointer(start: bd2, count: n2)[0..<n2]))] bpp=\\\\(rep2.bitsPerPixel) spp=\\\\(rep2.samplesPerPixel) fmt=0x\\\\(String(rep2.bitmapFormat.rawValue, radix: 16))\\\")\\n@@:rep\\n                    print(\\\"  reencode.px0=[\\\\(hx(UnsafeBufferPointer(start: bd2, count: n2), n2))] bpp=\\\\(rep2.bitsPerPixel) spp=\\\\(rep2.samplesPerPixel) fmt=0x\\\\(String(rep2.bitmapFormat.rawValue, radix: 16))\\\")\\n\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "RkgV148IZ",
+          "name": "edit",
+          "content": "[/tmp/wbb-probe-p5/p5.swift]\n4:import CoreGraphics\n5:\n6:func hx(_ p: UnsafeBufferPointer<UInt8>, _ n: Int) -> String {\n7:    (0..<n).map { String(format: \"%02x\", p[$0]) }.joined(separator: \" \")\n8:}\n9:\n10:func cgFirst(_ data: Data) -> String {\n…\n25:}\n…\n39:        if let bd = rep.bitmapData {\n40:            let n = max(1, rep.bitsPerPixel / 8)\n41:            print(\"  rep.px0=[\\(hx(UnsafeBufferPointer(start: bd, count: n), n))]\")\n42:        } else {\n43:            print(\"  rep.bitmapData=nil\")\n44:        }\n…\n47:                print(\"  reencode: png_bytes=\\(png.count)\")\n48:                if let rep2 = NSBitmapImageRep(data: png), let bd2 = rep2.bitmapData {\n49:                    let n2 = max(1, rep2.bitsPerPixel / 8)\n50:                    print(\"  reencode.px0=[\\(hx(UnsafeBufferPointer(start: bd2, count: n2), n2))] bpp=\\(rep2.bitsPerPixel) spp=\\(rep2.samplesPerPixel) fmt=0x\\(String(rep2.bitmapFormat.rawValue, radix: 16))\")\n51:                }\n52:            } else {"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "4SY5meet4",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"hc run --bg --on [HOST] --name p4b --cwd 'C:\\\\Users\\\\[HOST]233\\\\AppData\\\\Local\\\\Temp\\\\wbb-probe-p4' -- cargo run --release -q 2>&1\",\"i\":\"Relaunching P4 probe\"}"
+              }
+            },
+            {
+              "id": "4z5sMhO5W",
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "arguments": "{\"command\":\"cd /tmp/wbb-probe-p5 && swiftc -O p5.swift -o p5 2>&1 | head -30; ls -l p5 2>&1\",\"i\":\"Rebuilding P5\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "4SY5meet4",
+          "name": "bash",
+          "content": "[backgrounded as hc-run (incoming message), deadline 300s total; result arrives as follow-up; never poll]"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "4z5sMhO5W",
+          "name": "bash",
+          "content": "[backgrounded as swiftc-p5 (incoming message), deadline 300s total; result arrives as follow-up; never poll]"
+        },
+        {
+          "role": "user",
+          "content": "<hc>[HOST]/t11s p3 exited (exit 1). Last lines:\n[P2.1] [TOKEN] RVA=0x1201450 VA=0x181201450\n  raw48: 55 48 83 ec 20 48 8d 6c 24 20 e8 11 00 00 00 90 48 83 c4 20 5d c3 31 c0 eb f5 cc cc cc cc cc cc 41 57 41 56 41 55 41 54 56 57 55 53 48 83 ec 58\n  pdata_extent: (18879568, 18879594) size=26\n  0x01201450: 55                             push rbp\n  0x01201451: 48 83 ec 20                    sub rsp, 0x20\n  first_insn_bytes=1  bytes_to_reach_5=5\n  short_branches_into_first16: none\n[P3.1] flue_auto_test_add_tab RVA=0x2302350\n  pdata_extent: (36709200, 36710504) size=1304\n  operator_delete RVA=0x4ad10d0 pdata_extent=None\n  call operator_delete count=10\n  --- call#51 at RVA 0x2302448: e8 83 ec 7c 02 0x184ad10d0\nTraceback (most recent call last):\n  File \"C:\\Users\\[HOST]233\\AppData\\Local\\Temp\\wbb-probe-p3\\pe_probe.py\", line 141, in <module>\n    h17 = [x for x in win if any(o.type == X86_OP_MEM and o.mem.disp_size > 0 and o.mem.disp == 0x17 for o in x.operands)]\n                             ^^^\n  File \"C:\\Users\\[HOST]233\\AppData\\Local\\Temp\\wbb-probe-p3\\pe_probe.py\", line 141, in <genexpr>\n    h17 = [x for x in win if any(o.type == X86_OP_MEM and o.mem.disp_size > 0 and o.mem.disp == 0x17 for o in x.operands)]\n                                                          ^^^^^^^^^^^^^^^\nAttributeError: 'X86OpMem' object has no attribute 'disp_size'\nRead: hc read [HOST]/t11s</hc> "
+        },
+        {
+          "role": "assistant",
+          "content": "Fixing the Capstone API mismatch, switching P2's target to Rust (no MSVC env needed), and running P5 locally.\n\n",
+          "tool_calls": [
+            {
+              "id": "wyS7dLcuA",
+              "type": "function",
+              "function": {
+                "name": "read",
+                "arguments": "{\"i\":\"Checking P5 binary\",\"path\":\"/tmp/wbb-probe-p5/p5\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "wyS7dLcuA",
+          "name": "read",
+          "content": "Path '/tmp/wbb-probe-p5/p5' not found"
+        },
+        {
+          "role": "user",
+          "content": "<hc>[HOST]/t11t p4b exited (exit 0). Last lines:\nrc_on_path=false\nfind: Some program=\"D:\\\\Windows Kits\\\\10\\\\bin\\\\10.0.26100.0\\\\x64\\\\rc.exe\"\nfind: args=[]\nMicrosoft (R) Windows (R) Resource Compiler Version 10.0.10011.16384\nCopyright (C) Microsoft Corporation.  All rights reserved.\nrc_exit=Some(0) res_exists=true res_len=Some(276)\nRead: hc read [HOST]/t11t</hc>"
+        },
+        {
+          "role": "assistant",
+          "content": "Three parallel fixes: P3 Capstone API, P2 target → Rust (no MSVC env), P5 hex-helper typing.\n\n"
+        },
+        {
+          "role": "user",
+          "content": "<hc from=\"t3cb\">Upstream stream interrupted cleanly — please continue from where you left off to finish P1, P2.2, P3, and P5 (and remember to clean up all remote hc terminals p3/p4/p4b etc. with hc rm and all %TEMP%/local /tmp scratch dirs), then write the complete report to /home/user/.[TOKEN].md and notify t3cb via hc send.</hc>"
+        }
+      ]
+    }
+  ],
+  "fixture": {
+    "id": "F1",
+    "source": "Controlled bridge integration fixture",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Use bash to run printf 'bridge-ready\\n' with timeout 60. Wait for the caller result before the next operation."
+      }
+    ]
+  },
+  "metadata": [
+    {
+      "id": "R1",
+      "method": "parentId chain",
+      "fullMessages": 1,
+      "selectedStoredMessages": 1,
+      "callerMessages": 1,
+      "sanitizedMessageBytes": 431,
+      "selection": "full parentId prefix",
+      "requestMessages": 2,
+      "roles": {
+        "user": 1
+      },
+      "historicalCalls": 0
+    },
+    {
+      "id": "R2",
+      "method": "parentId chain",
+      "fullMessages": 1,
+      "selectedStoredMessages": 1,
+      "callerMessages": 1,
+      "sanitizedMessageBytes": 198,
+      "selection": "full parentId prefix",
+      "requestMessages": 2,
+      "roles": {
+        "user": 1
+      },
+      "historicalCalls": 0
+    },
+    {
+      "id": "R3",
+      "method": "parentId chain",
+      "fullMessages": 36,
+      "selectedStoredMessages": 36,
+      "callerMessages": 36,
+      "sanitizedMessageBytes": 83331,
+      "selection": "full parentId prefix",
+      "requestMessages": 37,
+      "roles": {
+        "user": 1,
+        "assistant": 16,
+        "tool": 19
+      },
+      "historicalCalls": 19
+    },
+    {
+      "id": "R4",
+      "method": "parentId chain",
+      "fullMessages": 122,
+      "selectedStoredMessages": 30,
+      "callerMessages": 30,
+      "sanitizedMessageBytes": 13568,
+      "selection": "latest 30 stored messages from parentId prefix",
+      "requestMessages": 31,
+      "roles": {
+        "assistant": 12,
+        "tool": 13,
+        "user": 5
+      },
+      "historicalCalls": 13
+    }
+  ],
+  "provenance": {
+    "systemCommand": "omp render-system --no-project --no-skills --no-rules --model=mistral/deepseek-v4-1-flash-1017",
+    "toolsCommand": "omp render-system --tool-prompts",
+    "isolation": "PI_CODING_AGENT_DIR points to an empty directory under the experiment scratch directory.",
+    "historicalWireSystemAndTools": "Not retained. The experiment pairs current OMP 19.7.0 templates and schemas with real retained messages.",
+    "redactions": "User paths, hostname aliases, personal identifiers, URLs, addresses, and long opaque tokens. Historical assistant thinking is omitted during caller-message conversion.",
+    "schemaDelta": "OMP 19.7.0 bash schema plus optional string properties.i. Required fields and additionalProperties remain unchanged."
+  }
+}
