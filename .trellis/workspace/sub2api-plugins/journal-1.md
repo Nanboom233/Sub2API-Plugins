@@ -600,3 +600,25 @@ Replaced gzip installer payloads with zstd -19 standalone and --patch-from delta
 ### Status
 
 [OK] **Completed**
+
+
+## Session 24: Open System One Decisions models and add gemini-decision-2 fallback pricing
+<!-- trellis-session: v=2 fp=2b18ca7776bf25eb -->
+
+**Date**: 2026-12-25
+**Task**: Open System One Decisions models and add gemini-decision-2 fallback pricing
+**Branch**: `main`
+
+### Summary
+
+Removed the System One model allowlist and dead resolvedModel plumbing in plugins/gemini-decisions, fixed bridged Composite model_not_found displayModel to report the bare public alias, added exact gemini-decision-2 fallback pricing, updated unit tests and gemini-plugins.md, and verified standalone and combined darwin-arm64 builds through Gate 1, Gate 2, and Gate 3.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `eb8e007` | feat(gemini-decisions): advance submodule and update Decisions spec |
+
+### Status
+
+[OK] **Completed**
