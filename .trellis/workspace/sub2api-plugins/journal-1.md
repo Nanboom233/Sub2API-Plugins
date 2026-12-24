@@ -578,3 +578,25 @@ Fixed Mistral ACP cold-history routing, streaming exact-name bridging, Round-2 c
 ### Status
 
 [OK] **Completed**
+
+
+## Session 23: Optimize installer build packaging
+<!-- trellis-session: v=2 fp=79a5adead934709d -->
+
+**Date**: 2026-12-25
+**Task**: Optimize installer build packaging
+**Branch**: `main`
+
+### Summary
+
+Replaced gzip installer payloads with zstd -19 standalone and --patch-from deltas, pinned klauspost/compress from upstream backend/go.mod, removed net/http from installer readiness probes, synced the shared build kit across all six submodules, updated delivery-and-patches spec, and cut total five-platform installer size by 40.18% (442,353,042 B to 264,615,922 B).
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `56bd03b` | perf(build): shrink installers with zstd delta and plaintext probes |
+
+### Status
+
+[OK] **Completed**
