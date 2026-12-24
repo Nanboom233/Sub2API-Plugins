@@ -1,0 +1,10 @@
+{"file": ".trellis/spec/plugins/gemini-plugins.md", "reason": "Gemini Decisions API invariants: raw model validation, non-jev forwarding, upstream 400 passthrough, fallback pricing"}
+{"file": ".trellis/spec/plugins/delivery-and-patches.md", "reason": "Patch format (-U3 LF, gofmt, git apply --binary), flat tests/, python3 scripts/build.py verification"}
+{"file": ".trellis/spec/engineering/architecture.md", "reason": "Single-owner validation and minimal abstraction boundaries"}
+{"file": ".trellis/spec/engineering/data-contracts.md", "reason": "Boundary validation and preserving error states"}
+{"file": ".trellis/spec/engineering/errors-and-logging.md", "reason": "Preserve observed failures without masking errors"}
+{"file": ".trellis/spec/engineering/testing.md", "reason": "Behavioral assertions, remove obsolete allowlist tests, no error prose matching"}
+{"file": ".trellis/spec/languages/go.md", "reason": "gofmt and project Go verification entrypoints"}
+{"file": ".trellis/spec/guides/tool-use.md", "reason": "Isolated checkout patch inspection and Trash deletion rules"}
+{"file": ".trellis/spec/guides/writing.md", "reason": "Simplified Technical English for comments and task documents"}
+{"file": ".trellis/tasks/12-25-gemini-decisions-prefix-and-pricing/research/plugin-census.md", "reason": "Verbatim patch hunks, callers, and test inventory for plugins/gemini-decisions"}
