@@ -556,3 +556,25 @@ Moved all six plugins and the parent build from Sub2API v0.2.30 to v0.2.32. The 
 ### Status
 
 [OK] **Completed**
+
+
+## Session 22: Mistral ACP Interrupt and Tool-Use Stabilization
+<!-- trellis-session: v=2 fp=43b4acdb43b12b98 -->
+
+**Date**: 2026-12-24
+**Task**: Mistral ACP Interrupt and Tool-Use Stabilization
+**Branch**: `main`
+
+### Summary
+
+Fixed Mistral ACP cold-history routing, streaming exact-name bridging, Round-2 corrective hints, activity-gated keepalive and idle timeouts, typed cause preservation, resumed tool_choice enforcement, and direct HTTP DONE settlement (submodule af97aba, parent f833179). Verified with full 5-platform v0.2.32 build, official live A/B and local high-concurrency/race benchmarks, and an 81-turn live production mistral-custom DeepSeek check.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `f833179` | chore(mistral): bump provider submodule and sync ACP runtime spec |
+
+### Status
+
+[OK] **Completed**

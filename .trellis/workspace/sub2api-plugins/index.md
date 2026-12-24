@@ -8,7 +8,7 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 21
+- **Total Sessions**: 22
 - **Last Active**: 2026-12-24
 <!-- @@@/auto:current-status -->
 
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~558 | Active |
+| `journal-1.md` | ~580 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 22 | 2026-12-24 | Mistral ACP Interrupt and Tool-Use Stabilization | `f833179` | `main` |
 | 21 | 2026-12-24 | Adapt plugins to Sub2API v0.2.32 with black-box tests | `200ae55`, `b50d0ba` | `main` |
 | 20 | 2026-12-22 | Sync codex-candy-eval v0.4.9 and expand degraded model defaults | `01f53ba`, `4677bed`, `11dc3c5` | `main` |
 | 19 | 2026-12-21 | Mistral slimming, v0.2.30 rebase, and plugin follow-up fixes | `5aa8065`, `293d466`, `6b3927d` | `main` |
