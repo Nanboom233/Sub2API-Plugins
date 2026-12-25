@@ -622,3 +622,26 @@ Removed the System One model allowlist and dead resolvedModel plumbing in plugin
 ### Status
 
 [OK] **Completed**
+
+
+## Session 25: Add native usage cost badges to Mistral accounts and trim specs
+<!-- trellis-session: v=2 fp=4d77fdec847fa076 -->
+
+**Date**: 2026-12-26
+**Task**: Add native usage cost badges to Mistral accounts and trim specs
+**Branch**: `main`
+
+### Summary
+
+Show native today-stats request, token, and cost badges in the Mistral account usage cell (submodule 180dae6). Add UI tests for these states and pass the full v0.2.32 build. Remove unneeded implementation details from nine spec files.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `41e83cd` | feat(mistral): advance submodule for native usage cost badges |
+| `5eb3e19` | docs(spec): trim non-guiding implementation details from specs |
+
+### Status
+
+[OK] **Completed**

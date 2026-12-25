@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 24
-- **Last Active**: 2026-12-25
+- **Total Sessions**: 25
+- **Last Active**: 2026-12-26
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~624 | Active |
+| `journal-1.md` | ~647 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 25 | 2026-12-26 | Add native usage cost badges to Mistral accounts and trim specs | `41e83cd`, `5eb3e19` | `main` |
 | 24 | 2026-12-25 | Open System One Decisions models and add gemini-decision-2 fallback pricing | `eb8e007` | `main` |
 | 23 | 2026-12-25 | Optimize installer build packaging | `56bd03b` | `main` |
 | 22 | 2026-12-24 | Mistral ACP Interrupt and Tool-Use Stabilization | `f833179` | `main` |
