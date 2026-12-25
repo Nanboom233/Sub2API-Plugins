@@ -1,0 +1,16 @@
+{"file": ".trellis/spec/plugins/mistral-provider.md", "reason": "Verify Mistral platform scoping and build verification"}
+{"file": ".trellis/spec/plugins/vue-admin-ui.md", "reason": "Verify Vue 3 patch rules, dark mode pairing, and wrapper unmount hygiene"}
+{"file": ".trellis/spec/plugins/quota-extension.md", "reason": "Verify single-owner local stats rendering and zero regression with quota_script"}
+{"file": ".trellis/spec/plugins/delivery-and-patches.md", "reason": "Verify -U3 LF patch format, git apply --binary hygiene, and python3 scripts/build.py gate"}
+{"file": ".trellis/spec/languages/typescript.md", "reason": "Verify strict TypeScript conventions"}
+{"file": ".trellis/spec/ui/design.md", "reason": "Verify single display owner and honest states"}
+{"file": ".trellis/spec/ui/accessibility.md", "reason": "Verify accessible names and keyboard focus visibility"}
+{"file": ".trellis/spec/engineering/testing.md", "reason": "Verify observable test assertions without source scanning"}
+{"file": ".trellis/spec/guides/tool-use.md", "reason": "Verify changes on applied upstream source, not patch text alone"}
+{"file": ".trellis/tasks/12-25-mistral-usage-cost-estimate/research/01-baseline-and-patch-application.md", "reason": "Upstream v0.2.32 baseline and combined patch list"}
+{"file": ".trellis/tasks/12-25-mistral-usage-cost-estimate/research/02-native-usage-cost-badges.md", "reason": "Native todayStats pill contract and end-to-end data flow"}
+{"file": ".trellis/tasks/12-25-mistral-usage-cost-estimate/research/03-mistral-usage-pipeline-and-gap.md", "reason": "Mistral usage pipeline and cross-plugin patch ownership"}
+{"file": ".trellis/tasks/12-25-mistral-usage-cost-estimate/research/04-verification-preview-and-decisions.md", "reason": "Existing suites, test harness layout, and finalized scope"}
+{"file": ".trellis/tasks/12-25-mistral-usage-cost-estimate/research/05-deep-check-ui-and-standalone.md", "reason": "Primary-source anchors, standalone vs combined trace, and Mistral host/snapshot facts"}
+{"file": ".trellis/tasks/12-25-mistral-usage-cost-estimate/research/06-option-comparison-patch-safety.md", "reason": "quota-extension.patch hunk safety bounds and 5-state verification"}
+{"file": ".trellis/tasks/12-25-mistral-usage-cost-estimate/research/07-stage1-probe-and-preview.md", "reason": "Stage 1 verified scoped patch diff, test results, and real-browser preview evidence"}

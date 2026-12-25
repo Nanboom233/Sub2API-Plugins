@@ -1,0 +1,16 @@
+{"file": ".trellis/spec/plugins/mistral-provider.md", "reason": "Mistral plugin platform isolation, pricing guardrails, and build verification"}
+{"file": ".trellis/spec/plugins/vue-admin-ui.md", "reason": "Vue 3 patch conventions, Tailwind dark pairing, and test unmount discipline"}
+{"file": ".trellis/spec/plugins/quota-extension.md", "reason": "Sibling AccountUsageCell showCommonKeySection contract and single-owner local stats rule"}
+{"file": ".trellis/spec/plugins/delivery-and-patches.md", "reason": "-U3 LF patch hygiene, git apply --binary, flat tests layout, and python3 scripts/build.py gate"}
+{"file": ".trellis/spec/languages/typescript.md", "reason": "Strict TypeScript conventions for Vue components and Vitest suites"}
+{"file": ".trellis/spec/ui/design.md", "reason": "One display owner per fact, honest empty/loading states, and visual hierarchy"}
+{"file": ".trellis/spec/ui/accessibility.md", "reason": "Accessible names and visible keyboard focus for UI controls"}
+{"file": ".trellis/spec/engineering/testing.md", "reason": "Assert observable contracts without source-scanning tests"}
+{"file": ".trellis/spec/guides/tool-use.md", "reason": "Inspect applied upstream patches after patch application"}
+{"file": ".trellis/tasks/12-25-mistral-usage-cost-estimate/research/01-baseline-and-patch-application.md", "reason": "Active upstream tag v0.2.32, build order, and combined patch baseline"}
+{"file": ".trellis/tasks/12-25-mistral-usage-cost-estimate/research/02-native-usage-cost-badges.md", "reason": "Native todayStats pill markup, i18n keys, formatters, and backend data flow"}
+{"file": ".trellis/tasks/12-25-mistral-usage-cost-estimate/research/03-mistral-usage-pipeline-and-gap.md", "reason": "Mistral billing pipeline verification, frontend gap root cause, and plugin patch intersections"}
+{"file": ".trellis/tasks/12-25-mistral-usage-cost-estimate/research/04-verification-preview-and-decisions.md", "reason": "Test harness layout, existing Mistral UI suite coverage, and finalized scope"}
+{"file": ".trellis/tasks/12-25-mistral-usage-cost-estimate/research/05-deep-check-ui-and-standalone.md", "reason": "Primary-source anchor map, standalone vs combined deduplication, and Mistral host/snapshot facts"}
+{"file": ".trellis/tasks/12-25-mistral-usage-cost-estimate/research/06-option-comparison-patch-safety.md", "reason": "quota-extension.patch hunk boundaries and standalone vs combined state matrix"}
+{"file": ".trellis/tasks/12-25-mistral-usage-cost-estimate/research/07-stage1-probe-and-preview.md", "reason": "Verified 3-hunk scoped patch diff, standalone/combined/reverse patch checks, and browser preview results"}
