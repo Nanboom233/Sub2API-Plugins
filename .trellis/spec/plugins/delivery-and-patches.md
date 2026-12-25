@@ -52,9 +52,6 @@ Apply [Runtime Artifacts](../build/runtime-artifacts.md) when publishing `dist/b
 Stage the complete output set on the destination filesystem and swap with one atomic rename.
 Restore the old directory at its original path if publication fails.
 Embed only compressed server programs and verbatim license texts inside each installer payload.
-Require `zstd >= 1.5.0` in `scripts/build.py` to encode standalone `linux-<arch>.zst` frames and `--patch-from` `<system>-<arch>.patch.zst` deltas against the matching uncompressed Linux server binary.
-Pin `github.com/klauspost/compress` in `prepare_installer` from upstream `backend/go.mod` and decode embedded payloads with `WithDecoderConcurrency(1)`.
-Keep `scripts/installer` free of `net/http` imports and run `/health` and `/setup/status` readiness probes over plaintext HTTP/1.0.
 
 Probe installed and staged binaries with `-version` and verify ELF, Mach-O, or PE format before replacement.
 Warn once and require explicit confirmation on mismatch or unresolved probes, keeping a printed private backup.

@@ -4,14 +4,13 @@ Apply [Data Contracts](../engineering/data-contracts.md) and [Errors and Logging
 
 ## Respect storage boundaries and settings safety
 
-Store automatic inspection settings in the PostgreSQL `settings` table under `codex_eval_inspection_*` keys.
-Store plugin account metadata in `accounts.extra` JSONB and evaluation history in `<data-dir>/codex-eval/history.json`.
-Keep active evaluation tasks, progress, inspection summaries, and next-run schedules in memory only.
-Do not add a new settings table, `inspection.json`, or direct SQL bypass for settings.
+Store persistent plugin settings in the PostgreSQL `settings` table and per-account plugin metadata in `accounts.extra` JSONB.
+Keep active task progress, inspection summaries, and next-run schedules in memory only.
+Do not add new settings tables or direct SQL bypasses for settings.
 
 Preserve saved notification secrets when an update omits or blanks them.
 Omit saved notification secrets from public settings reads and return configured boolean flags instead.
-Apply updated settings to the active coordinator only after the repository save succeeds.
+Apply updated settings to active runtime coordinators only after the repository save succeeds.
 
 ## Isolate accounts.extra namespaces with atomic merges
 
@@ -30,14 +29,7 @@ Suppress unchanged writes and scheduler events using `IS DISTINCT FROM`.
 Copy mutable maps before writes, update caller snapshots only after commit, and reuse native scheduler outbox and snapshot refresh.
 Never route narrow plugin metadata updates through a general full-account save.
 
-## Protect history.json and SQL migrations
-
-Write the current `schema_version` with decimal account IDs across the four evaluation history maps.
-Hold the runtime mutex around history reads and saves, and write via a same-directory `0600` temp file and rename.
-Copy older schemas to a versioned `0600` backup file before migration.
-Expose `storage_error` and block future overwrites after any read, decode, or backup failure.
-Treat null documents and unknown future schemas as protected errors too.
-Restore prior in-memory maps if a history clear fails to save.
+## Protect SQL migrations
 
 Never reuse an upstream Sub2API migration number for a plugin SQL migration.
 Write idempotent SQL that checks existing schema state and fails clearly if an expected upstream constraint is missing.
@@ -45,10 +37,8 @@ Keep plugin migrations free of destructive data changes.
 
 ## Enforce runtime error, retry, and shutdown boundaries
 
-Keep upstream transport failures strictly separate from incorrect model answers, and never grade a failed request.
 Wrap only actual upstream transport calls as retryable transport failures, leaving setup and pre-response plugin errors unmarked and final.
-Preserve observed non-200 HTTP statuses on body-read failures, and never hold a shared runtime mutex during I/O.
-Settle SSE proxy tap readers on `data: [DONE]`, and flush buffered frames only on `nil` or `io.EOF` so cancellation preserves `errors.Is`.
+Never hold a shared runtime mutex during I/O.
 
 Start stopping background work asynchronously when HTTP drain starts so upstream shutdown deadlines stay intact.
 Close new task admission under the same lock that registers active workers so late requests cannot outlive shutdown.

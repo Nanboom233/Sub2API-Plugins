@@ -48,11 +48,3 @@ Do not add a `Returns` section for `None`.
 Use proper packages and relative imports where applicable.
 Do not modify `sys.path`, mount a source directory, or use dynamic imports to hide type errors.
 Genuine dynamic plugin loading and non-package tool entrypoints retain their existing import contracts.
-
-## Keep diagnostic dumps optional
-
-`coredumpy` is optional.
-Configure it at the application entrypoint when needed.
-Use safe temporary paths and filter sensitive values.
-Do not share sensitive dumps.
-Send obsolete dumps to the system Trash.
