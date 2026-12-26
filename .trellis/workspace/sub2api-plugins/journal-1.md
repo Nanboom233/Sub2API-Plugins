@@ -645,3 +645,25 @@ Show native today-stats request, token, and cost badges in the Mistral account u
 ### Status
 
 [OK] **Completed**
+
+
+## Session 26: Sync codex-candy-eval upstream v0.4.10
+<!-- trellis-session: v=2 fp=c2f371c8ce967627 -->
+
+**Date**: 2026-12-26
+**Task**: Sync codex-candy-eval upstream v0.4.10
+**Branch**: `main`
+
+### Summary
+
+Synced plugins/codex-candy-eval to upstream v0.4.10 (042c69b) via signed two-parent merge a28c696 and advanced parent pointer in d3f2c92. Added OpenAI Responses audio eval, codex-tui 0.180.0 turn wire format with refreshed codex_context.json, history schema 3->4 migration with history.v3.json backup, and upstream-aligned audio UI with unified flexible list columns and 220px progress bar cap. Verified via uncached 5-platform build, Darwin arm64 smoke, real Vue renders, Gate 2 PASS, and fresh Gate 3 PASS.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `d3f2c92` | feat(eval): advance codex-candy-eval submodule to upstream v0.4.10 |
+
+### Status
+
+[OK] **Completed**
