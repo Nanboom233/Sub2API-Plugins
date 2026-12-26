@@ -1,0 +1,17 @@
+{"file": ".trellis/spec/plugins/codex-candy-eval.md", "reason": "Codex Candy Eval plugin guardrails, native sending, page and concurrency boundaries, footer license order"}
+{"file": ".trellis/spec/plugins/delivery-and-patches.md", "reason": "Submodule layout, patch hygiene, build.py-only Go verification, licenses, and two-parent merge contract"}
+{"file": ".trellis/spec/plugins/persistence-and-runtime.md", "reason": "Storage boundaries, accounts.extra isolation, retry and mutex/shutdown boundaries"}
+{"file": ".trellis/spec/plugins/vue-admin-ui.md", "reason": "Admin UI styling, dark mode, localization, accessibility, and embedded page CSP rules"}
+{"file": ".trellis/spec/engineering/architecture.md", "reason": "Single contract ownership and cohesive module boundaries"}
+{"file": ".trellis/spec/engineering/data-contracts.md", "reason": "Boundary validation and preserving distinct failure/unsupported/cancelled states"}
+{"file": ".trellis/spec/engineering/errors-and-logging.md", "reason": "Preserve observed failures and single-attempt no-retry contracts"}
+{"file": ".trellis/spec/engineering/testing.md", "reason": "Observable contract assertions, test isolation, and gap-only test additions"}
+{"file": ".trellis/spec/languages/go.md", "reason": "Go formatting and project verification entrypoints"}
+{"file": ".trellis/spec/languages/typescript.md", "reason": "Frontend strictness and conventions"}
+{"file": ".trellis/spec/build/runtime-artifacts.md", "reason": "Artifact publication ownership and diagnostic hygiene"}
+{"file": ".trellis/spec/ui/design.md", "reason": "UI hierarchy, baseline reuse, honest empty/error states"}
+{"file": ".trellis/spec/ui/accessibility.md", "reason": "Control accessible names, keyboard focus, ARIA rules"}
+{"file": ".trellis/spec/guides/tool-use.md", "reason": "Inspect applied patches and trash deleted files safely"}
+{"file": ".trellis/spec/guides/writing.md", "reason": "Project writing language and attribution rules"}
+{"file": ".trellis/tasks/12-26-codex-candy-eval-upstream-sync/research/upstream-v0410-analysis.md", "reason": "Consolidated upstream v0.4.10 delta, official OpenAI Responses API evidence, and 8-path transport audit"}
+{"file": ".trellis/tasks/12-26-codex-candy-eval-upstream-sync/research/patch-census-and-preview.md", "reason": "Consolidated file:line patch/UI/test census and Stage 1 Chromium preview verification"}

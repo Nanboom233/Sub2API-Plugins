@@ -1,0 +1,17 @@
+{"file": ".trellis/spec/plugins/codex-candy-eval.md", "reason": "Verify Codex Candy Eval guardrails, native sending, concurrency, and footer license order"}
+{"file": ".trellis/spec/plugins/delivery-and-patches.md", "reason": "Verify patch hygiene, build.py-only Go runs, test boundaries, and fork merge rules"}
+{"file": ".trellis/spec/plugins/persistence-and-runtime.md", "reason": "Verify persistence schema migration, mutex/IO discipline, and shutdown join"}
+{"file": ".trellis/spec/plugins/vue-admin-ui.md", "reason": "Verify UI dark mode, ARIA, CSP, and embedded page rules"}
+{"file": ".trellis/spec/engineering/architecture.md", "reason": "Verify cohesive module boundaries and single ownership"}
+{"file": ".trellis/spec/engineering/data-contracts.md", "reason": "Verify boundary validation and distinct status classification"}
+{"file": ".trellis/spec/engineering/errors-and-logging.md", "reason": "Verify error preservation and no-retry audio contract"}
+{"file": ".trellis/spec/engineering/testing.md", "reason": "Verify observable contract assertions and zero production source scans"}
+{"file": ".trellis/spec/languages/go.md", "reason": "Verify gofmt and project build verification"}
+{"file": ".trellis/spec/languages/typescript.md", "reason": "Verify frontend test and script hygiene"}
+{"file": ".trellis/spec/build/runtime-artifacts.md", "reason": "Verify fresh build outputs and zero cache leaks"}
+{"file": ".trellis/spec/ui/design.md", "reason": "Verify UI hierarchy, empty/error states, and baseline parity"}
+{"file": ".trellis/spec/ui/accessibility.md", "reason": "Verify keyboard navigation and ARIA compliance"}
+{"file": ".trellis/spec/guides/git-workflow.md", "reason": "Verify commit separation and GitHub credential guardrails"}
+{"file": ".trellis/spec/guides/writing.md", "reason": "Verify documentation language and attribution"}
+{"file": ".trellis/tasks/12-26-codex-candy-eval-upstream-sync/research/upstream-v0410-analysis.md", "reason": "Consolidated upstream v0.4.10 delta, official OpenAI Responses API evidence, and 8-path transport audit"}
+{"file": ".trellis/tasks/12-26-codex-candy-eval-upstream-sync/research/patch-census-and-preview.md", "reason": "Consolidated file:line patch/UI/test census and Stage 1 Chromium preview verification"}
