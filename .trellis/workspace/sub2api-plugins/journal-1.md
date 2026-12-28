@@ -667,3 +667,25 @@ Synced plugins/codex-candy-eval to upstream v0.4.10 (042c69b) via signed two-par
 ### Status
 
 [OK] **Completed**
+
+
+## Session 27: Upgrade Sub2API plugins and build kit to v0.2.33
+<!-- trellis-session: v=2 fp=fb1b0a61dc2bb9fd -->
+
+**Date**: 2026-12-28
+**Task**: Upgrade Sub2API plugins and build kit to v0.2.33
+**Branch**: `main`
+
+### Summary
+
+Adapted all six plugin submodules, workflows, and READMEs to Sub2API v0.2.33, added regression tests, and verified full five-platform build and Darwin smoke.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `915709b` | chore(build): upgrade plugins, workflow, and README to v0.2.33 |
+
+### Status
+
+[OK] **Completed**

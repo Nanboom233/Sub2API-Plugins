@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 26
-- **Last Active**: 2026-12-26
+- **Total Sessions**: 27
+- **Last Active**: 2026-12-28
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~669 | Active |
+| `journal-1.md` | ~691 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 27 | 2026-12-28 | Upgrade Sub2API plugins and build kit to v0.2.33 | `915709b` | `main` |
 | 26 | 2026-12-26 | Sync codex-candy-eval upstream v0.4.10 | `d3f2c92` | `main` |
 | 25 | 2026-12-26 | Add native usage cost badges to Mistral accounts and trim specs | `41e83cd`, `5eb3e19` | `main` |
 | 24 | 2026-12-25 | Open System One Decisions models and add gemini-decision-2 fallback pricing | `eb8e007` | `main` |
