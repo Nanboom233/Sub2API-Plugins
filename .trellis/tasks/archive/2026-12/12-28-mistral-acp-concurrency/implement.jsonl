@@ -1,0 +1,13 @@
+{"file": ".trellis/spec/plugins/mistral-provider.md", "reason": "Mistral provider scope, ACP runtime lifecycle, OS child process rules, and test suites"}
+{"file": ".trellis/spec/plugins/persistence-and-runtime.md", "reason": "Settings storage, accounts.extra atomic merge, mutex-free I/O, and shutdown join rules"}
+{"file": ".trellis/spec/plugins/delivery-and-patches.md", "reason": "Patch hygiene, flat test suites, upstream compatibility, and scripts/build.py verification"}
+{"file": ".trellis/spec/guides/tool-use.md", "reason": "Inspect reapplied upstream source after patch application and use harness file tools"}
+{"file": ".trellis/spec/engineering/architecture.md", "reason": "Single contract ownership and module responsibility boundaries"}
+{"file": ".trellis/spec/engineering/data-contracts.md", "reason": "External data validation and distinct failure states"}
+{"file": ".trellis/spec/engineering/errors-and-logging.md", "reason": "Failure cause preservation, single logging owner, and retry contracts"}
+{"file": ".trellis/spec/engineering/testing.md", "reason": "Behavioral boundary testing and resource isolation"}
+{"file": ".trellis/spec/languages/go.md", "reason": "Go formatting and verification rules"}
+{"file": ".trellis/spec/build/runtime-artifacts.md", "reason": "Runtime artifact ownership and active process safety"}
+{"file": ".trellis/tasks/12-28-mistral-acp-concurrency/research/acp-runtime-and-patch-probe.md", "reason": "Post-patch v0.2.32 file:line anchors and vibe-acp 3.2.0 session multiplexing protocol facts"}
+{"file": ".trellis/tasks/12-28-mistral-acp-concurrency/research/codebase-concurrency-audit.md", "reason": "Complete Mistral ACP runtime concurrency, gateway failover, lifecycle, and test suite audit"}
+{"file": ".trellis/tasks/12-28-mistral-acp-concurrency/research/single-process-omp-benchmark.md", "reason": "71-run empirical single-worker benchmark with real omp 19.8.14 and vibe-acp 3.2.0 proving 48+48 limits, cold-start MCP catalog gate, and profile template deduplication"}

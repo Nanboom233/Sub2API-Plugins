@@ -1,0 +1,13 @@
+{"file": ".trellis/spec/plugins/mistral-provider.md", "reason": "Verify Mistral provider scope, ACP runtime lifecycle, OS child process cleanup, and five flat test suites"}
+{"file": ".trellis/spec/plugins/persistence-and-runtime.md", "reason": "Verify settings boundaries, mutex-free I/O, retry scope, and graceful shutdown worker join"}
+{"file": ".trellis/spec/plugins/delivery-and-patches.md", "reason": "Verify patch format, flat test rules, upstream compatibility, and scripts/build.py build kit usage"}
+{"file": ".trellis/spec/guides/tool-use.md", "reason": "Verify reapplied upstream source inspection and patch context boundaries"}
+{"file": ".trellis/spec/engineering/architecture.md", "reason": "Verify single contract ownership and absence of speculative wrappers"}
+{"file": ".trellis/spec/engineering/data-contracts.md", "reason": "Verify boundary validation and distinct failure states"}
+{"file": ".trellis/spec/engineering/errors-and-logging.md", "reason": "Verify failure cause preservation and retry boundaries"}
+{"file": ".trellis/spec/engineering/testing.md", "reason": "Verify observable boundary assertions and resource isolation"}
+{"file": ".trellis/spec/languages/go.md", "reason": "Verify gofmt formatting and test execution"}
+{"file": ".trellis/spec/build/runtime-artifacts.md", "reason": "Verify runtime artifact ownership and active process safety"}
+{"file": ".trellis/tasks/12-28-mistral-acp-concurrency/research/acp-runtime-and-patch-probe.md", "reason": "Verify post-patch file:line anchors, gateway failover contracts, and vibe-acp 3.2.0 protocol constraints"}
+{"file": ".trellis/tasks/12-28-mistral-acp-concurrency/research/codebase-concurrency-audit.md", "reason": "Verify Mistral ACP concurrency bottlenecks, shutdown join behavior, and test contract compliance"}
+{"file": ".trellis/tasks/12-28-mistral-acp-concurrency/research/single-process-omp-benchmark.md", "reason": "Verify empirical 48+48 single-worker FD/RSS bounds, _host.py:1119 cold-start gate requirement, and profile template deduplication"}
