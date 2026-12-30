@@ -689,3 +689,25 @@ Adapted all six plugin submodules, workflows, and READMEs to Sub2API v0.2.33, ad
 ### Status
 
 [OK] **Completed**
+
+
+## Session 28: Optimize Mistral Vibe ACP concurrency
+<!-- trellis-session: v=2 fp=7dd6d6947c6b1fbf -->
+
+**Date**: 2026-12-31
+**Task**: Optimize Mistral Vibe ACP concurrency
+**Branch**: `main`
+
+### Summary
+
+Multiplex up to 48 active and 48 parked vibe-acp sessions per worker in plugins/sub2api-mistral-provider (a6a3124), deduplicate runtime/gateway/egress paths, verify through scripts/build.py (v0.2.33 five-platform build) and real vibe-acp 3.2.0 + omp loopback checks, and advance parent submodule gitlink (feee544).
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `feee544` | perf(mistral): advance sub2api-mistral-provider for ACP concurrency |
+
+### Status
+
+[OK] **Completed**
