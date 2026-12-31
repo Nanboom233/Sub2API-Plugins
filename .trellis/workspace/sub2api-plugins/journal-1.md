@@ -711,3 +711,25 @@ Multiplex up to 48 active and 48 parked vibe-acp sessions per worker in plugins/
 ### Status
 
 [OK] **Completed**
+
+
+## Session 29: Upgrade Sub2API plugins and build kit to v0.2.34
+<!-- trellis-session: v=2 fp=8b9abed01db40553 -->
+
+**Date**: 2026-12-31
+**Task**: Upgrade Sub2API plugins and build kit to v0.2.34
+**Branch**: `main`
+
+### Summary
+
+Adapted plugins/gemini-decisions to preserve channel model restriction HTTP 404 via classifyNoAccountSelectionErrorFromGin on Sub2API v0.2.34 (a3434dd), updated workflows across all seven repositories and both READMEs to v0.2.34, advanced all six submodule pointers in aa9d15c, verified unfiltered five-platform builds and Darwin arm64 setup-mode smoke, and passed Gate 2, Gate 3, Gemini Carbon, and GPT-6.3-Astra audits.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `aa9d15c` | chore(build): upgrade plugins, workflow, and README to v0.2.34 |
+
+### Status
+
+[OK] **Completed**

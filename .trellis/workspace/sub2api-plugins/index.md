@@ -8,7 +8,7 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 28
+- **Total Sessions**: 29
 - **Last Active**: 2026-12-31
 <!-- @@@/auto:current-status -->
 
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~713 | Active |
+| `journal-1.md` | ~735 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 29 | 2026-12-31 | Upgrade Sub2API plugins and build kit to v0.2.34 | `aa9d15c` | `main` |
 | 28 | 2026-12-31 | Optimize Mistral Vibe ACP concurrency | `feee544` | `main` |
 | 27 | 2026-12-28 | Upgrade Sub2API plugins and build kit to v0.2.33 | `915709b` | `main` |
 | 26 | 2026-12-26 | Sync codex-candy-eval upstream v0.4.10 | `d3f2c92` | `main` |
