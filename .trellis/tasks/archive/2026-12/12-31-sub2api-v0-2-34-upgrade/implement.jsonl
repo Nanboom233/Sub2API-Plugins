@@ -1,0 +1,27 @@
+{"file":".trellis/spec/build/index.md","reason":"Build rules index and checklist"}
+{"file":".trellis/spec/build/dependencies.md","reason":"Shared dependency and lockfile alignment"}
+{"file":".trellis/spec/build/runtime-artifacts.md","reason":"Atomic publication and runtime artifact ownership"}
+{"file":".trellis/spec/engineering/index.md","reason":"Engineering rules index and checklist"}
+{"file":".trellis/spec/engineering/architecture.md","reason":"Single contract ownership and module boundaries"}
+{"file":".trellis/spec/engineering/data-contracts.md","reason":"External boundary validation and clean business storage"}
+{"file":".trellis/spec/engineering/errors-and-logging.md","reason":"Observed failure preservation, logging ownership, and replay contracts"}
+{"file":".trellis/spec/engineering/testing.md","reason":"Changed-behavior verification, observable assertions, and isolation"}
+{"file":".trellis/spec/guides/index.md","reason":"Collaboration guides index and checklist"}
+{"file":".trellis/spec/guides/agent-coordination.md","reason":"Subagent mode ownership and active worker handling"}
+{"file":".trellis/spec/guides/git-workflow.md","reason":"Hybrid commits, branch modes, and GitHub credential approval"}
+{"file":".trellis/spec/guides/planning.md","reason":"Pre-implementation behavior resolution and reusable rule boundaries"}
+{"file":".trellis/spec/guides/tool-use.md","reason":"File tools, system Trash deletion, and applied upstream patch review"}
+{"file":".trellis/spec/guides/writing.md","reason":"ASD-STE100 project text, current contracts, and attribution"}
+{"file":".trellis/spec/languages/index.md","reason":"Language rules index and checklist"}
+{"file":".trellis/spec/languages/go.md","reason":"Go formatting and project verification entrypoints"}
+{"file":".trellis/spec/languages/python.md","reason":"Python typing, helper boundaries, and diagnostics"}
+{"file":".trellis/spec/languages/typescript.md","reason":"Strict TypeScript types, imports, and exports"}
+{"file":".trellis/spec/plugins/index.md","reason":"Sub2API-Plugins project overlay index and checklist"}
+{"file":".trellis/spec/plugins/delivery-and-patches.md","reason":"7-repo build kit, scripts/build.py, semantic adaptation, licenses, and installers"}
+{"file":".trellis/spec/plugins/persistence-and-runtime.md","reason":"accounts.extra namespaces, atomic CAS merges, migrations, and drain shutdown"}
+{"file":".trellis/spec/plugins/vue-admin-ui.md","reason":"Vue 3 admin patches, dark mode, locales, refresh keys, and /codex-eval iframe guards"}
+{"file":".trellis/spec/plugins/codex-candy-eval.md","reason":"Codex Candy Eval administrator sending, SIWC, Fingerprint, and native inspection guardrails"}
+{"file":".trellis/spec/plugins/gemini-plugins.md","reason":"Gemini Decisions raw model admission, billing, and Signature Rectifier guardrails"}
+{"file":".trellis/spec/plugins/quota-extension.md","reason":"API-key quota dispatch, cell-local script errors, Goja sandbox, and scheduling guardrails"}
+{"file":".trellis/spec/plugins/mistral-provider.md","reason":"Mistral catalog isolation, shared model filters, pricing order, and vibe-acp shutdown"}
+{"file":".trellis/tasks/12-31-sub2api-v0-2-34-upgrade/research/v0234-plan-evidence.md","reason":"Consolidated v0.2.33->v0.2.34 primary-source delta, 16-patch matrix, Gemini Decisions 404 semantic defect proof, and isolated probe evidence"}
